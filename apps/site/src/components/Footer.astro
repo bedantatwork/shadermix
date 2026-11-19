@@ -1,48 +1,208 @@
 ---
+// "full" = home footer (design-refs/claude-design/home): community sign-up +
+// three link columns. "slim" = components mockup footer, used everywhere else.
+export interface Props {
+  variant?: "full" | "slim";
+}
+
+const { variant = "slim" } = Astro.props;
+const GITHUB = "https://github.com/bedantatwork/shadermix";
 const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: "Library",
+    links: [
+      { label: "Effects", href: "/components" },
+      { label: "Playground", href: "/components/aurora" },
+      { label: "Changelog", href: "/changelog" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "Docs",
+    links: [
+      { label: "Astro", href: "/docs/installation/astro" },
+      { label: "Webflow", href: "/docs/installation/webflow" },
+      { label: "Vanilla JS", href: "/docs/installation/vanilla" },
+      { label: "FAQ", href: "/#faq" },
+    ],
+  },
+  {
+    title: "Community",
+    links: [
+      { label: "GitHub ↗", href: GITHUB, external: true },
+      { label: "RSS", href: "/rss.xml" },
+      { label: "Sponsor", href: "/#sponsors" },
+    ],
+  },
+];
 ---
 
-<footer class="site-footer">
-  <div class="site-footer__inner">
-    <p>&copy; {year} Shadermix. MIT licensed.</p>
-    <nav aria-label="Footer">
-      <a href="https://github.com/bedantatwork/shadermix" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="/docs">Docs</a>
-      <a href="/changelog">Changelog</a>
-    </nav>
-  </div>
-</footer>
+{
+  variant === "full" ? (
+    <footer class="footer footer--full">
+      <div class="container footer__grid">
+        <div>
+          <p class="footer__big">Join the community.</p>
+          <p class="footer__lede">New effects and release notes, about once a month.</p>
+          {/* Not wired to a mailing-list provider yet — the button does nothing. */}
+          <form class="sm-subscribe" onsubmit="return false">
+            <label for="footer-email" class="vh">
+              Email address
+            </label>
+            <input id="footer-email" class="sm-input" type="email" placeholder="you@studio.com" />
+            <button type="submit" class="sm-btn sm-btn--light sm-btn--lg">
+              Subscribe
+            </button>
+          </form>
+        </div>
+        {columns.map((column) => (
+          <div>
+            <h4 class="footer__head">{column.title}</h4>
+            <ul class="footer__list">
+              {column.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    {...("external" in link && link.external
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="footer__base">
+        <div class="container footer__base-inner cap">
+          <span>© {year} Shadermix · MIT License</span>
+          <span>Built with Astro · Hosted on Cloudflare</span>
+        </div>
+      </div>
+    </footer>
+  ) : (
+    <footer class="footer footer--slim">
+      <div class="container footer__slim-inner">
+        <span class="cap">© {year} Shadermix · MIT licensed</span>
+        <nav class="footer__slim-links" aria-label="Footer">
+          <a href={GITHUB} target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
+          <a href="/docs">Docs</a>
+          <a href="/changelog">Changelog</a>
+          <a href="/blog">Blog</a>
+        </nav>
+      </div>
+    </footer>
+  )
+}
 
 <style>
-  .site-footer {
-    border-top: 1px solid var(--sm-color-border);
-    margin-top: var(--sm-space-6);
+  .footer {
+    background: var(--bg);
+    border-top: 1px solid var(--line);
   }
 
-  .site-footer__inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: var(--sm-space-4);
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 64px 24px;
+  }
+
+  .footer__big {
+    margin: 0 0 12px;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .footer__lede {
+    margin: 0 0 24px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .footer__head {
+    margin: 0 0 22px;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .footer__list a {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .footer__base {
+    border-top: 1px solid var(--line-subtle);
+  }
+
+  .footer__base-inner {
     display: flex;
-    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: var(--sm-space-3);
-    color: var(--sm-color-text-muted);
-    font-size: var(--sm-text-sm);
+    gap: 12px;
+    padding: 24px;
   }
 
-  .site-footer__inner nav {
+  .footer__slim-inner {
     display: flex;
-    gap: var(--sm-space-4);
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 32px 24px;
   }
 
-  .site-footer__inner a {
-    text-decoration: none;
-    color: var(--sm-color-text-muted);
+  .footer__slim-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
   }
 
-  .site-footer__inner a:hover {
-    color: var(--sm-color-text);
+  .footer__slim-links a {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  .footer__slim-links a:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 960px) {
+    .footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 48px var(--gutter);
+    }
+    .footer__grid > :first-child {
+      grid-column: 1 / -1;
+    }
+    .footer__big {
+      font-size: 28px;
+    }
+    .footer__base-inner,
+    .footer__slim-inner {
+      padding: 24px var(--gutter);
+    }
   }
 </style>

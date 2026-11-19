@@ -2,6 +2,8 @@
 import Layout from "../../layouts/Layout.astro";
 import { getCategories, getComponents } from "../../lib/components-content";
 
+const GITHUB = "https://github.com/bedantatwork/shadermix";
+
 const components = getComponents();
 const categories = getCategories();
 ---
@@ -10,76 +12,89 @@ const categories = getCategories();
   title="Components — Shadermix"
   description="Browse Shadermix's shader backgrounds, visual effects and text animations."
 >
-  <div class="gallery">
-    <aside class="gallery__sidebar">
-      <span class="chip" data-state-chip>Viewing all components</span>
-
-      <div class="category-tabs">
-        <button
-          class="category-tabs__item category-tabs__item--active"
-          type="button"
-          data-category=""
-        >
-          All
-        </button>
-        {
-          categories.map((category) => (
-            <button class="category-tabs__item" type="button" data-category={category.slug}>
-              {category.title}
-            </button>
-          ))
-        }
+  <div class="layout">
+    <aside class="side" aria-label="Library navigation">
+      <div class="side__top">
+        <span class="cap side__state" data-state-chip>Viewing all components</span>
+        <div class="side__cats" role="group" aria-label="Filter by category">
+          <button class="pill pill--on" type="button" data-category="" aria-pressed="true">
+            All <span class="pill__count">{components.length}</span>
+          </button>
+          {
+            categories.map((category) => (
+              <button class="pill" type="button" data-category={category.slug} aria-pressed="false">
+                {category.title}{" "}
+                <span class="pill__count">
+                  {components.filter((c) => c.categorySlug === category.slug).length}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+        <label for="filter" class="vh">Filter components</label>
+        <input
+          id="filter"
+          class="field field--square"
+          type="search"
+          placeholder={`Filter ${components.length} components…`}
+          data-filter-input
+        />
       </div>
 
-      <input
-        class="filter-input"
-        type="search"
-        placeholder={`Filter ${components.length} components…`}
-        data-filter-input
-      />
-
-      <nav class="sidebar-nav" aria-label="Components navigation">
-        <div class="sidebar-nav__group">
-          <p class="sidebar-nav__heading">Get started</p>
-          <a href="/docs">Introduction</a>
-          <a href="/docs/installation/astro">Installation</a>
-          <a href="/changelog">Changelog</a>
-        </div>
+      <nav aria-label="Components navigation">
+        <div class="side__grp cap">Get started</div>
+        <a href="/docs">Introduction</a>
+        <a href="/docs/installation/astro">Installation</a>
+        <a href="/changelog">Changelog</a>
         {
           categories.map((category) => (
-            <div class="sidebar-nav__group">
-              <p class="sidebar-nav__heading">{category.title}</p>
+            <>
+              <div class="side__grp cap">{category.title}</div>
               {components
                 .filter((c) => c.categorySlug === category.slug)
                 .map((c) => (
                   <a href={`/components/${c.slug}`}>
                     {c.title}
-                    {c.status === "new" && <span class="pill">New</span>}
+                    {c.status === "new" && <span class="mini">New</span>}
                   </a>
                 ))}
-            </div>
+            </>
           ))
         }
       </nav>
     </aside>
 
-    <main class="gallery__main">
-      <div class="gallery__main-head">
-        <h1>Components</h1>
-        <div class="gallery__controls">
-          <input class="search-input" type="search" placeholder="Search…" data-search-input />
-          <select class="select" data-category-select aria-label="Filter by category">
+    <main class="main">
+      <div class="main__head">
+        <div>
+          <div class="cap main__count">
+            Library · <span data-shown>{components.length}</span> of {components.length}
+          </div>
+          <h1 class="main__title">Components</h1>
+        </div>
+        <div class="main__controls">
+          <label for="q" class="vh">Search components</label>
+          <input
+            id="q"
+            class="field field--search"
+            type="search"
+            placeholder="Search…"
+            data-search-input
+          />
+          <label for="cat" class="vh">Category</label>
+          <select id="cat" class="field" data-category-select>
             <option value="">All components</option>
             {categories.map((category) => <option value={category.slug}>{category.title}</option>)}
           </select>
-          <select class="select" data-sort-select aria-label="Sort">
+          <label for="sort" class="vh">Sort</label>
+          <select id="sort" class="field" data-sort-select>
             <option value="newest">Newest</option>
-            <option value="name">Name</option>
+            <option value="name">A–Z</option>
           </select>
         </div>
       </div>
 
-      <div class="card-grid" data-card-grid>
+      <div class="grid" data-card-grid>
         {
           components.map((component) => (
             <a
@@ -93,34 +108,71 @@ const categories = getCategories();
                 .toLowerCase()}
             >
               <div class="card__preview" data-preview-slug={component.slug}>
-                {component.status === "new" && <span class="card__badge">NEW</span>}
+                <div class="sm-glyph-fill card__idle" aria-hidden="true" />
+                {component.status === "new" && <span class="sm-badge card__badge">New</span>}
               </div>
-              <p class="card__title">{component.title}</p>
-              <p class="card__category">{component.categoryTitle}</p>
+              <div class="card__meta">
+                <div>
+                  <div class="card__title">{component.title}</div>
+                  <div class="cap card__category">{component.categoryTitle}</div>
+                </div>
+                <span class="card__arrow" aria-hidden="true">
+                  →
+                </span>
+              </div>
             </a>
           ))
         }
       </div>
 
-      <p class="empty-state" data-empty-state hidden>No components match that search.</p>
+      <div class="empty" data-empty-state hidden>
+        <p class="empty__title">No components match that search.</p>
+        <p class="cap">Try another name or category</p>
+      </div>
     </main>
 
-    <aside class="gallery__rail">
-      <div class="promo-card">
-        <h2>Star Shadermix on GitHub</h2>
-        <p>Open source, MIT licensed. Help us reach more Astro & Webflow developers.</p>
-        <a
-          class="promo-card__cta"
-          href="https://github.com/bedantatwork/shadermix"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Star on GitHub
+    <aside class="rail" aria-label="Community">
+      <div class="box">
+        <div class="box__head">
+          <h2 class="box__title">Sponsors</h2>
+          <span class="cap">Keeps it free</span>
+        </div>
+        <div class="cap box__tier">Diamond</div>
+        <div class="box__diamonds">
+          {
+            [0, 1].map(() => (
+              <a class="slot slot--lg" href={GITHUB} target="_blank" rel="noreferrer">
+                <span class="sm-glyph-fill slot__fill" aria-hidden="true" />
+                <span class="slot__name">[Sponsor logo]</span>
+              </a>
+            ))
+          }
+        </div>
+        <div class="cap box__tier box__tier--gap">Silver</div>
+        <div class="box__silvers">
+          {
+            [0, 1].map(() => (
+              <a class="slot slot--sm" href={GITHUB} target="_blank" rel="noreferrer">
+                [Logo]
+              </a>
+            ))
+          }
+        </div>
+        <a class="sm-btn sm-btn--outline sm-btn--block box__cta" href="/#sponsors">
+          Become a sponsor <span aria-hidden="true">→</span>
         </a>
       </div>
-      <div class="sponsor-card">
-        <p class="sponsor-card__heading">Built with Shadermix</p>
-        <p class="sponsor-card__empty">Showcase coming soon.</p>
+
+      <div class="box box--dashed box--flush">
+        <div class="showcase__cells" aria-hidden="true">
+          <div></div>
+          <div class="showcase__glyph"><div class="sm-glyph-fill"></div></div>
+          <div></div>
+        </div>
+        <div class="showcase__body">
+          <h2 class="box__title box__title--sm">Built with Shadermix</h2>
+          <p class="showcase__text">Showcase coming soon.</p>
+        </div>
       </div>
     </aside>
   </div>
@@ -130,6 +182,7 @@ const categories = getCategories();
   import { createAurora } from "@shadermix/core/aurora";
   import { createGrainGradient } from "@shadermix/core/grain-gradient";
   import { createMeshGradient } from "@shadermix/core/mesh-gradient";
+  import { brandPresets } from "../../lib/brand-presets";
 
   // Gallery cards are deliberately NOT wired through the sm-effect attribute
   // auto-init system — they need hover/in-view-gated lifecycle (plan §8.6),
@@ -152,7 +205,7 @@ const categories = getCategories();
     const slug = card.dataset.previewSlug;
     const factory = slug ? factories[slug] : undefined;
     if (!factory) return;
-    instances.set(card, factory(card));
+    instances.set(card, factory(card, brandPresets[slug ?? ""]));
   }
 
   function stopCard(card: HTMLElement): void {
@@ -220,6 +273,7 @@ const categories = getCategories();
   const cardLinks = [...document.querySelectorAll<HTMLElement>("[data-card]")];
   const emptyState = document.querySelector<HTMLElement>("[data-empty-state]");
   const stateChip = document.querySelector<HTMLElement>("[data-state-chip]");
+  const shownCount = document.querySelector<HTMLElement>("[data-shown]");
   const searchInput = document.querySelector<HTMLInputElement>("[data-search-input]");
   const filterInput = document.querySelector<HTMLInputElement>("[data-filter-input]");
   const categorySelect = document.querySelector<HTMLSelectElement>("[data-category-select]");
@@ -243,11 +297,14 @@ const categories = getCategories();
     }
 
     if (emptyState) emptyState.hidden = visible > 0;
+    if (shownCount) shownCount.textContent = String(visible);
     if (grid) grid.hidden = visible === 0;
 
     if (stateChip) {
       const label = category
-        ? categoryButtons.find((b) => b.dataset.category === category)?.textContent?.trim()
+        ? categoryButtons
+            .find((b) => b.dataset.category === category)
+            ?.firstChild?.textContent?.trim()
         : null;
       stateChip.textContent = query
         ? `${visible} result${visible === 1 ? "" : "s"}`
@@ -276,7 +333,9 @@ const categories = getCategories();
   function setCategory(next: string): void {
     category = next;
     for (const button of categoryButtons) {
-      button.classList.toggle("category-tabs__item--active", button.dataset.category === next);
+      const on = button.dataset.category === next;
+      button.classList.toggle("pill--on", on);
+      button.setAttribute("aria-pressed", String(on));
     }
     if (categorySelect && categorySelect.value !== next) categorySelect.value = next;
     applyFilters();
@@ -303,277 +362,472 @@ const categories = getCategories();
 </script>
 
 <style>
-  .gallery {
+  /* design-refs/claude-design/components/Components.dc.html */
+  .layout {
     display: grid;
-    grid-template-columns: var(--sm-sidebar-width) 1fr var(--sm-rail-width);
-    gap: var(--sm-space-4);
-    max-width: 1440px;
+    grid-template-columns: 240px minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    max-width: 1392px;
     margin: 0 auto;
-    padding: var(--sm-space-4);
+    padding: 32px 24px 96px;
   }
 
-  @media (max-width: 1200px) {
-    .gallery {
-      grid-template-columns: var(--sm-sidebar-width) 1fr;
-    }
-    .gallery__rail {
-      display: none;
-    }
-  }
-
-  @media (max-width: 860px) {
-    .gallery {
-      grid-template-columns: 1fr;
-    }
-    .gallery__sidebar {
-      display: none;
-    }
-  }
-
-  .gallery__sidebar {
-    border: 1px solid var(--sm-color-border);
-    border-radius: var(--sm-radius-lg);
-    padding: var(--sm-space-3);
-    align-self: start;
+  /* ---- sidebar ---- */
+  .side {
     position: sticky;
-    top: calc(var(--sm-topbar-height) + var(--sm-space-4));
+    top: calc(var(--nav-height) + 24px);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 16px 0 12px;
+  }
+
+  .side__top {
+    padding: 0 12px;
     display: flex;
     flex-direction: column;
-    gap: var(--sm-space-3);
+    gap: 12px;
   }
 
-  .chip {
-    display: inline-block;
-    width: fit-content;
-    font-size: var(--sm-text-xs);
-    color: var(--sm-color-text-muted);
-    border: 1px solid var(--sm-color-border);
-    border-radius: 999px;
-    padding: var(--sm-space-1) var(--sm-space-2);
+  .side__state {
+    color: var(--ink-secondary);
   }
 
-  .category-tabs {
+  .side__cats {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sm-space-1);
+    gap: 6px;
   }
 
-  .category-tabs__item {
-    font-size: var(--sm-text-xs);
-    color: var(--sm-color-text-muted);
-    background: transparent;
-    border: 1px solid var(--sm-color-border);
-    border-radius: var(--sm-radius-sm);
-    padding: var(--sm-space-1) var(--sm-space-2);
-    cursor: pointer;
-  }
-
-  .category-tabs__item--active {
-    color: var(--sm-color-accent-foreground);
-    background: var(--sm-color-accent);
-    border-color: var(--sm-color-accent);
-  }
-
-  .filter-input,
-  .search-input,
-  .select {
-    font: inherit;
-    font-size: var(--sm-text-sm);
-    color: var(--sm-color-text);
-    background: var(--sm-color-card);
-    border: 1px solid var(--sm-color-border);
-    border-radius: var(--sm-radius-sm);
-    padding: var(--sm-space-2) var(--sm-space-3);
-  }
-
-  .filter-input {
-    width: 100%;
-  }
-
-  .sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sm-space-4);
-  }
-
-  .sidebar-nav__group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sm-space-1);
-  }
-
-  .sidebar-nav__heading {
-    font-size: var(--sm-text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--sm-color-text-muted);
-    margin: 0 0 var(--sm-space-1);
-  }
-
-  .sidebar-nav a {
-    font-size: var(--sm-text-sm);
-    text-decoration: none;
-    color: var(--sm-color-text-muted);
-    padding: var(--sm-space-1) var(--sm-space-2);
-    border-radius: var(--sm-radius-sm);
+  .side a {
     display: flex;
     align-items: center;
-    gap: var(--sm-space-2);
+    gap: 10px;
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-secondary);
   }
 
-  .sidebar-nav a:hover {
-    color: var(--sm-color-text);
-    background: var(--sm-color-card);
+  .side a:hover {
+    color: var(--ink);
+    background: var(--surface-100);
+  }
+
+  .side__grp {
+    padding: 24px 12px 8px;
+  }
+
+  .mini {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
   .pill {
-    font-size: 0.65rem;
-    color: var(--sm-color-accent-foreground);
-    background: var(--sm-color-accent);
-    border-radius: 999px;
-    padding: 0 var(--sm-space-1);
-  }
-
-  .gallery__main-head {
-    display: flex;
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--sm-space-3);
-    margin-bottom: var(--sm-space-4);
+    gap: 8px;
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
   }
 
-  .gallery__main-head h1 {
-    font-size: var(--sm-text-xl);
-    margin: 0;
+  .pill:hover {
+    border-color: var(--ink);
   }
 
-  .gallery__controls {
+  .pill:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .pill--on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-accent);
+  }
+
+  .pill__count {
+    opacity: 0.7;
+  }
+
+  .field {
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .field::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .field:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .field--square {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .field--search {
+    width: 200px;
+  }
+
+  select.field {
+    padding-right: 12px;
+  }
+
+  /* ---- main ---- */
+  .main {
+    min-width: 0;
+  }
+
+  .main__head {
     display: flex;
-    gap: var(--sm-space-2);
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
   }
 
-  .card-grid {
+  .main__count {
+    margin-bottom: 12px;
+  }
+
+  .main__title {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 400;
+  }
+
+  .main__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--sm-space-4);
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
   }
 
-  @media (max-width: 1200px) {
-    .card-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 560px) {
-    .card-grid {
-      grid-template-columns: 1fr;
-    }
+  .grid[hidden] {
+    display: none;
   }
 
   .card {
     display: block;
-    text-decoration: none;
-    color: inherit;
-    border: 1px solid var(--sm-color-border);
-    border-radius: var(--sm-radius-lg);
-    padding: var(--sm-space-2);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
   }
 
   .card[hidden] {
     display: none;
   }
 
-  .empty-state {
-    color: var(--sm-color-text-muted);
-    text-align: center;
-    padding: var(--sm-space-5) 0;
+  .card:hover {
+    border-color: var(--ink);
+    color: var(--ink);
   }
 
-  .card:hover {
-    border-color: var(--sm-color-text-muted);
+  .card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   .card__preview {
     position: relative;
     aspect-ratio: 16 / 10;
-    border-radius: var(--sm-radius-md);
     overflow: hidden;
-    background: var(--sm-color-card);
-    margin-bottom: var(--sm-space-2);
+    background: var(--surface-300);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card__preview :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Idle state: a faint glyph field until the live preview starts. */
+  .card__idle {
+    position: absolute;
+    inset: 0;
+    opacity: 0.18;
   }
 
   .card__badge {
     position: absolute;
-    top: var(--sm-space-2);
-    left: var(--sm-space-2);
+    top: 10px;
+    left: 10px;
     z-index: 1;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: var(--sm-color-accent-foreground);
-    background: var(--sm-color-accent);
-    border-radius: var(--sm-radius-sm);
-    padding: 2px var(--sm-space-1);
+    height: 22px;
+    font-size: 11px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+
+  .card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
   }
 
   .card__title {
-    margin: 0;
-    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
   .card__category {
-    margin: 0;
-    font-size: var(--sm-text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--sm-color-text-muted);
+    margin-top: 6px;
   }
 
-  .gallery__rail {
+  .card__arrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  .empty {
+    padding: 64px 24px;
+    border: 1px dashed var(--line);
+    text-align: center;
+  }
+
+  .empty[hidden] {
+    display: none;
+  }
+
+  .empty__title {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+
+  .empty .cap {
+    margin: 0;
+  }
+
+  /* ---- right rail ---- */
+  .rail {
     display: flex;
     flex-direction: column;
-    gap: var(--sm-space-3);
-    align-self: start;
+    gap: 24px;
   }
 
-  .promo-card,
-  .sponsor-card {
-    border: 1px solid var(--sm-color-border);
-    border-radius: var(--sm-radius-lg);
-    padding: var(--sm-space-4);
+  .box {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 20px;
   }
 
-  .promo-card h2 {
-    font-size: var(--sm-text-lg);
-    margin: 0 0 var(--sm-space-2);
+  .box--dashed {
+    border-style: dashed;
   }
 
-  .promo-card p {
-    color: var(--sm-color-text-muted);
-    font-size: var(--sm-text-sm);
+  .box--flush {
+    padding: 0;
   }
 
-  .promo-card__cta {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    font-weight: 600;
-    color: var(--sm-color-accent-foreground);
-    background: var(--sm-color-accent);
-    border-radius: var(--sm-radius-sm);
-    padding: var(--sm-space-2);
-    margin-top: var(--sm-space-3);
+  .box__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
   }
 
-  .sponsor-card__heading {
-    font-weight: 500;
-    margin: 0 0 var(--sm-space-1);
-  }
-
-  .sponsor-card__empty {
-    color: var(--sm-color-text-muted);
-    font-size: var(--sm-text-sm);
+  .box__title {
     margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+
+  .box__title--sm {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .box__tier {
+    margin-bottom: 10px;
+  }
+
+  .box__tier--gap {
+    margin-top: 20px;
+  }
+
+  .box__diamonds {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .box__silvers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px dashed var(--line);
+  }
+
+  .slot:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .slot--lg {
+    height: 80px;
+    font-size: 18px;
+  }
+
+  .slot--sm {
+    height: 52px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .slot__fill {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+  }
+
+  .slot__name {
+    position: relative;
+    background: var(--bg);
+    padding: 2px 8px;
+  }
+
+  .sm-btn.box__cta {
+    margin-top: 20px;
+    justify-content: space-between;
+  }
+
+  .showcase__cells {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line-subtle);
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .showcase__cells > div {
+    height: 56px;
+    background: var(--bg);
+  }
+
+  .showcase__glyph {
+    position: relative;
+  }
+
+  .showcase__glyph .sm-glyph-fill {
+    position: absolute;
+    inset: 0;
+    opacity: 0.2;
+  }
+
+  .showcase__body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .showcase__text {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  /* ---- responsive (mockup: rail drops under at 1200, single column at 860) ---- */
+  @media (max-width: 1200px) {
+    .layout {
+      grid-template-columns: 240px minmax(0, 1fr);
+    }
+    .rail {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 24px var(--gutter) 64px;
+    }
+    /* On phones the sidebar becomes a compact filter block above the grid;
+       the long link list is redundant with the cards and the nav menu. */
+    .side {
+      position: static;
+    }
+    .side nav {
+      display: none;
+    }
+    .rail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .main__title {
+      font-size: 36px;
+    }
+    .main__controls,
+    .field--search {
+      width: 100%;
+    }
+    .field--search {
+      flex: 1 1 100%;
+    }
+    .main__controls select {
+      flex: 1 1 0;
+    }
   }
 </style>

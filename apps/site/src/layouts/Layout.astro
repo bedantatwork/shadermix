@@ -2,13 +2,20 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import "../styles/tokens.css";
+import "../styles/system.css";
 
 export interface Props {
   title: string;
   description?: string;
+  /** "full" = community footer with subscribe + link columns (home); "slim" elsewhere. */
+  footer?: "full" | "slim";
 }
 
-const { title, description = "Shaders and motion for Astro & Webflow." } = Astro.props;
+const {
+  title,
+  description = "Shaders and motion for Astro & Webflow.",
+  footer = "slim",
+} = Astro.props;
 ---
 
 <html lang="en">
@@ -17,10 +24,17 @@ const { title, description = "Shaders and motion for Astro & Webflow." } = Astro
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap"
+    />
   </head>
-  <body>
+  <body class="sm-root sm-grid">
     <Header />
     <slot />
-    <Footer />
+    <Footer variant={footer} />
   </body>
 </html>

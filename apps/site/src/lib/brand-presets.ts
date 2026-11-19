@@ -1,0 +1,19 @@
+// Site-side effect presets in the style guide's effects spectrum
+// (fx-blue → fx-violet → fx-cyan, fx-magenta as a ≤10% hot spot). These are
+// how effects are *shown* on shadermix.com; they don't change the library's
+// own defaults in @shadermix/core.
+export const FX = {
+  deep: "#14143a",
+  blue: "#3d3dff",
+  violet: "#8b6cff",
+  cyan: "#5ef0ff",
+  magenta: "#ff5fc8",
+  core: "#f2fbff",
+  bg: "#0b0b0b",
+} as const;
+
+export const brandPresets: Record<string, Record<string, unknown>> = {
+  aurora: { colors: [FX.blue, FX.violet, FX.cyan], speed: 0.5 },
+  "mesh-gradient": { colors: [FX.deep, FX.blue, FX.violet, FX.cyan], speed: 0.35 },
+  "grain-gradient": { colors: [FX.bg, FX.blue, FX.violet], speed: 0.3 },
+};
