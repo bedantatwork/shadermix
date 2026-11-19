@@ -5,6 +5,39 @@
 
 ---
 
+## 2026-11-19 (late afternoon) — Every remaining page designed
+
+**Status:** All site pages now use the style guide. Committed locally
+(`0db8c6c`), not pushed. lint/typecheck/test(20)/build green; checked via
+headless-Chrome screenshots at 1440px and 390px.
+
+**Shipped:** docs (3-column, "On this page", pager, mobile toggle menu), blog
+index + tag pages (featured post with live effect, tag pills, card grid),
+article page (share buttons, author/date rail, scroll-spy "Jump to
+section", components used, more posts), component detail (live preview stage,
+pill tabs, responsive props table, facts rail), changelog. Bedant's Sanity
+blog screenshots were used for structure only. Shared styles in
+`system.css`: `.sm-prose`, `.sm-codeblock`, `.sm-page-head`, `.sm-pill`,
+`.sm-tag`, `.sm-avatar`.
+
+**Fixed along the way:** footer looked unstyled for Bedant — the dev server
+was serving a *stale cached* copy of the old footer CSS; fix = restart dev
+with `rm -rf apps/site/node_modules/.vite`. If a page looks half-styled
+locally after a big rewrite, restart dev before debugging code.
+`<details>` can't be force-opened by CSS once JS closes it → docs mobile menu
+uses a button + class instead. Flex items need `min-width: 0` or long code
+lines widen the page.
+
+**Decisions:** component detail preview + snippets use the fx-spectrum
+preset (what you see = what you paste); props table still lists true library
+defaults. Avatars are initials on a white cell (no photos needed).
+
+**Still open:** same list as below (glyph-matrix/dither effects, core default
+colours, placeholders), plus: authors have no `role` field yet for the
+article byline, and posts have no cover images.
+
+---
+
 ## 2026-11-19 (afternoon) — Design system + home page + gallery restyle
 
 **Status:** Built, committed locally (not pushed), awaiting Bedant's visual
