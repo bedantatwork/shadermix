@@ -1,0 +1,323 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#0b0b0b;--surface-100:#141414;--surface-200:#212121;--surface-300:#242424;--line:#353535;--line-subtle:#202020;--ink:#ffffff;--ink-secondary:#b9b9b9;--ink-muted:#797979;--glyph:#9d9d9d;--accent:#5ef0ff;--on-accent:#0b0b0b;--success:#59b984;--info:#027fff;--fx-blue:#3d3dff;--fx-violet:#8b6cff;--fx-cyan:#5ef0ff;--fx-magenta:#ff5fc8;--fx-core:#f2fbff;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;--radius-none:0;--radius-xs:2px;--radius-md:10px;--radius-pill:9999px;--nav-height:72px;--control-sm:36px;--control-md:44px;--cta-height:72px;--container:1344px;--hairline:1px;--font-display:"Inter Tight", "Helvetica Neue", Arial, sans-serif;--font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;--text-display-hero:400 72px/1 var(--font-display);--text-display-1:400 56px/1.05 var(--font-display);--text-display-2:400 48px/1.05 var(--font-display);--text-quote:italic 400 40px/1.05 var(--font-display);--text-heading-1:400 36px/1.1 var(--font-display);--text-stat:400 32px/1 var(--font-display);--text-cta-label:400 30px/1 var(--font-display);--text-heading-2:400 24px/1.2 var(--font-display);--text-lede:400 22px/1.3 var(--font-display);--text-heading-3:400 20px/1.25 var(--font-display);--text-body-lg:400 18px/1.3 var(--font-display);--text-body:400 16px/1.25 var(--font-display);--text-price:400 52px/1 var(--font-display);--text-mono-chip:400 14px/1 var(--font-mono);--text-mono-label:400 13px/1 var(--font-mono);--text-mono-body:400 13px/1.5 var(--font-mono);--text-mono-caption:400 11px/1.2 var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shadermix — Components</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shadermix/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<style>
+:root{--bg:#0b0b0b;--surface-100:#141414;--surface-200:#212121;--surface-300:#242424;--line:#353535;--line-subtle:#202020;--ink:#ffffff;--ink-secondary:#b9b9b9;--ink-muted:#797979;--glyph:#9d9d9d;--accent:#5ef0ff;--on-accent:#0b0b0b;--success:#59b984;--info:#027fff;--fx-blue:#3d3dff;--fx-violet:#8b6cff;--fx-cyan:#5ef0ff;--fx-magenta:#ff5fc8;--fx-core:#f2fbff;--font-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--radius-xs:2px;--radius-md:10px;--radius-pill:9999px;--nav-height:72px;--control-sm:36px;--control-md:44px;--cta-height:56px}
+body{margin:0;background:#0b0b0b}
+a{color:#ffffff}a:hover{color:#5ef0ff}
+.cap{font-family:var(--font-mono);font-size:11px;line-height:1.2;letter-spacing:0.02em;text-transform:uppercase;color:#797979}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.side a{display:flex;align-items:center;gap:10px;padding:8px 12px;font-family:var(--font-mono);font-size:13px;line-height:1.4;color:#b9b9b9}
+.side a:hover{color:#ffffff;background:#141414}
+.side .grp{padding:24px 12px 8px}
+.mini{display:inline-flex;align-items:center;height:18px;padding:0 6px;border:1px solid #353535;border-radius:2px;font-family:var(--font-mono);font-size:10px;letter-spacing:0.02em;text-transform:uppercase;color:#ffffff}
+.pill{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border:1px solid #353535;border-radius:9999px;cursor:pointer;font-family:var(--font-mono);font-size:12px;line-height:1;text-transform:uppercase}
+.pill:hover{border-color:#ffffff}
+.pill:focus-visible{outline:2px solid #5ef0ff;outline-offset:2px}
+.card{display:block;border:1px solid #353535;background:#0b0b0b;color:#ffffff}
+.card:hover{border-color:#ffffff;color:#ffffff}
+.card:focus-visible{outline:2px solid #5ef0ff;outline-offset:2px}
+.field{box-sizing:border-box;height:40px;padding:0 16px;border:1px solid #353535;border-radius:9999px;background:#0b0b0b;color:#ffffff;font-family:var(--font-mono);font-size:13px}
+.field::placeholder{color:#797979}
+.field:focus-visible{outline:2px solid #5ef0ff;outline-offset:2px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr) 300px;gap:24px;align-items:start}
+.foot a{font-family:var(--font-mono);font-size:13px;color:#b9b9b9}
+.foot a:hover{color:#ffffff}
+@media (max-width: 1200px){
+.layout{grid-template-columns:240px minmax(0,1fr)}
+.rail{grid-column:1 / -1;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 860px){
+.layout{grid-template-columns:minmax(0,1fr)}
+.rail{grid-template-columns:minmax(0,1fr) !important}
+.sm-nav__links{display:none !important}
+.page-title{font-size:36px !important}
+}
+</style>
+</helmet>
+<div class="sm-root sm-grid" style="min-height: 100%; background-color: #0b0b0b; display: flex; flex-direction: column;">
+
+<!-- NAV -->
+<nav class="sm-nav" aria-label="Main">
+<div class="sm-nav__left">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #ffffff;">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 10px); grid-auto-rows: 10px; gap: 2px;"><span style="background: #ffffff;"></span><span style="background: #353535;"></span><span style="background: #353535;"></span><span style="background: #ffffff;"></span></span>
+<span class="sm-wordmark">Shadermix</span>
+</a>
+<div class="sm-nav__links sm-label" style="align-items: center;">
+<a href="#top" aria-current="page" style="padding: 8px 12px; border: 1px solid #353535;">Components</a>
+<a href="Main.dc.html#install">Docs</a>
+<a href="#top">Changelog</a>
+<a href="#top">Blog</a>
+</div>
+</div>
+<div class="sm-nav__actions" style="gap: 8px;">
+<a class="sm-btn sm-btn--outline" href="https://github.com">GitHub ↗</a>
+<a class="sm-btn sm-btn--light" href="Main.dc.html#install">Get started</a>
+</div>
+</nav>
+
+<div id="top" class="layout" style="width: 100%; max-width: 1392px; box-sizing: border-box; margin: 0 auto; padding: 32px 24px 96px; flex-grow: 1;">
+
+<!-- SIDEBAR -->
+<aside class="side" aria-label="Library navigation" style="border: 1px solid #353535; background: #0b0b0b; padding: 16px 0 12px;">
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 12px;">
+<span class="cap" style="color: #b9b9b9;">{{viewing}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px;" role="group" aria-label="Filter by category">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="2">
+<button type="button" class="pill" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="background: {{c.bg}}; color: {{c.color}}; border-color: {{c.bd}};">{{c.label}} <span style="opacity: 0.7;">{{c.count}}</span></button>
+</sc-for>
+</div>
+<label for="filter" class="vh">Filter components</label>
+<input id="filter" class="field" type="search" placeholder="Filter 3 components…" value="{{q}}" onInput="{{onQuery}}" style="width: 100%; border-radius: 0;">
+</div>
+<div class="grp cap">Get started</div>
+<a href="#top">Introduction</a>
+<a href="#top">Installation</a>
+<a href="#top">Changelog</a>
+<div class="grp cap">Backgrounds</div>
+<a href="#top">Aurora <span class="mini">New</span></a>
+<a href="#top">Mesh Gradient <span class="mini">New</span></a>
+<a href="#top">Grain Gradient <span class="mini">New</span></a>
+</aside>
+
+<!-- MAIN -->
+<main style="min-width: 0;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid #353535; margin-bottom: 24px;">
+<div>
+<div class="cap" style="margin-bottom: 12px;">Library · {{shown}} of 3</div>
+<h1 class="page-title" style="margin: 0; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 400;">Components</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<label for="q" class="vh">Search components</label>
+<input id="q" class="field" type="search" placeholder="Search…" value="{{q}}" onInput="{{onQuery}}" style="width: 200px;">
+<label for="cat" class="vh">Category</label>
+<select id="cat" class="field" onChange="{{onCat}}" value="{{cat}}" style="padding-right: 12px;">
+<option value="all">All components</option>
+<option value="bg">Backgrounds</option>
+</select>
+<label for="sort" class="vh">Sort</label>
+<select id="sort" class="field" style="padding-right: 12px;">
+<option>Newest</option>
+<option>A–Z</option>
+</select>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px;">
+<sc-for list="{{cards}}" as="it" hint-placeholder-count="3">
+<a class="card" href="#top">
+<div style="position: relative; aspect-ratio: 16 / 10; background: #242424; overflow: hidden; border-bottom: 1px solid #353535;">
+<canvas ref="{{it.ref}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+<span class="sm-badge" style="position: absolute; top: 10px; left: 10px; height: 22px; font-size: 11px; background: #0b0b0b; border: 1px solid #353535;">New</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px;">
+<div>
+<div style="font-size: 20px; line-height: 1.25; letter-spacing: -0.01em;">{{it.name}}</div>
+<div class="cap" style="margin-top: 6px;">Backgrounds</div>
+</div>
+<span aria-hidden="true" style="font-family: var(--font-mono); font-size: 13px; color: #b9b9b9;">→</span>
+</div>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<div style="padding: 64px 24px; border: 1px dashed #353535; text-align: center;">
+<p style="margin: 0 0 8px; font-size: 20px;">No components match that search.</p>
+<p class="cap" style="margin: 0;">Try another name or category</p>
+</div>
+</sc-if>
+</main>
+
+<!-- RIGHT RAIL -->
+<aside class="rail" aria-label="Community" style="display: flex; flex-direction: column; gap: 24px;">
+<div style="border: 1px solid #353535; background: #0b0b0b; padding: 20px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px;">
+<h2 style="margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 400;">Sponsors</h2>
+<span class="cap">Keeps it free</span>
+</div>
+<div class="cap" style="margin-bottom: 10px;">Diamond</div>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<a href="https://github.com" style="position: relative; display: grid; place-items: center; height: 80px; border: 1px dashed #353535; font-size: 18px; overflow: hidden;"><span class="sm-glyph-fill" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.1;"></span><span style="position: relative; background: #0b0b0b; padding: 2px 8px;">[Sponsor logo]</span></a>
+<a href="https://github.com" style="position: relative; display: grid; place-items: center; height: 80px; border: 1px dashed #353535; font-size: 18px; overflow: hidden;"><span class="sm-glyph-fill" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.1;"></span><span style="position: relative; background: #0b0b0b; padding: 2px 8px;">[Sponsor logo]</span></a>
+</div>
+<div class="cap" style="margin: 20px 0 10px;">Silver</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+<a href="https://github.com" style="display: grid; place-items: center; height: 52px; border: 1px dashed #353535; font-family: var(--font-mono); font-size: 12px; color: #b9b9b9;">[Logo]</a>
+<a href="https://github.com" style="display: grid; place-items: center; height: 52px; border: 1px dashed #353535; font-family: var(--font-mono); font-size: 12px; color: #b9b9b9;">[Logo]</a>
+</div>
+<a class="sm-btn sm-btn--outline sm-btn--block" href="Main.dc.html#sponsors" style="margin-top: 20px; justify-content: space-between;">Become a sponsor <span aria-hidden="true">→</span></a>
+</div>
+
+<div style="border: 1px dashed #353535; background: #0b0b0b;">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #202020; border-bottom: 1px dashed #353535;" aria-hidden="true">
+<div style="height: 56px; background: #0b0b0b;"></div>
+<div style="height: 56px; background: #0b0b0b; position: relative;"><div class="sm-glyph-fill" style="position: absolute; inset: 0; opacity: 0.2;"></div></div>
+<div style="height: 56px; background: #0b0b0b;"></div>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 8px;">
+<h2 style="margin: 0; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 400;">Built with Shadermix</h2>
+<p style="margin: 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: #b9b9b9;">Showcase coming soon.</p>
+</div>
+</div>
+</aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="foot" style="border-top: 1px solid #353535; padding: 32px 24px;">
+<div style="max-width: 1344px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+<span class="cap">© 2026 Shadermix · MIT licensed</span>
+<div style="display: flex; gap: 24px;">
+<a href="https://github.com">GitHub ↗</a>
+<a href="Main.dc.html#install">Docs</a>
+<a href="#top">Changelog</a>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"animate":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  setup() {
+    if (this._lut) return;
+    this._cvs = {};
+    this._refs = {};
+    const st = [[0, [11, 11, 11]], [0.35, [61, 61, 255]], [0.6, [139, 108, 255]], [0.82, [94, 240, 255]], [1, [242, 251, 255]]];
+    this._lut = [];
+    for (let i = 0; i < 64; i++) {
+      const v = i / 63; let j = 0;
+      while (j < st.length - 2 && v > st[j + 1][0]) j++;
+      const a = st[j], b = st[j + 1], f = (v - a[0]) / (b[0] - a[0]);
+      const c = a[1].map((x, k) => Math.round(x + (b[1][k] - x) * f));
+      this._lut.push('rgb(' + c.join(',') + ')');
+    }
+  }
+  refFor(id, mode) {
+    if (!this._refs[id]) this._refs[id] = (el) => { if (el) this._cvs[id] = { el: el, mode: mode }; else delete this._cvs[id]; };
+    return this._refs[id];
+  }
+  items() {
+    return [
+      { id: 'aurora', name: 'Aurora', mode: 'aurora' },
+      { id: 'mesh', name: 'Mesh Gradient', mode: 'mesh' },
+      { id: 'grain', name: 'Grain Gradient', mode: 'grain' }
+    ];
+  }
+  componentDidMount() {
+    this.setup();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let last = 0;
+    const loop = (now) => {
+      this._raf = requestAnimationFrame(loop);
+      if (now - last < 33) return;
+      last = now;
+      const t = (reduce || this.props.animate === false) ? 6 : now / 1000;
+      for (const k in this._cvs) this.draw(this._cvs[k].el, this._cvs[k].mode, t);
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this._raf); }
+  col(v) { return this._lut[Math.max(0, Math.min(63, (v * 63) | 0))]; }
+  draw(el, mode, t) {
+    const w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (el.width !== W || el.height !== H) { el.width = W; el.height = H; }
+    const c = el.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = '#0b0b0b'; c.fillRect(0, 0, w, h);
+    if (mode === 'aurora') this.fxAurora(c, w, h, t);
+    else if (mode === 'mesh') this.fxMesh(c, w, h, t);
+    else if (mode === 'grain') this.fxGrain(c, w, h, t);
+  }
+  fxAurora(c, w, h, t) {
+    const s = 4;
+    for (let y = 0; y < h; y += s) {
+      for (let x = 0; x < w; x += s) {
+        const nx = x / w, ny = y / h;
+        const band = ny - (0.5 + 0.18 * Math.sin(nx * 5 + t * 0.6) + 0.08 * Math.sin(nx * 11 - t * 0.9));
+        let v = Math.exp(-band * band * 26) * (0.65 + 0.35 * Math.sin(nx * 9 + t * 1.1 + ny * 4));
+        v *= 0.8 + 0.2 * Math.sin(x * 0.08 + t * 2);
+        if (v < 0.05) continue;
+        c.fillStyle = this.col(v);
+        c.fillRect(x, y, s - 1, s - 1);
+      }
+    }
+  }
+  fxMesh(c, w, h, t) {
+    const blobs = [
+      [0.25 + 0.15 * Math.sin(t * 0.5), 0.35 + 0.2 * Math.cos(t * 0.4), 0.7, '61,61,255'],
+      [0.7 + 0.15 * Math.cos(t * 0.45), 0.4 + 0.2 * Math.sin(t * 0.6), 0.6, '139,108,255'],
+      [0.5 + 0.25 * Math.sin(t * 0.3 + 2), 0.75 + 0.1 * Math.cos(t * 0.5), 0.5, '94,240,255'],
+      [0.85 + 0.08 * Math.sin(t * 0.7), 0.85 + 0.08 * Math.cos(t * 0.8), 0.25, '255,95,200']
+    ];
+    c.globalCompositeOperation = 'screen';
+    for (const b of blobs) {
+      const r = b[2] * Math.max(w, h);
+      const g = c.createRadialGradient(b[0] * w, b[1] * h, 0, b[0] * w, b[1] * h, r);
+      g.addColorStop(0, 'rgba(' + b[3] + ',0.9)');
+      g.addColorStop(1, 'rgba(' + b[3] + ',0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, w, h);
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+  fxGrain(c, w, h, t) {
+    const s = 3;
+    for (let y = 0; y < h; y += s) {
+      for (let x = 0; x < w; x += s) {
+        const nx = x / w, ny = y / h;
+        let v = 0.15 + 0.75 * (1 - ny) * (0.6 + 0.4 * Math.sin(nx * 3 + t * 0.5));
+        v += (Math.random() - 0.5) * 0.35;
+        if (v < 0.06) continue;
+        c.fillStyle = this.col(v);
+        c.fillRect(x, y, s, s);
+      }
+    }
+  }
+  renderVals() {
+    this.setup();
+    const all = this.items();
+    const cat = (this.state && this.state.cat) || 'all';
+    const q = (this.state && this.state.q) || '';
+    const ql = q.trim().toLowerCase();
+    const list = all.filter((e) => !ql || e.name.toLowerCase().indexOf(ql) !== -1);
+    const defs = [['all', 'All'], ['bg', 'Backgrounds']];
+    return {
+      viewing: cat === 'all' ? 'Viewing all components' : 'Viewing backgrounds',
+      cats: defs.map(([id, label]) => ({
+        label: label, count: all.length, on: cat === id,
+        bg: cat === id ? '#ffffff' : 'transparent',
+        color: cat === id ? '#0b0b0b' : '#b9b9b9',
+        bd: cat === id ? '#ffffff' : '#353535',
+        pick: () => this.setState({ cat: id })
+      })),
+      cat: cat,
+      q: q,
+      cards: list.map((e) => ({ name: e.name, ref: this.refFor(e.id, e.mode) })),
+      shown: list.length,
+      empty: list.length === 0,
+      onQuery: (ev) => this.setState({ q: ev.target.value }),
+      onCat: (ev) => this.setState({ cat: ev.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

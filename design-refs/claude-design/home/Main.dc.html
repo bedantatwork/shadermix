@@ -1,0 +1,599 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#0b0b0b;--surface-100:#141414;--surface-200:#212121;--surface-300:#242424;--line:#353535;--line-subtle:#202020;--ink:#ffffff;--ink-secondary:#b9b9b9;--ink-muted:#797979;--glyph:#9d9d9d;--accent:#5ef0ff;--on-accent:#0b0b0b;--success:#59b984;--info:#027fff;--fx-blue:#3d3dff;--fx-violet:#8b6cff;--fx-cyan:#5ef0ff;--fx-magenta:#ff5fc8;--fx-core:#f2fbff;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;--radius-none:0;--radius-xs:2px;--radius-md:10px;--radius-pill:9999px;--nav-height:72px;--control-sm:36px;--control-md:44px;--cta-height:72px;--container:1344px;--hairline:1px;--font-display:"Inter Tight", "Helvetica Neue", Arial, sans-serif;--font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;--text-display-hero:400 72px/1 var(--font-display);--text-display-1:400 56px/1.05 var(--font-display);--text-display-2:400 48px/1.05 var(--font-display);--text-quote:italic 400 40px/1.05 var(--font-display);--text-heading-1:400 36px/1.1 var(--font-display);--text-stat:400 32px/1 var(--font-display);--text-cta-label:400 30px/1 var(--font-display);--text-heading-2:400 24px/1.2 var(--font-display);--text-lede:400 22px/1.3 var(--font-display);--text-heading-3:400 20px/1.25 var(--font-display);--text-body-lg:400 18px/1.3 var(--font-display);--text-body:400 16px/1.25 var(--font-display);--text-price:400 52px/1 var(--font-display);--text-mono-chip:400 14px/1 var(--font-mono);--text-mono-label:400 13px/1 var(--font-mono);--text-mono-body:400 13px/1.5 var(--font-mono);--text-mono-caption:400 11px/1.2 var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shadermix — Home</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shadermix/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<style>
+:root{--bg:#0b0b0b;--surface-100:#141414;--surface-200:#212121;--surface-300:#242424;--line:#353535;--line-subtle:#202020;--ink:#ffffff;--ink-secondary:#b9b9b9;--ink-muted:#797979;--glyph:#9d9d9d;--accent:#5ef0ff;--on-accent:#0b0b0b;--success:#59b984;--info:#027fff;--fx-blue:#3d3dff;--fx-violet:#8b6cff;--fx-cyan:#5ef0ff;--fx-magenta:#ff5fc8;--fx-core:#f2fbff;--font-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--radius-xs:2px;--radius-md:10px;--radius-pill:9999px;--nav-height:72px;--control-sm:36px;--control-md:44px;--cta-height:72px}
+body{margin:0;background:#0b0b0b}
+a{color:#ffffff}a:hover{color:#5ef0ff}
+.sm-cta{width:auto;min-width:200px;height:56px;padding:0 32px;font-size:20px;letter-spacing:-0.01em}
+.sm-cta-row{gap:28px}
+.cap{font-family:var(--font-mono);font-size:11px;line-height:1.2;letter-spacing:0.02em;text-transform:uppercase;color:#797979}
+.code{padding:20px 20px 20px 0;font-family:var(--font-mono);font-size:13px;line-height:1.75;color:#b9b9b9;overflow-x:auto;counter-reset:ln}
+.code .ln{white-space:pre;min-height:1.75em}
+.code .ln::before{counter-increment:ln;content:counter(ln);display:inline-block;width:20px;margin:0 18px 0 12px;text-align:right;color:#4a4a4a}
+.code .in{display:inline-block;width:2ch}
+.code .k{color:#8b6cff}
+.code .t{color:#ffffff;font-weight:500}
+.code .a{color:#ff5fc8}
+.code .s{color:#5ef0ff}
+.code .n{color:#5ef0ff}
+.code .f{color:#ffffff}
+.code .p{color:#8f8f8f}
+.code .c{color:#8f8f8f;font-style:italic}
+.iconbtn{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:44px;height:44px;cursor:pointer;color:#ffffff}
+.iconbtn:hover{color:#5ef0ff}
+.iconbtn:focus-visible{outline:2px solid #5ef0ff;outline-offset:-2px}
+.faq-q{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;justify-content:space-between;gap:24px;padding:24px;cursor:pointer;font-family:var(--font-display);font-size:20px;line-height:1.25;letter-spacing:-0.01em;color:#ffffff}
+.faq-q:hover{background:#141414}
+.faq-q:focus-visible{outline:2px solid #5ef0ff;outline-offset:-2px}
+.tcard{all:unset;box-sizing:border-box;display:block;cursor:pointer;text-align:left}
+.tcard:hover .sm-linkcard__eyebrow{color:#ffffff}
+.tcard:focus-visible{outline:2px solid #5ef0ff;outline-offset:-2px}
+.sponsor{display:flex;flex-direction:column;border:1px dashed #353535;color:#ffffff}
+.sponsor:hover{border-color:#ffffff;color:#ffffff}
+@media (max-width: 960px){
+.sm-nav__links{display:none}
+.r-stack{grid-template-columns:minmax(0,1fr) !important}
+.sm-features,.sm-pricing,.sm-linkcards{grid-template-columns:minmax(0,1fr) !important}
+.sm-feature{border-right:0 !important;border-bottom:1px dashed var(--line)}
+.sm-plan{border-left:0 !important;border-top:1px dashed var(--line)}
+.sm-plan:first-child{border-top:0}
+.sm-quote{grid-template-columns:minmax(0,1fr) !important}
+.sm-quote__text{font-size:28px !important}
+.sm-footer{grid-template-columns:1fr 1fr !important}
+.sm-section-intro{grid-template-columns:1fr !important}
+.sm-section-intro p{border-right:0 !important}
+.hero{flex-direction:column !important}
+.hero-ind{position:relative !important;left:auto !important;bottom:auto !important;width:auto !important;align-self:stretch;margin:0 24px 24px}
+.hero-title{font-size:44px !important}
+.big-title{font-size:36px !important}
+.sm-heading{font-size:32px !important}
+.sm-cta{width:100% !important}
+.sm-announce{gap:16px !important;font-size:12px !important}
+}
+</style>
+</helmet>
+<div class="sm-root sm-grid" style="min-height: 100%; background-color: #0b0b0b;">
+
+<!-- NAV -->
+<nav class="sm-nav" aria-label="Main" style="position: relative; z-index: 2;">
+<div class="sm-nav__left">
+<a href="#top" class="sm-wordmark" style="color: #ffffff;">Shadermix</a>
+<div class="sm-nav__links sm-label">
+<a href="#install">Docs</a>
+<a href="#why">Why</a>
+<a href="#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+</div>
+</div>
+<div class="sm-nav__actions">
+<a class="sm-btn sm-btn--outline" href="https://github.com">GitHub ↗</a>
+<a class="sm-btn sm-btn--light" href="#install">Get started</a>
+</div>
+</nav>
+
+<!-- ANNOUNCEMENT -->
+<div style="display: flex; justify-content: center; border-bottom: 1px solid #353535; background: #0b0b0b; position: relative; z-index: 2;">
+<div class="sm-announce">
+<span>v0.1 is out. Open source, MIT licensed.</span>
+<a class="sm-announce__link" href="#pricing">Read the roadmap →</a>
+</div>
+</div>
+
+<!-- HERO -->
+<header id="top" class="hero" style="position: relative; min-height: 760px; overflow: hidden; border-bottom: 1px solid #353535; display: flex; align-items: center; justify-content: center;">
+<canvas ref="{{fx.hero}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+<span class="sm-index" style="position: absolute; top: 24px; left: 24px;">01</span>
+<div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 128px 24px; text-align: center; max-width: 960px;">
+<span class="sm-label" style="color: #b9b9b9; background: #0b0b0b; padding: 8px 12px; border: 1px solid #353535;">Shader backgrounds · Effects · Text animations</span>
+<h1 class="hero-title" style="margin: 0; font-size: 72px; line-height: 1.0; letter-spacing: -0.035em; font-weight: 400;">One effect library for every site.</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; color: #ffffff; max-width: 640px;">Written once in WebGL. Shipped to Astro, Webflow and vanilla JS. Zero runtime dependencies.</p>
+<div class="sm-cta-row" style="margin-top: 16px; width: 100%;">
+<a class="sm-cta" href="#install">Get started</a>
+<a class="sm-cta sm-cta--light" href="#install">Read the docs</a>
+</div>
+<div class="sm-chip" style="margin-top: 8px;">
+<span><span class="sm-chip__dim">npm i</span> shadermix</span>
+<button type="button" aria-label="Copy install command" style="all: unset; cursor: pointer; display: inline-flex; color: #ffffff;">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><rect x="5" y="5" width="9" height="9"></rect><path d="M2 11V2h9"></path></svg>
+</button>
+</div>
+</div>
+
+<!-- Now-playing indicator -->
+<div class="hero-ind" role="group" aria-label="Background effect" style="position: absolute; left: 24px; bottom: 24px; z-index: 2; width: 320px; background: #0b0b0b; border: 1px solid #353535; text-align: left;">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #202020;">
+<span class="cap">Now playing</span>
+<span class="sm-mono" style="font-size: 13px; color: #b9b9b9;" aria-live="polite">{{cur.num}} / 03</span>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 20px; line-height: 1.25; letter-spacing: -0.01em;">{{cur.name}}</span>
+<span class="sm-mono" style="font-size: 13px; line-height: 1.5; color: #b9b9b9;">{{cur.desc}}</span>
+<span class="sm-mono" style="font-size: 13px; line-height: 1.5; color: #797979;">{{cur.attr}}</span>
+</div>
+<div style="display: flex; align-items: center; border-top: 1px solid #202020;">
+<button type="button" class="iconbtn" aria-label="Previous effect" onClick="{{prev}}" style="border-right: 1px solid #202020;">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>
+</button>
+<div style="display: flex; gap: 6px; padding: 0 16px; flex-grow: 1;" aria-hidden="true">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+<span style="width: 18px; height: 2px; background: {{d.bg}};"></span>
+</sc-for>
+</div>
+<button type="button" class="sm-btn sm-btn--ghost" onClick="{{next}}" style="height: 44px; padding: 0 16px; border-left: 1px solid #202020;">Next effect →</button>
+</div>
+</div>
+</header>
+
+<!-- WORKS IN -->
+<section aria-label="Supported platforms" style="border-bottom: 1px solid #353535; background: #0b0b0b;">
+<div class="r-stack" style="max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: 240px repeat(3, minmax(0, 1fr)); border-left: 1px solid #202020;">
+<div class="sm-label" style="display: flex; align-items: center; height: 72px; padding: 0 24px; color: #797979; border-right: 1px solid #202020;">Works natively in</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 72px; border-right: 1px solid #202020; font-size: 20px; letter-spacing: -0.01em;">Astro <span class="sm-label" style="color: #797979;">.astro</span></div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 72px; border-right: 1px solid #202020; font-size: 20px; letter-spacing: -0.01em;">Webflow <span class="sm-label" style="color: #797979;">&lt;script&gt;</span></div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 12px; height: 72px; border-right: 1px solid #202020; font-size: 20px; letter-spacing: -0.01em;">Vanilla JS <span class="sm-label" style="color: #797979;">ESM</span></div>
+</div>
+</section>
+
+<!-- INSTALL / THREE WAYS -->
+<section id="install" style="padding: 128px 24px 96px;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">02 · One core, three targets</div>
+<div><h2 class="sm-heading sm-glyphs">Write once. Ship three ways.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;">
+<p>Every effect is plain TypeScript and WebGL. Pick the wrapper that matches your stack. The output is the same canvas.</p>
+<a class="sm-btn sm-btn--outline" href="#install" style="margin-right: 24px;">Installation guide →</a>
+</div>
+<div class="r-stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
+
+<div class="sm-window" style="display: flex; flex-direction: column;">
+<div class="sm-window__bar" style="padding-right: 0;"><span class="sm-label">Astro</span><span class="sm-window__crumbs sm-mono" style="font-size: 13px; flex-grow: 1;">src/pages/index.astro</span><button type="button" class="iconbtn" aria-label="Copy Astro snippet"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><rect x="5" y="5" width="9" height="9"></rect><path d="M2 11V2h9"></path></svg></button></div>
+<div class="code" style="flex-grow: 1;">
+<div class="ln"><span class="p">---</span></div>
+<div class="ln"><span class="k">import </span><span class="p">{ </span>Aurora<span class="p"> } </span><span class="k">from </span><span class="s">'shadermix/astro'</span><span class="p">;</span></div>
+<div class="ln"><span class="p">---</span></div>
+<div class="ln">&nbsp;</div>
+<div class="ln"><span class="p">&lt;</span><span class="t">Aurora</span></div>
+<div class="ln"><span class="in"></span><span class="a">speed</span><span class="p">={</span><span class="n">0.6</span><span class="p">}</span></div>
+<div class="ln"><span class="in"></span><span class="a">intensity</span><span class="p">={</span><span class="n">0.8</span><span class="p">}</span></div>
+<div class="ln"><span class="p">/&gt;</span></div>
+</div>
+<div style="padding: 14px 20px; border-top: 1px solid #202020; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: #b9b9b9;">Native component. No React runtime. Safe with View Transitions.</div>
+</div>
+
+<div class="sm-window" style="display: flex; flex-direction: column;">
+<div class="sm-window__bar" style="padding-right: 0;"><span class="sm-label">Webflow</span><span class="sm-window__crumbs sm-mono" style="font-size: 13px; flex-grow: 1;">Site settings › Custom code</span><button type="button" class="iconbtn" aria-label="Copy Webflow snippet"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><rect x="5" y="5" width="9" height="9"></rect><path d="M2 11V2h9"></path></svg></button></div>
+<div class="code" style="flex-grow: 1;">
+<div class="ln"><span class="p">&lt;</span><span class="t">script</span><span class="a"> src</span><span class="p">=</span><span class="s">"…/shadermix.js"</span></div>
+<div class="ln"><span class="in"></span><span class="a">defer</span><span class="p">&gt;&lt;/</span><span class="t">script</span><span class="p">&gt;</span></div>
+<div class="ln">&nbsp;</div>
+<div class="ln"><span class="c">&lt;!-- then, on any div --&gt;</span></div>
+<div class="ln"><span class="p">&lt;</span><span class="t">div</span><span class="a"> sm-effect</span><span class="p">=</span><span class="s">"aurora"</span></div>
+<div class="ln"><span class="in"></span><span class="a">sm-speed</span><span class="p">=</span><span class="s">"0.6"</span><span class="p">&gt;&lt;/</span><span class="t">div</span><span class="p">&gt;</span></div>
+</div>
+<div style="padding: 14px 20px; border-top: 1px solid #202020; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: #b9b9b9;">One script tag, then custom attributes in the Designer.</div>
+</div>
+
+<div class="sm-window" style="display: flex; flex-direction: column;">
+<div class="sm-window__bar" style="padding-right: 0;"><span class="sm-label">Vanilla JS</span><span class="sm-window__crumbs sm-mono" style="font-size: 13px; flex-grow: 1;">main.ts</span><button type="button" class="iconbtn" aria-label="Copy vanilla JS snippet"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><rect x="5" y="5" width="9" height="9"></rect><path d="M2 11V2h9"></path></svg></button></div>
+<div class="code" style="flex-grow: 1;">
+<div class="ln"><span class="k">import </span><span class="p">{ </span>createAurora<span class="p"> } </span><span class="k">from </span><span class="s">'shadermix'</span><span class="p">;</span></div>
+<div class="ln">&nbsp;</div>
+<div class="ln"><span class="k">const </span>fx<span class="p"> = </span><span class="f">createAurora</span><span class="p">(</span>canvas<span class="p">, {</span></div>
+<div class="ln"><span class="in"></span><span class="a">speed</span><span class="p">: </span><span class="n">0.6</span><span class="p">,</span></div>
+<div class="ln"><span class="p">});</span></div>
+<div class="ln">&nbsp;</div>
+<div class="ln">fx<span class="p">.</span><span class="f">destroy</span><span class="p">();</span></div>
+</div>
+<div style="padding: 14px 20px; border-top: 1px solid #202020; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: #b9b9b9;">A function and a canvas. Works on any site.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WHY -->
+<section id="why" style="padding: 96px 24px; border-top: 1px solid #202020;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">03 · Why Shadermix</div>
+<div><h2 class="sm-heading sm-glyphs">Effects without the framework tax.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;">
+<p>React effect libraries ship a React runtime for a background. Shadermix ships the background.</p>
+<span></span>
+</div>
+<div class="sm-features" style="background: #0b0b0b;">
+<div class="sm-feature">
+<div class="sm-feature__art"><div class="sm-glyph" aria-hidden="true"><i class="s"></i><i></i><i class="d"></i><i></i><i></i><i></i><i></i><i class="s"></i><i class="d"></i><i></i><i></i><i></i></div></div>
+<div class="sm-feature__body"><h3 class="sm-feature__title">Zero dependencies</h3><p class="sm-feature__text">Plain TypeScript and WebGL. Nothing else is installed or shipped with an effect.</p></div>
+</div>
+<div class="sm-feature">
+<div class="sm-feature__art"><div class="sm-glyph" aria-hidden="true"><i></i><i class="d"></i><i class="s"></i><i class="a"></i><i></i><i></i><i></i><i class="d"></i><i class="s"></i><i></i><i></i><i></i></div></div>
+<div class="sm-feature__body"><h3 class="sm-feature__title">Astro-native</h3><p class="sm-feature__text">Real .astro components. Island-friendly and safe across View Transitions.</p></div>
+</div>
+<div class="sm-feature">
+<div class="sm-feature__art"><div class="sm-glyph" aria-hidden="true"><i></i><i></i><i class="d"></i><i class="d"></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i></div></div>
+<div class="sm-feature__body"><h3 class="sm-feature__title">One attribute in Webflow</h3><p class="sm-feature__text">Add the script once, then set sm-effect on any div. No code editing beyond that.</p></div>
+</div>
+</div>
+<div class="r-stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 64px;">
+<div class="sm-stat"><div class="sm-stat__num sm-glyphs"><span>0</span></div><div class="sm-stat__cap">runtime dependencies in the core</div></div>
+<div class="sm-stat"><div class="sm-stat__num sm-glyphs"><span>3</span></div><div class="sm-stat__cap">targets: Astro, Webflow and vanilla JS</div></div>
+<div class="sm-stat"><div class="sm-stat__num sm-glyphs"><span>MIT</span></div><div class="sm-stat__cap">licensed, free for client work</div></div>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="padding: 96px 24px; border-top: 1px solid #202020;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">04 · From the community</div>
+<div><h2 class="sm-heading sm-glyphs">Built for the people shipping sites.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;">
+<p>Pick a group to read what early users say about putting Shadermix into production.</p>
+<span></span>
+</div>
+<div style="border: 1px solid #353535; background: #0b0b0b;">
+<div class="sm-linkcards" role="tablist" aria-label="Who uses Shadermix" style="border: 0; border-bottom: 1px solid #353535;">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{tb.selected}}" class="tcard sm-linkcard {{tb.cls}}" onClick="{{tb.pick}}" style="border-right: {{tb.br}};">
+<p class="sm-linkcard__eyebrow">{{tb.label}}</p>
+<p class="sm-linkcard__text">{{tb.text}}</p>
+<span class="sm-linkcard__link">{{tb.link}}</span>
+</button>
+</sc-for>
+</div>
+<div class="sm-quote" role="tabpanel" style="border: 0;">
+<div class="sm-quote__media" style="position: relative; overflow: hidden;">
+<div class="sm-glyph-fill" style="position: absolute; inset: 0; opacity: 0.25;"></div>
+<span class="sm-index" style="position: absolute; top: 12px; left: 12px;">PHOTO</span>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: center;">
+<span class="sm-mono" style="font-size: 14px; color: #797979;">{{q.logo}}</span>
+<p class="sm-quote__text">{{q.text}}</p>
+<div class="sm-quote__who"><div>{{q.name}}</div><div>{{q.org}}</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="padding: 96px 24px; border-top: 1px solid #202020;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">05 · Pricing</div>
+<div><h2 class="sm-heading sm-heading--1 sm-glyphs big-title">Free while we build.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;">
+<p>Shadermix is open source. Every plan costs nothing today, and the core stays MIT for good.</p>
+<span></span>
+</div>
+<div class="sm-pricing" style="border: 1px dashed #353535; background: #0b0b0b;">
+<div class="sm-plan">
+<div class="sm-plan__head"><h3 class="sm-plan__name">Personal</h3></div>
+<p class="sm-plan__desc">For your own sites, side projects and experiments.</p>
+<div class="sm-plan__price"><sup>$</sup><b>0</b><small>/ forever</small></div>
+<a class="sm-btn sm-btn--outline sm-btn--lg sm-btn--block" href="#install">Get started</a>
+<div class="sm-plan__includes">Includes</div>
+<ul>
+<li>All shader backgrounds and effects</li>
+<li>Text animations</li>
+<li>Astro components</li>
+<li>Webflow script and attributes</li>
+<li>Vanilla JS API</li>
+</ul>
+</div>
+<div class="sm-plan">
+<div class="sm-plan__head"><h3 class="sm-plan__name">Studio</h3><span class="sm-badge">We recommend</span></div>
+<p class="sm-plan__desc">For freelancers and agencies shipping client sites.</p>
+<div class="sm-plan__price"><sup>$</sup><b>0</b><small>/ forever</small></div>
+<a class="sm-btn sm-btn--primary sm-btn--lg sm-btn--block" href="#install">Start a client project</a>
+<div class="sm-plan__includes">Everything in Personal, plus</div>
+<ul>
+<li>Unlimited client projects</li>
+<li>Commercial use under MIT</li>
+<li>Props playground</li>
+<li>Copy-paste snippets for every target</li>
+</ul>
+</div>
+<div class="sm-plan">
+<div class="sm-plan__head"><h3 class="sm-plan__name">Community</h3></div>
+<p class="sm-plan__desc">For contributors who want to shape the library.</p>
+<div class="sm-plan__price"><sup>$</sup><b>0</b><small>/ forever</small></div>
+<a class="sm-btn sm-btn--outline sm-btn--lg sm-btn--block" href="https://github.com">Star on GitHub ↗</a>
+<div class="sm-plan__includes">Everything in Studio, plus</div>
+<ul>
+<li>Vote on the roadmap</li>
+<li>Contribute your own effects</li>
+<li>Early look at Pro blocks</li>
+<li>Issues and discussions on GitHub</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SPONSORS -->
+<section id="sponsors" style="padding: 96px 24px; border-top: 1px solid #202020;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">06 · Sponsors</div>
+<div><h2 class="sm-heading sm-glyphs">Kept free by these teams.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;">
+<p>Sponsors fund new effects, docs and maintenance. Your logo here reaches the Astro and Webflow developers who use them.</p>
+<a class="sm-btn sm-btn--outline" href="https://github.com" style="margin-right: 24px;">Become a sponsor →</a>
+</div>
+<div class="r-stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;">
+<a class="sponsor" href="https://github.com">
+<div style="position: relative; height: 200px; display: grid; place-items: center; border-bottom: 1px dashed #353535; overflow: hidden;"><div class="sm-glyph-fill" style="position: absolute; inset: 0; opacity: 0.12;"></div><span style="position: relative; font-size: 30px; letter-spacing: -0.02em; background: #0b0b0b; padding: 4px 12px;">[Sponsor logo]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px;"><span class="sm-label">Diamond</span><span aria-hidden="true">↗</span></div>
+</a>
+<a class="sponsor" href="https://github.com">
+<div style="position: relative; height: 200px; display: grid; place-items: center; border-bottom: 1px dashed #353535; overflow: hidden;"><div class="sm-glyph-fill" style="position: absolute; inset: 0; opacity: 0.12;"></div><span style="position: relative; font-size: 30px; letter-spacing: -0.02em; background: #0b0b0b; padding: 4px 12px;">[Sponsor logo]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px;"><span class="sm-label">Diamond</span><span aria-hidden="true">↗</span></div>
+</a>
+</div>
+<div class="r-stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px;">
+<a class="sponsor" href="https://github.com">
+<div style="height: 128px; display: grid; place-items: center; border-bottom: 1px dashed #353535;"><span style="font-size: 20px; letter-spacing: -0.01em;">[Sponsor logo]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px;"><span class="sm-label" style="color: #b9b9b9;">Silver</span><span aria-hidden="true">↗</span></div>
+</a>
+<a class="sponsor" href="https://github.com">
+<div style="height: 128px; display: grid; place-items: center; border-bottom: 1px dashed #353535;"><span style="font-size: 20px; letter-spacing: -0.01em;">[Sponsor logo]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px;"><span class="sm-label" style="color: #b9b9b9;">Silver</span><span aria-hidden="true">↗</span></div>
+</a>
+<a class="sponsor" href="https://github.com" style="border-color: #353535;">
+<div style="height: 128px; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; border-bottom: 1px dashed #353535;"><span style="font-size: 28px; line-height: 1;" aria-hidden="true">+</span><span class="sm-label">Your logo here</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px;"><span class="sm-label" style="color: #b9b9b9;">Open slot</span><span aria-hidden="true">→</span></div>
+</a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding: 96px 24px; border-top: 1px solid #202020;">
+<div class="r-stack" style="max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start;">
+<div>
+<div class="sm-eyebrow">07 · FAQ</div>
+<div><h2 class="sm-heading sm-glyphs">Questions, answered.</h2></div>
+<p style="margin: 24px 0 32px; padding: 0 24px; font-size: 18px; line-height: 1.3; color: #b9b9b9; max-width: 420px;">What’s free, what comes later and how the three targets fit together.</p>
+<a class="sm-btn sm-btn--ghost" href="https://github.com" style="margin-left: 24px;">Ask on GitHub →</a>
+</div>
+<div style="border-top: 1px solid #353535; border-left: 1px solid #353535; border-right: 1px solid #353535; background: #0b0b0b;">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="8">
+<div style="border-bottom: 1px solid #353535;">
+<h3 style="margin: 0; font-weight: 400;">
+<button type="button" class="faq-q" aria-expanded="{{f.open}}" onClick="{{f.toggle}}">
+<span>{{f.q}}</span>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" style="flex-shrink: 0;"><path d="M2 8h12"></path></svg>
+</sc-if>
+<sc-if value="{{f.closed}}" hint-placeholder-val="{{true}}">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" style="flex-shrink: 0;"><path d="M2 8h12M8 2v12"></path></svg>
+</sc-if>
+</button>
+</h3>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 0 24px 24px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: #b9b9b9; max-width: 640px;">{{f.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="position: relative; overflow: hidden; border-top: 1px solid #353535; border-bottom: 1px solid #353535;">
+<canvas ref="{{fx.cta}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+<div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 128px 24px; text-align: center;">
+<h2 class="big-title" style="margin: 0; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 400; background: #0b0b0b; padding: 8px 24px;">Start with one attribute.</h2>
+<div class="sm-cta-row" style="width: 100%;">
+<a class="sm-cta" href="#install">Get started</a>
+<a class="sm-cta sm-cta--light" href="https://github.com">Star on GitHub</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-footer">
+<div>
+<p class="sm-footer__big">Join the community.</p>
+<p style="margin: 0 0 24px; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: #b9b9b9;">New effects and release notes, about once a month.</p>
+<form class="sm-subscribe" style="flex-wrap: wrap;">
+<label for="email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Email address</label>
+<input id="email" class="sm-input" type="email" placeholder="you@studio.com">
+<button type="button" class="sm-btn sm-btn--light sm-btn--lg">Subscribe</button>
+</form>
+</div>
+<div>
+<h4>Library</h4>
+<ul><li><a href="#top">Effects</a></li><li><a href="#top">Text animations</a></li><li><a href="#install">Playground</a></li><li><a href="#pricing">Roadmap</a></li></ul>
+</div>
+<div>
+<h4>Docs</h4>
+<ul><li><a href="#install">Astro</a></li><li><a href="#install">Webflow</a></li><li><a href="#install">Vanilla JS</a></li><li><a href="#faq">FAQ</a></li></ul>
+</div>
+<div>
+<h4>Community</h4>
+<ul><li><a href="https://github.com">GitHub ↗</a></li><li><a href="https://x.com">X ↗</a></li><li><a href="#sponsors">Sponsor</a></li></ul>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px; border-top: 1px solid #202020; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; color: #797979;">
+<span>© 2026 Shadermix · MIT License</span>
+<span>Built with Astro · Hosted on Cloudflare</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"animate":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":7600}}'>
+class Component extends DCLogic {
+  setupFx() {
+    if (this._fxRefs) return;
+    this._cvs = {};
+    const mk = (k) => (el) => { if (el) this._cvs[k] = el; else delete this._cvs[k]; };
+    this._fxRefs = { hero: mk('hero'), cta: mk('cta') };
+    const st = [[0, [11, 11, 11]], [0.35, [61, 61, 255]], [0.6, [139, 108, 255]], [0.82, [94, 240, 255]], [1, [242, 251, 255]]];
+    this._lut = [];
+    for (let i = 0; i < 64; i++) {
+      const v = i / 63; let j = 0;
+      while (j < st.length - 2 && v > st[j + 1][0]) j++;
+      const a = st[j], b = st[j + 1], f = (v - a[0]) / (b[0] - a[0]);
+      const c = a[1].map((x, k) => Math.round(x + (b[1][k] - x) * f));
+      this._lut.push('rgb(' + c.join(',') + ')');
+    }
+  }
+  effects() {
+    return [
+      { name: 'Glyph Matrix', mode: 'glyph', desc: 'Glyphs picked by brightness, coloured along the spectrum.', attr: 'sm-effect="glyph-matrix"' },
+      { name: 'Aurora', mode: 'aurora', desc: 'Soft bands of light drifting across the dark.', attr: 'sm-effect="aurora"' },
+      { name: 'Dither Field', mode: 'dither', desc: 'Ordered dither on a pixel grid, violet to cyan.', attr: 'sm-effect="dither"' }
+    ];
+  }
+  testimonials() {
+    return [
+      { label: 'Astro developers', text: 'For people shipping content sites with zero JS by default.', link: 'Astro docs', logo: '[COMPANY LOGO]', quote: '[Pull quote from an Astro developer using Shadermix in production.]', name: '[NAME]', org: '[COMPANY]' },
+      { label: 'Webflow agencies', text: 'For studios that want WebGL without custom code on every project.', link: 'Webflow setup', logo: '[AGENCY LOGO]', quote: '[Pull quote from a Webflow agency that shipped a client site with Shadermix.]', name: '[NAME]', org: '[AGENCY]' },
+      { label: 'Freelancers', text: 'For one-person teams reusing effects across client sites.', link: 'Vanilla API', logo: '[STUDIO LOGO]', quote: '[Pull quote from a freelancer about reusing effects across projects.]', name: '[NAME]', org: '[STUDIO]' }
+    ];
+  }
+  faqData() {
+    return [
+      { q: 'What is included in the free library?', a: 'Every shader background, effect and text animation, for Astro, Webflow and vanilla JS. The core is MIT licensed.' },
+      { q: 'Will there be a paid plan?', a: 'Later, a Pro tier will add page blocks (heroes, CTAs, pricing sections) and full landing-page templates for Astro and Webflow. The core library stays free and MIT.' },
+      { q: 'Is Shadermix only for Astro?', a: 'No. Each effect is written once in plain TypeScript and WebGL, then shipped as an Astro component, a Webflow script with custom attributes, and a vanilla createEffect() function.' },
+      { q: 'How do I use it in Webflow?', a: 'Add one script tag from the CDN in your site’s custom code, then set sm-effect="aurora" (or any effect) on a div. No other code editing.' },
+      { q: 'Does it ship a React runtime?', a: 'No. Shadermix has zero runtime dependencies. Astro components render without React, Vue or any other framework.' },
+      { q: 'Can I use it in client projects?', a: 'Yes. The MIT license allows commercial use. Keep the license notice with the source.' },
+      { q: 'Does it work with Astro View Transitions?', a: 'Yes. The Astro components are built to be island-friendly and to clean up and restart across View Transitions.' },
+      { q: 'How can I contribute an effect?', a: 'Open an issue or a pull request on GitHub. Every effect follows the same core API, so a new one ships to all three targets at once.' }
+    ];
+  }
+  componentDidMount() {
+    this.setupFx();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let last = 0;
+    const loop = (now) => {
+      this._raf = requestAnimationFrame(loop);
+      if (now - last < 33) return;
+      last = now;
+      const still = reduce || this.props.animate === false;
+      const t = still ? 6 : now / 1000;
+      for (const k in this._cvs) this.draw(this._cvs[k], k, t);
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this._raf); }
+  col(v) { return this._lut[Math.max(0, Math.min(63, (v * 63) | 0))]; }
+  draw(el, key, t) {
+    const w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (el.width !== W || el.height !== H) { el.width = W; el.height = H; }
+    const c = el.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = '#0b0b0b'; c.fillRect(0, 0, w, h);
+    if (key === 'hero') {
+      const list = this.effects();
+      const mode = list[(this.state && this.state.fx) || 0].mode;
+      if (mode === 'glyph') this.fxGlyph(c, w, h, t);
+      else if (mode === 'aurora') this.fxAurora(c, w, h, t, 1);
+      else this.fxDither(c, w, h, t, 6);
+      const r = Math.max(w, h) * 0.42;
+      const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, r);
+      g.addColorStop(0, 'rgba(11,11,11,0.94)');
+      g.addColorStop(0.55, 'rgba(11,11,11,0.8)');
+      g.addColorStop(1, 'rgba(11,11,11,0)');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    } else if (key === 'cta') {
+      this.fxAurora(c, w, h, t * 0.7, 0.55);
+    }
+  }
+  fxGlyph(c, w, h, t) {
+    const s = 12;
+    for (let y = 0; y < h; y += s) {
+      for (let x = 0; x < w; x += s) {
+        let v = 0.5 + 0.5 * Math.sin(x * 0.012 + t * 0.7 + Math.sin(y * 0.02 - t * 0.5) * 1.8) * Math.cos(y * 0.015 + t * 0.35 + Math.sin(x * 0.006 + t * 0.2) * 2.2);
+        v = Math.pow(v, 1.6);
+        if (v < 0.08) continue;
+        c.fillStyle = this.col(v);
+        if (v < 0.3) { c.fillRect(x + 5, y + 2, 1, 7); c.fillRect(x + 2, y + 5, 7, 1); }
+        else if (v < 0.5) { c.fillRect(x + 2, y + 2, 7, 1); c.fillRect(x + 2, y + 8, 7, 1); c.fillRect(x + 2, y + 2, 1, 7); c.fillRect(x + 8, y + 2, 1, 7); c.fillRect(x + 2, y + 5, 7, 1); }
+        else if (v < 0.7) { c.fillRect(x + 3, y + 3, 2, 2); c.fillRect(x + 6, y + 3, 2, 2); c.fillRect(x + 3, y + 6, 2, 2); c.fillRect(x + 6, y + 6, 2, 2); }
+        else if (v < 0.88) { for (let i = 0; i < 7; i++) { c.fillRect(x + 2 + i, y + 2 + i, 1, 1); c.fillRect(x + 8 - i, y + 2 + i, 1, 1); } }
+        else { c.fillRect(x + 1, y + 1, 10, 10); }
+      }
+    }
+  }
+  fxAurora(c, w, h, t, amp) {
+    const s = 6;
+    for (let y = 0; y < h; y += s) {
+      for (let x = 0; x < w; x += s) {
+        const nx = x / w, ny = y / h;
+        const band = ny - (0.5 + 0.18 * Math.sin(nx * 5 + t * 0.6) + 0.08 * Math.sin(nx * 11 - t * 0.9));
+        let v = Math.exp(-band * band * 26) * (0.65 + 0.35 * Math.sin(nx * 9 + t * 1.1 + ny * 4));
+        v *= (0.8 + 0.2 * Math.sin(x * 0.08 + t * 2)) * amp;
+        if (v < 0.05) continue;
+        c.fillStyle = this.col(v);
+        c.fillRect(x, y, s - 1, s - 1);
+      }
+    }
+  }
+  fxDither(c, w, h, t, s) {
+    const b = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    for (let y = 0, yi = 0; y < h; y += s, yi++) {
+      for (let x = 0, xi = 0; x < w; x += s, xi++) {
+        const nx = x / w, ny = y / h;
+        const v = 0.5 + 0.5 * Math.sin(nx * 6 + t) * Math.sin(ny * 4 - t * 0.7 + nx * 2);
+        const th = (b[(yi % 4) * 4 + (xi % 4)] + 0.5) / 16;
+        if (v < th) continue;
+        c.fillStyle = v > 0.85 ? '#5ef0ff' : '#8b6cff';
+        c.fillRect(x, y, s - 1, s - 1);
+      }
+    }
+  }
+  renderVals() {
+    this.setupFx();
+    const fxList = this.effects();
+    const fi = (this.state && this.state.fx) || 0;
+    const ti = (this.state && this.state.tab) || 0;
+    const openIdx = this.state && this.state.faq !== undefined ? this.state.faq : 0;
+    const e = fxList[fi];
+    const tl = this.testimonials();
+    const cur = tl[ti];
+    return {
+      fx: this._fxRefs,
+      cur: { num: '0' + (fi + 1), name: e.name, desc: e.desc, attr: e.attr },
+      dots: fxList.map((_, i) => ({ bg: i === fi ? '#ffffff' : '#353535' })),
+      next: () => this.setState({ fx: (fi + 1) % fxList.length }),
+      prev: () => this.setState({ fx: (fi + fxList.length - 1) % fxList.length }),
+      tabs: tl.map((x, i) => ({
+        label: x.label, text: x.text, link: x.link,
+        selected: i === ti ? 'true' : 'false',
+        cls: i === ti ? 'is-active' : '',
+        br: i < tl.length - 1 ? '1px solid #353535' : '0',
+        pick: () => this.setState({ tab: i })
+      })),
+      q: { logo: cur.logo, text: cur.quote, name: cur.name, org: cur.org },
+      faq: this.faqData().map((x, i) => ({
+        q: x.q, a: x.a,
+        open: i === openIdx, closed: i !== openIdx,
+        toggle: () => this.setState({ faq: i === openIdx ? -1 : i })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#0b0b0b;--surface-100:#141414;--surface-200:#212121;--surface-300:#242424;--line:#353535;--line-subtle:#202020;--ink:#ffffff;--ink-secondary:#b9b9b9;--ink-muted:#797979;--glyph:#9d9d9d;--accent:#5ef0ff;--on-accent:#0b0b0b;--success:#59b984;--info:#027fff;--fx-blue:#3d3dff;--fx-violet:#8b6cff;--fx-cyan:#5ef0ff;--fx-magenta:#ff5fc8;--fx-core:#f2fbff;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;--radius-none:0;--radius-xs:2px;--radius-md:10px;--radius-pill:9999px;--nav-height:72px;--control-sm:36px;--control-md:44px;--cta-height:72px;--container:1344px;--hairline:1px;--font-display:"Inter Tight", "Helvetica Neue", Arial, sans-serif;--font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;--text-display-hero:400 72px/1 var(--font-display);--text-display-1:400 56px/1.05 var(--font-display);--text-display-2:400 48px/1.05 var(--font-display);--text-quote:italic 400 40px/1.05 var(--font-display);--text-heading-1:400 36px/1.1 var(--font-display);--text-stat:400 32px/1 var(--font-display);--text-cta-label:400 30px/1 var(--font-display);--text-heading-2:400 24px/1.2 var(--font-display);--text-lede:400 22px/1.3 var(--font-display);--text-heading-3:400 20px/1.25 var(--font-display);--text-body-lg:400 18px/1.3 var(--font-display);--text-body:400 16px/1.25 var(--font-display);--text-price:400 52px/1 var(--font-display);--text-mono-chip:400 14px/1 var(--font-mono);--text-mono-label:400 13px/1 var(--font-mono);--text-mono-body:400 13px/1.5 var(--font-mono);--text-mono-caption:400 11px/1.2 var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shadermix — Style guide</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/shadermix/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:ital,wght@0,400;0,500;1,400&amp;display=swap">
+<style>
+:root{--bg:#0b0b0b;--surface-100:#141414;--surface-200:#212121;--surface-300:#242424;--line:#353535;--line-subtle:#202020;--ink:#ffffff;--ink-secondary:#b9b9b9;--ink-muted:#797979;--glyph:#9d9d9d;--accent:#5ef0ff;--on-accent:#0b0b0b;--success:#59b984;--info:#027fff;--fx-blue:#3d3dff;--fx-violet:#8b6cff;--fx-cyan:#5ef0ff;--fx-magenta:#ff5fc8;--fx-core:#f2fbff;--font-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--radius-xs:2px;--radius-md:10px;--radius-pill:9999px;--nav-height:72px;--control-sm:36px;--control-md:44px;--cta-height:72px}
+body{margin:0;background:#0b0b0b}
+a{color:#ffffff}a:hover{color:#5ef0ff}
+.sm-cta{width:auto;min-width:200px;height:56px;padding:0 32px;font-size:20px;letter-spacing:-0.01em}
+.sm-cta-row{gap:28px}
+.tok{font-family:var(--font-mono);font-size:13px;line-height:1.4;color:#ffffff}
+.hex{font-family:var(--font-mono);font-size:13px;line-height:1.4;color:#b9b9b9;text-transform:uppercase}
+.use{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:#797979;margin:0}
+.cap{font-family:var(--font-mono);font-size:11px;letter-spacing:0.02em;text-transform:uppercase;color:#797979}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid #202020}
+@media (max-width: 960px){
+.r-stack{grid-template-columns:minmax(0,1fr) !important}
+.r-two{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.row{grid-template-columns:minmax(0,1fr) !important;gap:8px}
+.big-title{font-size:40px !important}
+.sm-heading{font-size:32px !important}
+.sm-cta{width:100% !important}
+}
+</style>
+</helmet>
+<div class="sm-root sm-grid" style="min-height: 100%; background-color: #0b0b0b;">
+
+<!-- TOP BAR -->
+<nav class="sm-nav" aria-label="Style guide">
+<div class="sm-nav__left">
+<span class="sm-wordmark">Shadermix</span>
+<span class="sm-label" style="color: #797979;">Style guide</span>
+</div>
+<div class="sm-nav__links sm-label" style="flex-wrap: wrap;">
+<a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space</a><a href="#components">Components</a><a href="#illustration">Illustration</a><a href="#voice">Voice</a>
+</div>
+</nav>
+
+<!-- HEADER -->
+<header style="padding: 128px 24px 96px; border-bottom: 1px solid #353535;">
+<div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
+<span class="sm-index" style="align-self: flex-start;">v1 · 19 NOV 2026</span>
+<h1 class="big-title" style="margin: 0; font-size: 72px; line-height: 1.0; letter-spacing: -0.035em; font-weight: 400; max-width: 900px;">A calm monochrome frame. The light comes from the effects.</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -0.01em; max-width: 720px;">Near-black blueprint, one signal cyan, a grotesk for statements and a monospace for anything that behaves like an interface.</p>
+<div class="r-two" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px dashed #353535; margin-top: 32px;">
+<div style="padding: 20px; border-right: 1px dashed #353535;"><div class="cap">Ground</div><div class="tok" style="margin-top: 10px;">Dark only · #0B0B0B</div></div>
+<div style="padding: 20px; border-right: 1px dashed #353535;"><div class="cap">Accent</div><div class="tok" style="margin-top: 10px;">Signal cyan · one per fold</div></div>
+<div style="padding: 20px; border-right: 1px dashed #353535;"><div class="cap">Faces</div><div class="tok" style="margin-top: 10px;">Inter Tight · IBM Plex Mono</div></div>
+<div style="padding: 20px;"><div class="cap">Geometry</div><div class="tok" style="margin-top: 10px;">Square cells · pill controls</div></div>
+</div>
+</div>
+</header>
+
+<!-- 01 COLOUR -->
+<section id="colour" style="padding: 96px 24px; border-bottom: 1px solid #202020;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">01 · Colour</div>
+<div><h2 class="sm-heading sm-glyphs">Chrome stays black and white.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;"><p>Colour has two jobs and they never mix. Chrome is everything a person reads or clicks. Effects are the canvases being sold.</p><span></span></div>
+
+<div class="cap" style="margin-bottom: 16px;">Chrome</div>
+<div class="r-two" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid #353535; border-left: 1px solid #353535;">
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #0b0b0b;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">bg</div><div class="hex">#0B0B0B</div><p class="use">The only ground.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #141414;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">surface-100</div><div class="hex">#141414</div><p class="use">Product windows.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #212121;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">surface-200</div><div class="hex">#212121</div><p class="use">Raised fills, badges.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #242424;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">surface-300</div><div class="hex">#242424</div><p class="use">Canvas placeholder.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #353535;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">line</div><div class="hex">#353535</div><p class="use">Every hairline.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #202020;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">line-subtle</div><div class="hex">#202020</div><p class="use">Minor grid lines.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #ffffff;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">ink</div><div class="hex">#FFFFFF</div><p class="use">Headlines, labels.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #b9b9b9;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">ink-secondary</div><div class="hex">#B9B9B9</div><p class="use">Body on surfaces.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #797979;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">ink-muted</div><div class="hex">#797979</div><p class="use">Captions, on bg only.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #9d9d9d;"></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">glyph</div><div class="hex">#9D9D9D</div><p class="use">Glyph fields, crop marks.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #5ef0ff; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box;"><span class="sm-label" style="color: #0b0b0b;">on-accent</span></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">accent</div><div class="hex">#5EF0FF</div><p class="use">One object per fold.</p></div></div>
+<div style="border-right: 1px solid #353535; border-bottom: 1px solid #353535;"><div style="height: 120px; background: #0b0b0b; display: flex; gap: 0;"><div style="flex: 1; background: #59b984;"></div><div style="flex: 1; background: #027fff;"></div></div><div style="padding: 14px; border-top: 1px solid #353535;"><div class="tok">success · info</div><div class="hex">#59B984 · #027FFF</div><p class="use">Product mocks only.</p></div></div>
+</div>
+
+<div class="cap" style="margin: 48px 0 16px;">Effects spectrum · canvases and illustrations only</div>
+<div style="border: 1px solid #353535;">
+<div style="display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); height: 96px;" aria-hidden="true">
+<div style="background:#0b0b0b"></div><div style="background:#14143a"></div><div style="background:#1c1c63"></div><div style="background:#26268b"></div><div style="background:#2f2fb4"></div><div style="background:#3636dc"></div><div style="background:#3d3dff"></div><div style="background:#4943ff"></div><div style="background:#5649ff"></div><div style="background:#6350ff"></div><div style="background:#7056ff"></div><div style="background:#7d5dff"></div><div style="background:#8b6cff"></div><div style="background:#8679ff"></div><div style="background:#8187ff"></div><div style="background:#7c95ff"></div><div style="background:#77a3ff"></div><div style="background:#72b1ff"></div><div style="background:#6dbfff"></div><div style="background:#68cdff"></div><div style="background:#63dbff"></div><div style="background:#5ef0ff"></div><div style="background:#72f2ff"></div><div style="background:#86f4ff"></div><div style="background:#9af5ff"></div><div style="background:#aef7ff"></div><div style="background:#c2f8ff"></div><div style="background:#d6faff"></div><div style="background:#e4fbff"></div><div style="background:#f2fbff"></div><div style="background:#ff5fc8"></div><div style="background:#0b0b0b"></div>
+</div>
+<div class="r-two" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #353535;">
+<div style="padding: 14px; border-right: 1px solid #353535;"><div style="display: flex; gap: 10px; align-items: center;"><span style="width: 14px; height: 14px; background: #3d3dff;"></span><span class="tok">fx-blue</span></div><div class="hex" style="margin-top: 6px;">#3D3DFF</div><p class="use">Deep end.</p></div>
+<div style="padding: 14px; border-right: 1px solid #353535;"><div style="display: flex; gap: 10px; align-items: center;"><span style="width: 14px; height: 14px; background: #8b6cff;"></span><span class="tok">fx-violet</span></div><div class="hex" style="margin-top: 6px;">#8B6CFF</div><p class="use">Glows, mid fills.</p></div>
+<div style="padding: 14px; border-right: 1px solid #353535;"><div style="display: flex; gap: 10px; align-items: center;"><span style="width: 14px; height: 14px; background: #5ef0ff;"></span><span class="tok">fx-cyan</span></div><div class="hex" style="margin-top: 6px;">= accent</div><p class="use">Bright end.</p></div>
+<div style="padding: 14px; border-right: 1px solid #353535;"><div style="display: flex; gap: 10px; align-items: center;"><span style="width: 14px; height: 14px; background: #ff5fc8;"></span><span class="tok">fx-magenta</span></div><div class="hex" style="margin-top: 6px;">#FF5FC8</div><p class="use">Hot spot, ≤ 10%.</p></div>
+<div style="padding: 14px;"><div style="display: flex; gap: 10px; align-items: center;"><span style="width: 14px; height: 14px; background: #f2fbff;"></span><span class="tok">fx-core</span></div><div class="hex" style="margin-top: 6px;">#F2FBFF</div><p class="use">Where a glow peaks.</p></div>
+</div>
+</div>
+
+<div class="r-stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px;">
+<div style="border: 1px solid #353535; padding: 24px;">
+<div class="cap" style="color: #ffffff;">✓ Do</div>
+<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.3;">Keep buttons, borders and text in black, white and grey. Let the canvas be the only saturated thing on screen.</p>
+</div>
+<div style="border: 1px solid #353535; padding: 24px;">
+<div class="cap" style="color: #ffffff;">✕ Don’t</div>
+<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.3;">Use fx colours on chrome or text, or paint blue-violet gradients behind UI. Gradients only appear as rendered shader output.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 02 TYPE -->
+<section id="type" style="padding: 96px 24px; border-bottom: 1px solid #202020;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">02 · Typography</div>
+<div><h2 class="sm-heading sm-glyphs">Two registers, two faces.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;"><p>Inter Tight says what it is. IBM Plex Mono says what you do: nav, buttons, eyebrows, captions and commands.</p><span></span></div>
+
+<div class="r-stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px dashed #353535; margin-bottom: 64px;">
+<div style="padding: 32px; border-right: 1px dashed #353535;">
+<div class="cap">display · Inter Tight 400 / 500</div>
+<div style="font-size: 160px; line-height: 1; letter-spacing: -0.04em; margin: 24px 0;">Aa</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.3; color: #b9b9b9;">Headlines, ledes, prices and quotes. Sentence case, set tight.</p>
+</div>
+<div style="padding: 32px;">
+<div class="cap">mono · IBM Plex Mono 400 / 500</div>
+<div style="font-family: var(--font-mono); font-size: 144px; line-height: 1.1; letter-spacing: -0.04em; margin: 24px 0;">Aa</div>
+<p style="margin: 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: #b9b9b9;">UPPERCASE for anything clickable or labelling. Sentence case for descriptions.</p>
+</div>
+</div>
+
+<div style="border-top: 1px solid #353535;">
+<div class="row"><span class="tok">display-hero</span><span style="font-size: 72px; line-height: 1.0; letter-spacing: -0.035em; overflow: hidden;">One effect library</span><span class="use">72 / 1.0 / −0.035em</span></div>
+<div class="row"><span class="tok">display-1</span><span style="font-size: 56px; line-height: 1.05; letter-spacing: -0.03em;">The shader library for Astro</span><span class="use">56 / 1.05 / −0.03em</span></div>
+<div class="row"><span class="tok">display-2</span><span style="font-size: 48px; line-height: 1.05; letter-spacing: -0.03em;">Drop in a background</span><span class="use">48 / 1.05 / −0.03em</span></div>
+<div class="row"><span class="tok">price</span><span style="font-size: 52px; line-height: 1; letter-spacing: -0.03em;">$0</span><span class="use">52 / 1.0 / −0.03em</span></div>
+<div class="row"><span class="tok">quote</span><span style="font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; font-style: italic;">It shipped with zero JS framework.</span><span class="use">40 italic / 1.05 / −0.02em</span></div>
+<div class="row"><span class="tok">heading-1</span><span style="font-size: 36px; line-height: 1.1; letter-spacing: -0.02em;">Extend with Pro blocks</span><span class="use">36 / 1.1 / −0.02em</span></div>
+<div class="row"><span class="tok">stat</span><span style="font-size: 32px; line-height: 1; letter-spacing: -0.02em;">0 dependencies</span><span class="use">32 / 1.0 / −0.02em</span></div>
+<div class="row"><span class="tok">cta-label</span><span style="font-size: 20px; line-height: 1; letter-spacing: -0.01em;">Start building</span><span class="use">20 / 1.0 / −0.01em</span></div>
+<div class="row"><span class="tok">heading-2</span><span style="font-size: 24px; line-height: 1.2; letter-spacing: -0.01em;">Studio</span><span class="use">24 / 1.2 / −0.01em</span></div>
+<div class="row"><span class="tok">lede</span><span style="font-size: 22px; line-height: 1.3; letter-spacing: -0.01em;">Written once in WebGL. Shipped to Astro, Webflow and vanilla JS.</span><span class="use">22 / 1.3 / −0.01em</span></div>
+<div class="row"><span class="tok">heading-3</span><span style="font-size: 20px; line-height: 1.25; letter-spacing: -0.01em;">Astro components</span><span class="use">20 / 1.25 / −0.01em</span></div>
+<div class="row"><span class="tok">body-lg</span><span style="font-size: 18px; line-height: 1.3;">Connect an effect to any div with one attribute.</span><span class="use">18 / 1.3</span></div>
+<div class="row"><span class="tok">body</span><span style="font-size: 16px; line-height: 1.25;">Unlimited effects and props.</span><span class="use">16 / 1.25</span></div>
+<div class="row"><span class="tok">mono-chip</span><span style="font-family: var(--font-mono); font-size: 14px;">npm i shadermix</span><span class="use">Plex Mono 14 / 1.0</span></div>
+<div class="row"><span class="tok">mono-label</span><span class="sm-label">Effects · Docs · Pricing</span><span class="use">Plex Mono 13 / 1.0 / upper</span></div>
+<div class="row"><span class="tok">mono-body</span><span style="font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: #b9b9b9;">Runs on any div. No React runtime shipped.</span><span class="use">Plex Mono 13 / 1.5</span></div>
+<div class="row"><span class="tok">mono-caption</span><span class="cap">Library</span><span class="use">Plex Mono 11 / 1.2 / upper</span></div>
+</div>
+<p class="use" style="margin-top: 20px;">Mobile: display styles scale to about 60% (hero 44, display-1 36, display-2 32). Mono never goes below 11px.</p>
+</div>
+</section>
+
+<!-- 03 SPACE + RADIUS -->
+<section id="space" style="padding: 96px 24px; border-bottom: 1px solid #202020;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">03 · Space and shape</div>
+<div><h2 class="sm-heading sm-glyphs">Everything snaps to 48.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;"><p>The blueprint grid runs on a 48px cell. Content blocks are cells on it, not floating cards. Depth comes from hairlines, never shadows.</p><span></span></div>
+<div class="r-stack" style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-1</span><span class="hex">4</span><span style="height: 12px; width: 4px; background: #ffffff;"></span></div>
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-2</span><span class="hex">8</span><span style="height: 12px; width: 8px; background: #ffffff;"></span></div>
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-3</span><span class="hex">12</span><span style="height: 12px; width: 12px; background: #ffffff;"></span></div>
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-4</span><span class="hex">16</span><span style="height: 12px; width: 16px; background: #ffffff;"></span></div>
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-6</span><span class="hex">24</span><span style="height: 12px; width: 24px; background: #ffffff;"></span></div>
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-8</span><span class="hex">32</span><span style="height: 12px; width: 32px; background: #ffffff;"></span></div>
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-12</span><span class="hex">48</span><span style="height: 12px; width: 48px; background: #5ef0ff;"></span></div>
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-16</span><span class="hex">64</span><span style="height: 12px; width: 64px; background: #ffffff;"></span></div>
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-24</span><span class="hex">96</span><span style="height: 12px; width: 96px; background: #ffffff;"></span></div>
+<div style="display: grid; grid-template-columns: 96px 56px minmax(0, 1fr); gap: 16px; align-items: center;"><span class="tok">space-32</span><span class="hex">128</span><span style="height: 12px; width: 128px; background: #ffffff;"></span></div>
+<p class="use" style="margin-top: 8px;">Cyan marks the grid cell. Page gutter 24 · container 1344 · nav 72 · controls 36 / 44 · CTA block 56.</p>
+</div>
+<div class="r-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-content: start;">
+<div><div style="height: 120px; border: 1px solid #ffffff;"></div><div class="tok" style="margin-top: 12px;">radius-none · 0</div><p class="use">Cards, CTA blocks, cells, tabs.</p></div>
+<div><div style="height: 120px; border: 1px solid #ffffff; border-radius: 2px;"></div><div class="tok" style="margin-top: 12px;">radius-xs · 2</div><p class="use">Small badges.</p></div>
+<div><div style="height: 120px; border: 1px solid #ffffff; border-radius: 10px;"></div><div class="tok" style="margin-top: 12px;">radius-md · 10</div><p class="use">Product windows, floating panels.</p></div>
+<div><div style="height: 120px; display: flex; align-items: center;"><div style="height: 44px; width: 100%; border: 1px solid #ffffff; border-radius: 9999px;"></div></div><div class="tok" style="margin-top: 12px;">radius-pill</div><p class="use">Every mono button and input.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 04 COMPONENTS -->
+<section id="components" style="padding: 96px 24px; border-bottom: 1px solid #202020;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">04 · Components</div>
+<div><h2 class="sm-heading sm-glyphs">Plain CSS, no runtime.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;"><p>Every component is a class prefixed sm-. It drops into Astro, a Webflow embed or plain HTML as is.</p><span></span></div>
+
+<div style="display: flex; flex-direction: column; gap: 24px;">
+<div style="border: 1px solid #353535;">
+<div class="cap" style="padding: 14px 24px; border-bottom: 1px solid #202020;">Button · sm-btn</div>
+<div style="padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+<button type="button" class="sm-btn sm-btn--primary">Primary</button>
+<button type="button" class="sm-btn sm-btn--light">Light</button>
+<button type="button" class="sm-btn sm-btn--outline">Outline</button>
+<button type="button" class="sm-btn sm-btn--accent-outline">Accent outline</button>
+<button type="button" class="sm-btn sm-btn--dark">Dark</button>
+<button type="button" class="sm-btn sm-btn--ghost">Ghost link →</button>
+<span style="width: 1px; height: 36px; background: #353535;"></span>
+<button type="button" class="sm-btn sm-btn--light sm-btn--lg">Get started for free</button>
+</div>
+</div>
+
+<div class="r-stack" style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px;">
+<div style="border: 1px solid #353535;">
+<div class="cap" style="padding: 14px 24px; border-bottom: 1px solid #202020;">CTA block · sm-cta · 56px tall, 200px min, 20px label · crop marks</div>
+<div style="padding: 48px 24px;"><div class="sm-cta-row"><a class="sm-cta" href="#components">Browse effects</a><a class="sm-cta sm-cta--light" href="#components">Read the docs</a></div></div>
+</div>
+<div style="border: 1px solid #353535;">
+<div class="cap" style="padding: 14px 24px; border-bottom: 1px solid #202020;">Command chip · announcement</div>
+<div style="padding: 32px 24px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
+<div class="sm-chip"><span><span class="sm-chip__dim">npm i</span> shadermix</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><rect x="5" y="5" width="9" height="9"></rect><path d="M2 11V2h9"></path></svg></div>
+<div class="sm-chip sm-chip--label">Ask agent: shadermix eli5</div>
+<div class="sm-announce"><span>v0.1 is out.</span><a class="sm-announce__link" href="#components">Roadmap →</a></div>
+</div>
+</div>
+</div>
+
+<div class="r-stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
+<div style="border: 1px solid #353535;">
+<div class="cap" style="padding: 14px 24px; border-bottom: 1px solid #202020;">Badge · input</div>
+<div style="padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;">
+<span class="sm-badge">We recommend</span>
+<div class="sm-subscribe" style="flex-wrap: wrap;"><label for="sg-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Email address</label><input id="sg-email" class="sm-input" type="email" placeholder="you@studio.com" style="width: 200px;"><button type="button" class="sm-btn sm-btn--light sm-btn--lg">Subscribe</button></div>
+<span class="sm-status sm-mono" style="font-size: 13px; color: #b9b9b9;">Active · mocks only</span>
+</div>
+</div>
+<div style="border: 1px solid #353535;">
+<div class="cap" style="padding: 14px 24px; border-bottom: 1px solid #202020;">Stat · sm-stat</div>
+<div style="padding: 32px 24px; display: flex; flex-direction: column; gap: 24px;">
+<div class="sm-stat"><div class="sm-stat__num sm-glyphs"><span>0</span></div><div class="sm-stat__cap">runtime dependencies in the core</div></div>
+<div class="sm-stat"><div class="sm-stat__num sm-glyphs"><span>3</span></div><div class="sm-stat__cap">targets from one source</div></div>
+</div>
+</div>
+<div style="border: 1px solid #353535;">
+<div class="cap" style="padding: 14px 24px; border-bottom: 1px solid #202020;">Effect card · sm-effect</div>
+<div style="padding: 24px;">
+<div class="sm-effect">
+<div class="sm-effect__canvas"><div class="sm-glyph-fill" style="position: absolute; inset: 0; opacity: 0.35;"></div><span class="sm-index" style="position: absolute; top: 12px; left: 12px;">CANVAS</span></div>
+<div class="sm-effect__meta"><span class="sm-effect__name">Aurora</span><span class="sm-effect__tags"><span>Background</span></span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div style="border: 1px solid #353535;">
+<div class="cap" style="padding: 14px 24px; border-bottom: 1px solid #202020;">Section heading · eyebrow + glyph field + intro</div>
+<div style="padding: 32px 24px;">
+<div class="sm-eyebrow">Astro components</div>
+<div><h3 class="sm-heading sm-glyphs">Drop in a background.</h3></div>
+<div class="sm-section-intro"><p>Connect an effect to any div with one attribute.</p><button type="button" class="sm-btn sm-btn--outline" style="margin-right: 24px;">Docs →</button></div>
+</div>
+</div>
+
+<div class="r-stack" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px;">
+<div style="border: 1px solid #353535;">
+<div class="cap" style="padding: 14px 24px; border-bottom: 1px solid #202020;">Feature card · pixel pictogram</div>
+<div class="sm-features" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 24px;">
+<div class="sm-feature"><div class="sm-feature__art"><div class="sm-glyph" aria-hidden="true"><i class="s"></i><i></i><i class="d"></i><i></i><i></i><i></i><i></i><i class="s"></i><i class="a"></i><i></i><i></i><i></i></div></div><div class="sm-feature__body"><h4 class="sm-feature__title">Zero dependencies</h4><p class="sm-feature__text">Plain TypeScript and WebGL.</p></div></div>
+<div class="sm-feature"><div class="sm-feature__art"><div class="sm-glyph" aria-hidden="true"><i></i><i class="d"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i class="s"></i><i></i><i></i></div></div><div class="sm-feature__body"><h4 class="sm-feature__title">Astro-native</h4><p class="sm-feature__text">No React runtime shipped.</p></div></div>
+</div>
+</div>
+<div style="border: 1px solid #353535;">
+<div class="cap" style="padding: 14px 24px; border-bottom: 1px solid #202020;">Pricing card · sm-plan</div>
+<div class="sm-plan" style="margin: 24px; border: 1px dashed #353535;">
+<div class="sm-plan__head"><h4 class="sm-plan__name">Studio</h4><span class="sm-badge">We recommend</span></div>
+<div class="sm-plan__price" style="margin-top: 24px;"><sup>$</sup><b>0</b><small>/ forever</small></div>
+<button type="button" class="sm-btn sm-btn--primary sm-btn--lg sm-btn--block">Start a client project</button>
+<ul style="margin-top: 20px;"><li>Unlimited client projects</li><li>Commercial use under MIT</li></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 05 ILLUSTRATION -->
+<section id="illustration" style="padding: 96px 24px; border-bottom: 1px solid #202020;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">05 · Illustration</div>
+<div><h2 class="sm-heading sm-glyphs">Glyphs, pixels and shader light.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;"><p>The visuals are the product. Every illustration is a frozen frame of an effect in the library.</p><span></span></div>
+<div class="r-two" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px dashed #353535; border-left: 1px dashed #353535;">
+<div style="border-right: 1px dashed #353535; border-bottom: 1px dashed #353535;">
+<div style="height: 200px; position: relative;"><div class="sm-glyph-fill" style="position: absolute; inset: 24px; opacity: 0.5;"></div></div>
+<div style="padding: 16px; border-top: 1px dashed #202020;"><h3 class="sm-feature__title" style="margin-bottom: 8px;">Glyph field</h3><p class="sm-feature__text">+ ⊟ ⊞ ✕ on a 12px cell. One per heading, a highlighter not wallpaper.</p></div>
+</div>
+<div style="border-right: 1px dashed #353535; border-bottom: 1px dashed #353535;">
+<div style="height: 200px; display: grid; place-items: center;"><div class="sm-glyph" aria-hidden="true"><i class="d"></i><i class="s"></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="s"></i><i class="d"></i><i></i><i class="s"></i><i></i></div></div>
+<div style="padding: 16px; border-top: 1px dashed #202020;"><h3 class="sm-feature__title" style="margin-bottom: 8px;">Pixel pictograms</h3><p class="sm-feature__text">3 to 6 cells on a 24px grid. At most one cyan cell. No icon packs.</p></div>
+</div>
+<div style="border-right: 1px dashed #353535; border-bottom: 1px dashed #353535;">
+<div style="height: 200px; display: grid; place-items: center;"><span class="sm-cta sm-cta--light" style="width: 180px; height: 56px; font-size: 20px; cursor: default;">Crop marks</span></div>
+<div style="padding: 16px; border-top: 1px dashed #202020;"><h3 class="sm-feature__title" style="margin-bottom: 8px;">Crop marks</h3><p class="sm-feature__text">8px L-ticks 10px outside each corner of a CTA block, like print registration.</p></div>
+</div>
+<div style="border-right: 1px dashed #353535; border-bottom: 1px dashed #353535;">
+<div class="sm-grid--major" style="height: 200px; position: relative; background-color: #0b0b0b;"><span class="sm-index" style="position: absolute; top: 44px; left: 44px;">01</span><span class="sm-index" style="position: absolute; top: 140px; left: 140px;">02</span></div>
+<div style="padding: 16px; border-top: 1px dashed #202020;"><h3 class="sm-feature__title" style="margin-bottom: 8px;">Blueprint grid</h3><p class="sm-feature__text">Dashed 48px minors, 192px majors, boxed index tags on intersections.</p></div>
+</div>
+</div>
+<div class="r-stack" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px;">
+<div style="border: 1px solid #353535; padding: 24px;"><h3 class="sm-feature__title" style="margin-bottom: 8px;">Mosaic reveals</h3><p class="sm-feature__text">Previews resolve from 48, 24, then 12px squares into the image. The reveal is itself an effect in the library.</p></div>
+<div style="border: 1px solid #353535; padding: 24px;"><h3 class="sm-feature__title" style="margin-bottom: 8px;">Photography</h3><p class="sm-feature__text">Grayscale and grainy, used sparingly. Colour only as shader light spilling onto the subject.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 06 VOICE -->
+<section id="voice" style="padding: 96px 24px;">
+<div style="max-width: 1344px; margin: 0 auto;">
+<div class="sm-eyebrow">06 · Voice</div>
+<div><h2 class="sm-heading sm-glyphs">Short declaratives. Developer to developer.</h2></div>
+<div class="sm-section-intro" style="margin-bottom: 64px;"><p>A headline is one sentence with a full stop when it is a claim. No exclamation marks, no emoji.</p><span></span></div>
+<div class="r-stack" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #353535;">
+<div style="padding: 24px; border-right: 1px solid #353535;"><div class="cap">Headline</div><p style="margin: 16px 0 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em;">Write once. Ship three ways.</p></div>
+<div style="padding: 24px; border-right: 1px solid #353535;"><div class="cap">Link CTA</div><p class="sm-label" style="margin: 16px 0 0; line-height: 1.4;">Explore the playground →</p></div>
+<div style="padding: 24px;"><div class="cap">Stat</div><div class="sm-stat" style="margin-top: 16px; grid-template-columns: 96px auto;"><div class="sm-stat__num sm-glyphs"><span>MIT</span></div><div class="sm-stat__cap">licensed, free for client work</div></div></div>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #353535; padding: 24px;">
+<div style="max-width: 1344px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;" class="cap">
+<span>Shadermix style guide · v1</span>
+<span>Source of truth: design system tokens</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
