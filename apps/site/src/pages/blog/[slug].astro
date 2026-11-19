@@ -1,12 +1,7 @@
 ---
 import PortableText from "../../components/PortableText.astro";
 import Layout from "../../layouts/Layout.astro";
-import {
-  getAuthorBySlug,
-  getPostBySlug,
-  getPosts,
-  getTagBySlug,
-} from "../../lib/blog-content";
+import { getAuthorBySlug, getPostBySlug, getPosts, getTagBySlug } from "../../lib/blog-content";
 import { getComponentBySlug } from "../../lib/components-content";
 
 export function getStaticPaths() {

@@ -139,7 +139,12 @@ export function block(
 }
 
 export function bullet(text: string): PortableTextBlock {
-  return { _type: "block", style: "normal", listItem: "bullet", children: [{ _type: "span", text }] };
+  return {
+    _type: "block",
+    style: "normal",
+    listItem: "bullet",
+    children: [{ _type: "span", text }],
+  };
 }
 
 export function code(language: string, source: string, filename?: string): CodeBlock {

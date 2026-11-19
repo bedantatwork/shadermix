@@ -2,7 +2,11 @@
 import { Code } from "astro:components";
 import { Aurora, GrainGradient, MeshGradient } from "@shadermix/astro";
 import Layout from "../../layouts/Layout.astro";
-import { getComponentBySlug, getComponents, type SchemaFieldLike } from "../../lib/components-content";
+import {
+  getComponentBySlug,
+  getComponents,
+  type SchemaFieldLike,
+} from "../../lib/components-content";
 import { readEffectSource } from "../../lib/effect-source";
 
 export function getStaticPaths() {
@@ -67,7 +71,8 @@ const effect = create${componentName}(document.querySelector('#canvas'), ${JSON.
 const { shader, factory } = readEffectSource(component.slug);
 
 function formatFieldType(field: SchemaFieldLike): string {
-  if (field.type === "number" && field.min !== undefined) return `number (${field.min}–${field.max})`;
+  if (field.type === "number" && field.min !== undefined)
+    return `number (${field.min}–${field.max})`;
   if (field.type === "colors") return `colors[${field.count ?? ""}]`;
   if (field.type === "enum") return `enum (${(field.options ?? []).join(" | ")})`;
   return field.type;
@@ -136,8 +141,9 @@ const otherComponents = getComponents().filter((c) => c.slug !== component.slug)
         </div>
         <div class="tabs__panel" data-panel="webflow">
           <p class="tabs__note">
-            Add the CDN script once (see <a href="/docs/installation/webflow">Webflow install docs</a>),
-            then add this attribute set to any Div Block or Section.
+            Add the CDN script once (see <a href="/docs/installation/webflow"
+              >Webflow install docs</a
+            >), then add this attribute set to any Div Block or Section.
           </p>
           <Code code={webflowSnippet} lang="html" theme="github-dark" />
         </div>
@@ -145,7 +151,9 @@ const otherComponents = getComponents().filter((c) => c.slug !== component.slug)
           <Code code={vanillaSnippet} lang="js" theme="github-dark" />
         </div>
         <div class="tabs__panel" data-panel="source">
-          <p class="tabs__note">Original shader + factory source — copy and own it, React-Bits-style.</p>
+          <p class="tabs__note">
+            Original shader + factory source — copy and own it, React-Bits-style.
+          </p>
           <Code code={shader} lang="glsl" theme="github-dark" />
           <Code code={factory} lang="ts" theme="github-dark" />
         </div>

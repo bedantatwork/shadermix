@@ -7,7 +7,11 @@ const doc = getDocPageBySlug("introduction");
 if (!doc) throw new Error('Missing doc page "introduction" — check lib/docs-content.ts');
 ---
 
-<DocsLayout title={`${doc.title} — Shadermix docs`} description={doc.description} activeSlug={doc.slug}>
+<DocsLayout
+  title={`${doc.title} — Shadermix docs`}
+  description={doc.description}
+  activeSlug={doc.slug}
+>
   <h1>{doc.title}</h1>
   <PortableText value={doc.body} />
 </DocsLayout>

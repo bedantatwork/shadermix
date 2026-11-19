@@ -24,10 +24,7 @@ export function checkSlugLinks(
 }
 
 /** Throws on a doc with no effect; warns on an effect with no doc. */
-export function assertSlugLinks(
-  docSlugs: readonly string[],
-  effectSlugs: readonly string[],
-): void {
+export function assertSlugLinks(docSlugs: readonly string[], effectSlugs: readonly string[]): void {
   const { missingEffects, undocumentedEffects } = checkSlugLinks(docSlugs, effectSlugs);
 
   if (missingEffects.length > 0) {
