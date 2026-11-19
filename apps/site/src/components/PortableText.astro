@@ -17,7 +17,7 @@ const { value } = Astro.props;
 const nodes = groupNodes(value);
 ---
 
-<div class="prose">
+<div class="sm-prose">
   {
     nodes.map((node) => {
       if (node._type === "list") {
@@ -33,8 +33,11 @@ const nodes = groupNodes(value);
 
       if (node._type === "code") {
         return (
-          <div class="prose__code">
-            {node.filename && <p class="prose__filename">{node.filename}</p>}
+          <div class="sm-codeblock">
+            <div class="sm-codeblock__bar">
+              <span class="sm-label">{node.language}</span>
+              {node.filename && <span class="sm-codeblock__file">{node.filename}</span>}
+            </div>
             <Code code={node.code} lang={node.language as never} theme="github-dark" />
           </div>
         );
@@ -62,73 +65,3 @@ const nodes = groupNodes(value);
     })
   }
 </div>
-
-<style>
-  .prose {
-    line-height: 1.7;
-  }
-
-  .prose :global(h2) {
-    font-size: var(--sm-text-lg);
-    margin-top: var(--sm-space-5);
-    margin-bottom: var(--sm-space-2);
-  }
-
-  .prose :global(h3),
-  .prose :global(h4) {
-    font-size: var(--sm-text-base);
-    margin-top: var(--sm-space-4);
-    margin-bottom: var(--sm-space-2);
-  }
-
-  .prose :global(p) {
-    color: var(--sm-color-text-muted);
-  }
-
-  .prose :global(li) {
-    color: var(--sm-color-text-muted);
-    margin-bottom: var(--sm-space-1);
-  }
-
-  .prose :global(a) {
-    color: var(--sm-color-accent);
-  }
-
-  .prose :global(code) {
-    font-size: 0.9em;
-    background: var(--sm-color-card);
-    border: 1px solid var(--sm-color-border);
-    border-radius: 4px;
-    padding: 1px 5px;
-  }
-
-  .prose :global(blockquote) {
-    margin: var(--sm-space-4) 0;
-    padding-left: var(--sm-space-3);
-    border-left: 2px solid var(--sm-color-accent);
-    color: var(--sm-color-text-muted);
-  }
-
-  .prose__code {
-    margin: var(--sm-space-3) 0;
-  }
-
-  .prose__filename {
-    font-size: var(--sm-text-xs);
-    color: var(--sm-color-text-muted);
-    margin: 0 0 var(--sm-space-1);
-  }
-
-  .prose :global(pre) {
-    border: 1px solid var(--sm-color-border);
-    border-radius: var(--sm-radius-md);
-    padding: var(--sm-space-3);
-    overflow-x: auto;
-  }
-
-  .prose :global(pre code) {
-    background: none;
-    border: none;
-    padding: 0;
-  }
-</style>

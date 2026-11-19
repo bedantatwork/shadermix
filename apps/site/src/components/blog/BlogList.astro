@@ -1,0 +1,326 @@
+---
+// Blog index and tag pages share this: header, tag pills, card grid. The
+// index also gets a featured (latest) post with a live effect.
+import { getAuthorBySlug, getTagBySlug, getUsedTags, type Post } from "../../lib/blog-content";
+import { brandPresets } from "../../lib/brand-presets";
+import { formatDateShort } from "../../lib/format";
+import { initials } from "./initials";
+import PostCard from "./PostCard.astro";
+
+export interface Props {
+  posts: Post[];
+  title: string;
+  lede?: string;
+  activeTag?: string;
+  featured?: boolean;
+}
+
+const { posts, title, lede, activeTag, featured = false } = Astro.props;
+const tags = getUsedTags();
+const lead = featured ? posts[0] : undefined;
+const gridPosts = lead ? posts.slice(1) : posts;
+
+const leadAuthor = lead ? getAuthorBySlug(lead.authorSlug) : undefined;
+const leadTags = lead
+  ? lead.tagSlugs.map((slug) => getTagBySlug(slug)).filter((t) => t !== undefined)
+  : [];
+// The featured post's visual is a live effect — its first related component, else aurora.
+const leadEffect = lead?.relatedComponentSlugs[0] ?? "aurora";
+const effectAttrs = Object.fromEntries(
+  Object.entries(brandPresets[leadEffect] ?? {}).map(([key, value]) => [
+    `sm-${key}`,
+    Array.isArray(value) ? value.join(", ") : String(value),
+  ]),
+);
+---
+
+<main class="blog">
+  <header class="sm-page-head head">
+    {
+      activeTag && (
+        <nav class="sm-crumbs" aria-label="Breadcrumb">
+          <a href="/blog">Blog</a>
+          <span>/ Tag</span>
+        </nav>
+      )
+    }
+    <div class="head__row">
+      <h1 class="sm-display">{title}</h1>
+      <a class="sm-btn sm-btn--outline" href="/rss.xml">RSS feed</a>
+    </div>
+    {lede && <p class="sm-lede">{lede}</p>}
+  </header>
+
+  {
+    lead && (
+      <a class="feature" href={`/blog/${lead.slug}`}>
+        <div class="feature__poster">
+          <div class="sm-glyph-fill feature__glyphs" aria-hidden="true" />
+          <span class="sm-index feature__index">Latest</span>
+          <p class="feature__poster-title">{lead.title}</p>
+        </div>
+        <div class="feature__fx" sm-effect={leadEffect} {...effectAttrs} aria-hidden="true" />
+        <div class="feature__body">
+          <div class="feature__top">
+            <div class="feature__tags">
+              {leadTags.slice(0, 3).map((tag) => (
+                <span class="sm-tag">{tag.title}</span>
+              ))}
+            </div>
+            <time class="feature__date" datetime={lead.publishedAt}>
+              {formatDateShort(lead.publishedAt)}
+            </time>
+          </div>
+          <h2 class="feature__title">{lead.title}</h2>
+          {lead.excerpt && <p class="feature__excerpt">{lead.excerpt}</p>}
+          {leadAuthor && (
+            <div class="feature__author">
+              <span class="sm-avatar" aria-hidden="true">
+                {initials(leadAuthor.name)}
+              </span>
+              <span>{leadAuthor.name}</span>
+            </div>
+          )}
+        </div>
+      </a>
+    )
+  }
+
+  <nav class="sm-pills filters" aria-label="Filter by tag">
+    <a class="sm-pill" href="/blog" aria-current={activeTag ? undefined : "page"}>All posts</a>
+    {
+      tags.map((tag) => (
+        <a
+          class="sm-pill"
+          href={`/blog/tag/${tag.slug}`}
+          aria-current={tag.slug === activeTag ? "page" : undefined}
+        >
+          {tag.title}
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    gridPosts.length > 0 ? (
+      <div class="grid">
+        {gridPosts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    ) : (
+      !lead && (
+        <div class="empty">
+          <p>No posts here yet.</p>
+        </div>
+      )
+    )
+  }
+</main>
+
+<script>
+  import "@shadermix/core/effects";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>
+
+<style>
+  .blog {
+    width: 100%;
+    max-width: 1392px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  .head__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  /* ---- featured ---- */
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(0, 1.25fr);
+    min-height: 440px;
+    margin-bottom: 64px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .feature:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .feature__poster {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 32px;
+    overflow: hidden;
+    border-right: 1px solid var(--line);
+  }
+
+  .feature__glyphs {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+  }
+
+  .feature__index {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+  }
+
+  .feature__poster-title {
+    position: relative;
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .feature__fx {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-300);
+    border-right: 1px solid var(--line);
+  }
+
+  .feature__fx :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .feature__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+  }
+
+  .feature__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .feature__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .feature__date {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  .feature__title {
+    margin: 0;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .feature:hover .feature__title {
+    color: var(--accent);
+  }
+
+  .feature__excerpt {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--ink-secondary);
+  }
+
+  .feature__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+
+  /* ---- filters + grid ---- */
+  .filters {
+    margin-bottom: 32px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .empty {
+    padding: 64px 24px;
+    border: 1px dashed var(--line);
+    text-align: center;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 1100px) {
+    .feature {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .feature__poster {
+      display: none;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .blog {
+      padding: 0 var(--gutter) 64px;
+    }
+    .feature {
+      grid-template-columns: minmax(0, 1fr);
+      margin-bottom: 40px;
+    }
+    .feature__fx {
+      height: 200px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .feature__body {
+      padding: 20px;
+    }
+    .feature__title {
+      font-size: 28px;
+    }
+    .feature__excerpt {
+      font-size: 16px;
+    }
+    .filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin: 0 calc(var(--gutter) * -1) 24px;
+      padding: 0 var(--gutter) 4px;
+      scrollbar-width: none;
+    }
+    .filters .sm-pill {
+      flex-shrink: 0;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+</style>

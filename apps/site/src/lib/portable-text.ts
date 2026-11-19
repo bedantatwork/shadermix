@@ -152,3 +152,30 @@ export function code(language: string, source: string, filename?: string): CodeB
     ? { _type: "code", language, code: source, filename }
     : { _type: "code", language, code: source };
 }
+
+export interface Heading {
+  id: string;
+  text: string;
+}
+
+/** h2 headings of a body, with the same ids the renderer gives them — feeds "On this page" lists. */
+export function extractHeadings(nodes: PortableTextNode[]): Heading[] {
+  return nodes
+    .filter((node): node is PortableTextBlock => node._type === "block" && node.style === "h2")
+    .map((node) => {
+      const text = blockToPlainText(node);
+      return { id: slugifyHeading(text), text };
+    });
+}
+
+/** Rough reading time at ~220 wpm, counting text blocks and code. */
+export function readingMinutes(nodes: PortableTextNode[]): number {
+  const words = nodes
+    .map((node) =>
+      node._type === "block" ? blockToPlainText(node) : node._type === "code" ? node.code : "",
+    )
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}

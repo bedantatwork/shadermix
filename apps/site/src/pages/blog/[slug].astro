@@ -1,8 +1,15 @@
 ---
+// Article page. Structure: breadcrumb → title + lede + share → author/date
+// rail → body with a sticky "Jump to section" list → components used →
+// author → more posts.
 import PortableText from "../../components/PortableText.astro";
+import { initials } from "../../components/blog/initials";
+import PostCard from "../../components/blog/PostCard.astro";
 import Layout from "../../layouts/Layout.astro";
 import { getAuthorBySlug, getPostBySlug, getPosts, getTagBySlug } from "../../lib/blog-content";
 import { getComponentBySlug } from "../../lib/components-content";
+import { formatDateLong } from "../../lib/format";
+import { extractHeadings, readingMinutes } from "../../lib/portable-text";
 
 export function getStaticPaths() {
   return getPosts().map((post) => ({ params: { slug: post.slug } }));
@@ -10,189 +17,524 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params as { slug: string };
 const post = getPostBySlug(slug);
-if (!post) throw new Error(`No post for slug "${slug}" — check lib/blog-content.ts`);
+if (!post) throw new Error(`No post for slug "${slug}" — check the Sanity dataset`);
 
 const author = getAuthorBySlug(post.authorSlug);
+const tags = post.tagSlugs.map((tagSlug) => getTagBySlug(tagSlug)).filter((t) => t !== undefined);
+const headings = extractHeadings(post.body);
+const minutes = readingMinutes(post.body);
 const relatedComponents = post.relatedComponentSlugs
   .map((componentSlug) => getComponentBySlug(componentSlug))
   .filter((component) => component !== undefined);
 
-const dateFormatter = new Intl.DateTimeFormat("en", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-});
+// More posts: prefer ones sharing a tag, then fill with the newest.
+const others = getPosts().filter((p) => p.slug !== post.slug);
+const sharesTag = (p: typeof post) => p.tagSlugs.some((t) => post.tagSlugs.includes(t));
+const morePosts = [...others.filter(sharesTag), ...others.filter((p) => !sharesTag(p))].slice(0, 3);
+
+const url = new URL(`/blog/${post.slug}`, Astro.site ?? "https://shadermix.com").toString();
+const shareX = `https://x.com/intent/post?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(url)}`;
+const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 ---
 
 <Layout title={`${post.title} — Shadermix`} description={post.excerpt}>
-  <article class="post">
-    <nav class="post__breadcrumb"><a href="/blog">Blog</a> / <span>{post.title}</span></nav>
+  <main class="post">
+    <header class="top">
+      <nav class="sm-crumbs" aria-label="Breadcrumb">
+        <a href="/blog">Blog</a>
+        <span>/</span>
+        {tags[0] && <a href={`/blog/tag/${tags[0].slug}`}>{tags[0].title}</a>}
+      </nav>
+      <div class="top__row">
+        <div class="top__copy">
+          <h1 class="title">{post.title}</h1>
+          {post.excerpt && <p class="sm-lede top__lede">{post.excerpt}</p>}
+        </div>
+        <div class="share" aria-label="Share">
+          <a
+            class="share__btn"
+            href={shareX}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Share on X"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"
+              ><path
+                d="M12.2 1.5h2.2L9.6 7l5.6 7.5h-4.4L7.4 10l-3.9 4.5H1.3l5.1-5.9L1 1.5h4.5l3.1 4.1 3.6-4.1Zm-.8 11.7h1.2L4.7 2.7H3.4l8 10.5Z"
+              ></path></svg
+            >
+          </a>
+          <a
+            class="share__btn"
+            href={shareLinkedIn}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Share on LinkedIn"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"
+              ><path
+                d="M3.6 5.6H1V15h2.6V5.6ZM2.3 1.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM15 9.7c0-2.5-.6-4.3-3.4-4.3-1.4 0-2.3.7-2.7 1.4V5.6H6.4V15H9v-4.6c0-1.2.2-2.4 1.8-2.4 1.5 0 1.5 1.4 1.5 2.5V15H15V9.7Z"
+              ></path></svg
+            >
+          </a>
+          <button type="button" class="share__btn" aria-label="Copy link" data-copy-link={url}>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="square"
+              aria-hidden="true"
+              ><rect x="5" y="5" width="9" height="9"></rect><path d="M2 11V2h9"></path></svg
+            >
+          </button>
+        </div>
+      </div>
+    </header>
 
-    <h1>{post.title}</h1>
-    <div class="post__meta">
-      <time datetime={post.publishedAt}>{dateFormatter.format(new Date(post.publishedAt))}</time>
-      {author && <span>· {author.name}</span>}
-    </div>
-
-    <div class="post__tags">
+    <div class="meta">
       {
-        post.tagSlugs.map((tagSlug) => {
-          const tag = getTagBySlug(tagSlug);
-          return tag ? (
-            <a class="tag-pill" href={`/blog/tag/${tag.slug}`}>
-              {tag.title}
-            </a>
-          ) : null;
-        })
+        author && (
+          <div class="meta__author">
+            <span class="sm-avatar" aria-hidden="true">
+              {initials(author.name)}
+            </span>
+            <div>
+              <div class="meta__name">{author.name}</div>
+              {author.bio && <div class="meta__bio">{author.bio}</div>}
+            </div>
+          </div>
+        )
       }
+      <div class="meta__facts">
+        <span>Published {formatDateLong(post.publishedAt)}</span>
+        <span>{minutes} min read</span>
+      </div>
     </div>
 
-    <PortableText value={post.body} />
+    <div class="body">
+      <article class="body__main">
+        <PortableText value={post.body} />
 
-    {
-      author && (
-        <aside class="author-card">
-          <p class="author-card__name">{author.name}</p>
-          <p class="author-card__bio">{author.bio}</p>
-          {author.githubUrl && (
-            <a href={author.githubUrl} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-          )}
-        </aside>
-      )
-    }
+        {
+          tags.length > 0 && (
+            <div class="sm-pills body__tags">
+              {tags.map((tag) => (
+                <a class="sm-pill" href={`/blog/tag/${tag.slug}`}>
+                  {tag.title}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </article>
+
+      <aside class="jump" aria-label="Jump to section">
+        {
+          headings.length > 0 && (
+            <>
+              <p class="jump__title">Jump to section</p>
+              <ol class="jump__list">
+                {headings.map((heading) => (
+                  <li>
+                    <a href={`#${heading.id}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )
+        }
+        <a class="sm-btn sm-btn--ghost jump__back" href="/blog">← All posts</a>
+      </aside>
+    </div>
 
     {
       relatedComponents.length > 0 && (
-        <section class="related">
-          <h2>Components used</h2>
-          <div class="related__grid">
+        <section class="band">
+          <div class="cap band__label">Components in this post</div>
+          <div class="related">
             {relatedComponents.map((component) => (
               <a class="related__card" href={`/components/${component.slug}`}>
-                <span class="related__title">{component.title}</span>
-                <span class="related__desc">{component.shortDescription}</span>
+                <div class="related__art" aria-hidden="true">
+                  <div class="sm-glyph-fill related__glyphs" />
+                  <span class="sm-index related__attr">sm-effect="{component.slug}"</span>
+                </div>
+                <div class="related__meta">
+                  <div>
+                    <div class="related__name">{component.title}</div>
+                    <div class="related__desc">{component.shortDescription}</div>
+                  </div>
+                  <span aria-hidden="true">→</span>
+                </div>
               </a>
             ))}
           </div>
         </section>
       )
     }
-  </article>
+
+    {
+      morePosts.length > 0 && (
+        <section class="band">
+          <div class="band__head">
+            <div class="cap">More from the blog</div>
+            <a class="sm-btn sm-btn--ghost" href="/blog">
+              All posts →
+            </a>
+          </div>
+          <div class="more">
+            {morePosts.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </main>
 </Layout>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-link]")) {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyLink ?? location.href);
+        button.dataset.copied = "true";
+        setTimeout(() => delete button.dataset.copied, 1200);
+      } catch {
+        // Clipboard unavailable — nothing to do.
+      }
+    });
+  }
+
+  // Highlight the section currently being read in the jump list.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>(".jump__list a")].map((a) => [
+      a.hash.slice(1),
+      a,
+    ]),
+  );
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute("aria-current"));
+        links.get(entry.target.id)?.setAttribute("aria-current", "true");
+      }
+    },
+    { rootMargin: "-20% 0px -70% 0px" },
+  );
+  links.forEach((_, id) => {
+    const heading = document.getElementById(id);
+    if (heading) observer.observe(heading);
+  });
+</script>
 
 <style>
   .post {
-    max-width: 760px;
+    width: 100%;
+    max-width: 1392px;
     margin: 0 auto;
-    padding: var(--sm-space-4);
+    padding: 0 24px 96px;
   }
 
-  .post__breadcrumb {
-    font-size: var(--sm-text-sm);
-    color: var(--sm-color-text-muted);
-    margin-bottom: var(--sm-space-3);
+  /* ---- top ---- */
+  .top {
+    padding: 64px 0 40px;
   }
 
-  .post__breadcrumb a {
-    text-decoration: none;
-    color: inherit;
+  .top__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: end;
   }
 
-  .post h1 {
-    font-size: var(--sm-text-xl);
-    margin: 0 0 var(--sm-space-2);
+  .title {
+    margin: 0;
+    max-width: 1040px;
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 
-  .post__meta {
-    font-size: var(--sm-text-sm);
-    color: var(--sm-color-text-muted);
+  .top__lede {
+    max-width: 880px;
+    color: var(--ink);
+  }
+
+  .share {
     display: flex;
-    gap: var(--sm-space-2);
+    gap: 8px;
   }
 
-  .post__tags {
+  .share__btn {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .share__btn:hover,
+  .share__btn[data-copied] {
+    border-color: var(--ink);
+    color: var(--accent);
+  }
+
+  /* ---- meta rail ---- */
+  .meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .meta__author {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--sm-space-2);
-    margin: var(--sm-space-3) 0 var(--sm-space-4);
+    align-items: center;
+    gap: 14px;
   }
 
-  .tag-pill {
-    font-size: var(--sm-text-xs);
-    color: var(--sm-color-text-muted);
-    text-decoration: none;
-    border: 1px solid var(--sm-color-border);
-    border-radius: 999px;
-    padding: 0 var(--sm-space-2);
+  .meta__name {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
   }
 
-  .tag-pill:hover {
-    color: var(--sm-color-text);
-    border-color: var(--sm-color-text-muted);
+  .meta__bio {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-secondary);
   }
 
-  .author-card {
-    margin-top: var(--sm-space-5);
-    border: 1px solid var(--sm-color-border);
-    border-radius: var(--sm-radius-lg);
-    padding: var(--sm-space-4);
+  .meta__facts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
   }
 
-  .author-card__name {
-    font-weight: 600;
-    margin: 0 0 var(--sm-space-1);
+  /* ---- body ---- */
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: start;
+    padding-top: 48px;
   }
 
-  .author-card__bio {
-    color: var(--sm-color-text-muted);
-    font-size: var(--sm-text-sm);
-    margin: 0 0 var(--sm-space-2);
+  .body__main {
+    min-width: 0;
+    max-width: 760px;
   }
 
-  .author-card a {
-    font-size: var(--sm-text-sm);
-    color: var(--sm-color-accent);
-    text-decoration: none;
+  .body__tags {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-subtle);
+  }
+
+  .jump {
+    position: sticky;
+    top: calc(var(--nav-height) + 32px);
+  }
+
+  .jump__title {
+    margin: 0 0 16px;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .jump__list {
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+    counter-reset: jump;
+  }
+
+  .jump__list li {
+    counter-increment: jump;
+  }
+
+  .jump__list a {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .jump__list a::before {
+    content: counter(jump) ".";
+    color: var(--ink-muted);
+  }
+
+  .jump__list a:hover,
+  .jump__list a[aria-current] {
+    color: var(--ink);
+  }
+
+  .jump__list a[aria-current]::before {
+    color: var(--accent);
+  }
+
+  .jump__back {
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  /* ---- bands ---- */
+  .band {
+    margin-top: 96px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .band__label {
+    margin-bottom: 24px;
+  }
+
+  .band__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
   }
 
   .related {
-    margin-top: var(--sm-space-5);
-  }
-
-  .related h2 {
-    font-size: var(--sm-text-lg);
-    margin-bottom: var(--sm-space-3);
-  }
-
-  .related__grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sm-space-3);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
   }
 
   .related__card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sm-space-1);
-    text-decoration: none;
-    border: 1px solid var(--sm-color-border);
-    border-radius: var(--sm-radius-md);
-    padding: var(--sm-space-3);
-    flex: 1 1 240px;
+    display: block;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
   }
 
   .related__card:hover {
-    border-color: var(--sm-color-text-muted);
+    border-color: var(--ink);
+    color: var(--ink);
   }
 
-  .related__title {
-    font-weight: 500;
+  .related__art {
+    position: relative;
+    height: 140px;
+    background: var(--surface-300);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .related__glyphs {
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+  }
+
+  .related__attr {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  }
+
+  .related__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .related__name {
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
   .related__desc {
-    font-size: var(--sm-text-sm);
-    color: var(--sm-color-text-muted);
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1100px) {
+    .title {
+      font-size: 56px;
+    }
+    .top__row,
+    .meta,
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .jump {
+      display: none;
+    }
+    .more {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .post {
+      padding: 0 var(--gutter) 64px;
+    }
+    .top {
+      padding: 40px 0 28px;
+    }
+    .title {
+      font-size: 40px;
+      line-height: 1.02;
+    }
+    .share__btn {
+      width: 40px;
+      height: 40px;
+    }
+    .meta {
+      gap: 16px;
+    }
+    .meta__facts {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .body {
+      padding-top: 32px;
+    }
+    .band {
+      margin-top: 64px;
+    }
+    .more {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
   }
 </style>

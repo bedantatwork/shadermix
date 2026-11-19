@@ -1,0 +1,111 @@
+---
+import { getAuthorBySlug, getTagBySlug, type Post } from "../../lib/blog-content";
+import { formatDateShort } from "../../lib/format";
+import { initials } from "./initials";
+
+export interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const author = getAuthorBySlug(post.authorSlug);
+const tags = post.tagSlugs.map((slug) => getTagBySlug(slug)).filter((t) => t !== undefined);
+---
+
+<a class="card" href={`/blog/${post.slug}`}>
+  <div class="card__top">
+    <div class="card__tags">
+      {tags.slice(0, 2).map((tag) => <span class="sm-tag">{tag.title}</span>)}
+    </div>
+    <time class="card__date" datetime={post.publishedAt}>{formatDateShort(post.publishedAt)}</time>
+  </div>
+  <h2 class="card__title">{post.title}</h2>
+  {post.excerpt && <p class="card__excerpt">{post.excerpt}</p>}
+  {
+    author && (
+      <div class="card__author">
+        <span class="sm-avatar card__avatar" aria-hidden="true">
+          {initials(author.name)}
+        </span>
+        <span>{author.name}</span>
+      </div>
+    )
+  }
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 100%;
+    padding: 20px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .card:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .card:hover .card__title {
+    color: var(--accent);
+  }
+
+  .card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 22px;
+  }
+
+  .card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .card__date {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  .card__title {
+    margin: 0;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    transition: color 0.15s;
+  }
+
+  .card__excerpt {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink-secondary);
+  }
+
+  .card__author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .sm-avatar.card__avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+</style>

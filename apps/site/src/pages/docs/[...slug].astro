@@ -1,5 +1,4 @@
 ---
-import PortableText from "../../components/PortableText.astro";
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import { getDocPageBySlug, getDocPages } from "../../lib/docs-content";
 
@@ -12,27 +11,7 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params as { slug: string };
 const doc = getDocPageBySlug(slug);
-if (!doc) throw new Error(`No doc page for slug "${slug}" — check lib/docs-content.ts`);
+if (!doc) throw new Error(`No doc page for slug "${slug}" — check the Sanity dataset`);
 ---
 
-<DocsLayout
-  title={`${doc.title} — Shadermix docs`}
-  description={doc.description}
-  activeSlug={doc.slug}
->
-  <h1>{doc.title}</h1>
-  <p class="lead">{doc.description}</p>
-  <PortableText value={doc.body} />
-</DocsLayout>
-
-<style>
-  h1 {
-    font-size: var(--sm-text-xl);
-    margin: 0 0 var(--sm-space-2);
-  }
-
-  .lead {
-    color: var(--sm-color-text-muted);
-    margin: 0 0 var(--sm-space-4);
-  }
-</style>
+<DocsLayout doc={doc} />

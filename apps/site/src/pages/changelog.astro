@@ -2,78 +2,150 @@
 import PortableText from "../components/PortableText.astro";
 import Layout from "../layouts/Layout.astro";
 import { getChangelogEntries } from "../lib/changelog-content";
+import { formatDateLong } from "../lib/format";
 
 const entries = getChangelogEntries();
-
-const dateFormatter = new Intl.DateTimeFormat("en", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
+const GITHUB = "https://github.com/bedantatwork/shadermix";
 ---
 
 <Layout title="Changelog — Shadermix" description="What's new in Shadermix.">
-  <main class="changelog">
-    <h1>Changelog</h1>
-    <p class="lead">Notable releases. Per-package changelogs live in the repository.</p>
+  <main class="log">
+    <header class="sm-page-head">
+      <div class="head__row">
+        <div>
+          <h1 class="sm-display">Changelog</h1>
+          <p class="sm-lede">
+            Notable releases, newest first. Per-package changelogs live in the repository.
+          </p>
+        </div>
+        <div class="head__actions">
+          <a class="sm-btn sm-btn--outline" href="/rss.xml">RSS feed</a>
+          <a
+            class="sm-btn sm-btn--outline"
+            href={`${GITHUB}/releases`}
+            target="_blank"
+            rel="noreferrer">Releases ↗</a
+          >
+        </div>
+      </div>
+    </header>
 
-    {
-      entries.map((entry) => (
-        <article class="entry">
-          <header class="entry__head">
-            <span class="entry__version">{entry.version}</span>
-            <time datetime={entry.date}>{dateFormatter.format(new Date(entry.date))}</time>
-          </header>
-          <h2>{entry.title}</h2>
-          <PortableText value={entry.body} />
-        </article>
-      ))
-    }
+    <ol class="entries">
+      {
+        entries.map((entry, i) => (
+          <li class="entry" id={`v${entry.version.replace(/[^a-z0-9]+/gi, "-")}`}>
+            <div class="entry__meta">
+              <span class:list={["entry__version", { "is-latest": i === 0 }]}>
+                v{entry.version}
+              </span>
+              <time class="entry__date" datetime={entry.date}>
+                {formatDateLong(entry.date)}
+              </time>
+              {i === 0 && <span class="sm-tag">Latest</span>}
+            </div>
+            <div class="entry__body">
+              <h2 class="entry__title">{entry.title}</h2>
+              <PortableText value={entry.body} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </main>
 </Layout>
 
 <style>
-  .changelog {
-    max-width: 760px;
+  .log {
+    width: 100%;
+    max-width: 1344px;
     margin: 0 auto;
-    padding: var(--sm-space-4);
+    padding: 0 24px 96px;
   }
 
-  h1 {
-    font-size: var(--sm-text-xl);
-    margin: 0 0 var(--sm-space-2);
+  .head__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
   }
 
-  .lead {
-    color: var(--sm-color-text-muted);
-    margin: 0 0 var(--sm-space-5);
+  .head__actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   .entry {
-    padding-top: var(--sm-space-4);
-    border-top: 1px solid var(--sm-color-border);
-    margin-bottom: var(--sm-space-5);
+    display: grid;
+    grid-template-columns: 280px minmax(0, 760px);
+    gap: 48px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
   }
 
-  .entry__head {
+  .entry__meta {
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+    align-self: start;
     display: flex;
-    align-items: center;
-    gap: var(--sm-space-3);
-    font-size: var(--sm-text-sm);
-    color: var(--sm-color-text-muted);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .entry__version {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    color: var(--sm-color-accent);
-    border: 1px solid var(--sm-color-border);
-    border-radius: var(--sm-radius-sm);
-    padding: 0 var(--sm-space-2);
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 14px;
   }
 
-  .entry h2 {
-    font-size: var(--sm-text-lg);
-    margin: var(--sm-space-2) 0 var(--sm-space-3);
+  .entry__version.is-latest {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .entry__date {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .entry__title {
+    margin: 0 0 20px;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 860px) {
+    .log {
+      padding: 0 var(--gutter) 64px;
+    }
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 32px 0;
+    }
+    .entry__meta {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .entry__title {
+      font-size: 28px;
+    }
   }
 </style>

@@ -1,15 +1,23 @@
 ---
-import { getDocPages } from "../lib/docs-content";
+// Docs shell in the style-guide language: sidebar (same pattern as the
+// /components gallery), article, and an "On this page" rail. On ≤1100px the
+// rail drops; on ≤860px the sidebar collapses into a disclosure menu.
+import PortableText from "../components/PortableText.astro";
+import { getDocPages, type DocPage } from "../lib/docs-content";
+import { extractHeadings } from "../lib/portable-text";
 import Layout from "./Layout.astro";
 
 export interface Props {
-  title: string;
-  description?: string;
-  activeSlug?: string;
+  doc: DocPage;
 }
 
-const { title, description, activeSlug } = Astro.props;
+const { doc } = Astro.props;
 const docs = getDocPages();
+const headings = extractHeadings(doc.body);
+
+// "introduction" lives at /docs itself, not /docs/introduction, so the same
+// content isn't served from two URLs.
+const hrefFor = (slug: string) => (slug === "introduction" ? "/docs" : `/docs/${slug}`);
 
 const groups = [
   { heading: "Get started", slugs: ["introduction"] },
@@ -18,110 +26,331 @@ const groups = [
     slugs: ["installation/astro", "installation/webflow", "installation/vanilla"],
   },
   { heading: "Guides", slugs: ["performance"] },
-];
+]
+  .map((group) => ({
+    heading: group.heading,
+    docs: group.slugs
+      .map((slug) => docs.find((d) => d.slug === slug))
+      .filter((d) => d !== undefined),
+  }))
+  .filter((group) => group.docs.length > 0);
+
+// Prev/next follow sidebar order.
+const ordered = groups.flatMap((group) => group.docs);
+const index = ordered.findIndex((d) => d.slug === doc.slug);
+const prev = index > 0 ? ordered[index - 1] : undefined;
+const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : undefined;
+const section = groups.find((group) => group.docs.some((d) => d.slug === doc.slug))?.heading;
+const GITHUB = "https://github.com/bedantatwork/shadermix";
 ---
 
-<Layout title={title} {...description ? { description } : {}}>
+<Layout title={`${doc.title} — Shadermix docs`} description={doc.description}>
   <div class="docs">
-    <aside class="docs__sidebar">
-      <nav aria-label="Documentation">
+    <aside class="side" aria-label="Documentation">
+      <button
+        type="button"
+        class="side__toggle sm-label"
+        aria-expanded="false"
+        aria-controls="docs-nav"
+        data-docs-toggle
+      >
+        <span>Docs menu</span>
+        <span class="side__current">{doc.title}</span>
+      </button>
+      <nav id="docs-nav" class="side__nav">
         {
           groups.map((group) => (
-            <div class="docs__group">
-              <p class="docs__heading">{group.heading}</p>
-              {group.slugs.map((slug) => {
-                const doc = docs.find((d) => d.slug === slug);
-                // "introduction" lives at /docs itself, not /docs/introduction,
-                // so the same content isn't served from two URLs.
-                const href = slug === "introduction" ? "/docs" : `/docs/${slug}`;
-                return doc ? (
-                  <a
-                    href={href}
-                    class:list={["docs__link", { "docs__link--active": doc.slug === activeSlug }]}
-                  >
-                    {doc.title}
-                  </a>
-                ) : null;
-              })}
-            </div>
+            <>
+              <div class="side__grp cap">{group.heading}</div>
+              {group.docs.map((d) => (
+                <a href={hrefFor(d.slug)} aria-current={d.slug === doc.slug ? "page" : undefined}>
+                  {d.title}
+                </a>
+              ))}
+            </>
           ))
         }
-        <div class="docs__group">
-          <p class="docs__heading">Reference</p>
-          <a class="docs__link" href="/components">Components</a>
-          <a class="docs__link" href="/changelog">Changelog</a>
-        </div>
+        <div class="side__grp cap">Reference</div>
+        <a href="/components">Components</a>
+        <a href="/changelog">Changelog</a>
+        <a href={GITHUB} target="_blank" rel="noreferrer">GitHub ↗</a>
       </nav>
     </aside>
 
-    <main class="docs__main">
-      <slot />
+    <main class="article">
+      <header class="sm-page-head head">
+        <nav class="sm-crumbs" aria-label="Breadcrumb">
+          <a href="/docs">Docs</a>
+          {section && section !== "Get started" && <span>/ {section}</span>}
+        </nav>
+        <h1 class="sm-display">{doc.title}</h1>
+        {doc.description && <p class="sm-lede">{doc.description}</p>}
+      </header>
+
+      <PortableText value={doc.body} />
+
+      <nav class="pager" aria-label="Previous and next page">
+        {
+          prev ? (
+            <a class="pager__link" href={hrefFor(prev.slug)}>
+              <span class="cap">← Previous</span>
+              <span class="pager__title">{prev.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a class="pager__link pager__link--next" href={hrefFor(next.slug)}>
+              <span class="cap">Next →</span>
+              <span class="pager__title">{next.title}</span>
+            </a>
+          )
+        }
+      </nav>
     </main>
+
+    <aside class="toc" aria-label="On this page">
+      {
+        headings.length > 0 && (
+          <>
+            <div class="cap toc__title">On this page</div>
+            <ol class="toc__list">
+              {headings.map((heading) => (
+                <li>
+                  <a href={`#${heading.id}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </>
+        )
+      }
+      <a
+        class="sm-btn sm-btn--outline toc__edit"
+        href={`${GITHUB}/issues/new`}
+        target="_blank"
+        rel="noreferrer">Suggest an edit ↗</a
+      >
+    </aside>
   </div>
 </Layout>
+
+<script>
+  // Phones: the sidebar collapses behind a toggle. Desktop ignores the state.
+  const toggle = document.querySelector<HTMLButtonElement>("[data-docs-toggle]");
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.closest(".side")?.classList.toggle("is-open", open);
+  });
+</script>
 
 <style>
   .docs {
     display: grid;
-    grid-template-columns: var(--sm-sidebar-width) minmax(0, 1fr);
-    gap: var(--sm-space-5);
-    max-width: 1200px;
+    grid-template-columns: 240px minmax(0, 1fr) 240px;
+    gap: 48px;
+    align-items: start;
+    width: 100%;
+    max-width: 1392px;
     margin: 0 auto;
-    padding: var(--sm-space-4);
+    padding: 32px 24px 96px;
+  }
+
+  /* ---- sidebar ---- */
+  .side {
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 4px 0 12px;
+  }
+
+  .side__toggle {
+    display: none;
+  }
+
+  .side nav a {
+    display: block;
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-secondary);
+    border-left: 1px solid transparent;
+  }
+
+  .side nav a:hover {
+    color: var(--ink);
+    background: var(--surface-100);
+  }
+
+  .side nav a[aria-current="page"] {
+    color: var(--ink);
+    background: var(--surface-100);
+    border-left-color: var(--accent);
+  }
+
+  .side__grp {
+    padding: 20px 12px 8px;
+  }
+
+  /* ---- article ---- */
+  .article {
+    min-width: 0;
+    max-width: 760px;
+  }
+
+  .head {
+    padding-top: 16px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .pager__link:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .pager__link--next {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .pager__title {
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- on this page ---- */
+  .toc {
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+    padding-top: 16px;
+  }
+
+  .toc__title {
+    margin-bottom: 16px;
+  }
+
+  .toc__list {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+    border-left: 1px solid var(--line-subtle);
+    counter-reset: toc;
+  }
+
+  .toc__list li {
+    counter-increment: toc;
+  }
+
+  .toc__list a {
+    display: block;
+    padding: 6px 0 6px 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  .toc__list a::before {
+    content: counter(toc, decimal-leading-zero) "  ";
+    color: var(--ink-muted);
+  }
+
+  .toc__list a:hover {
+    color: var(--ink);
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1100px) {
+    .docs {
+      grid-template-columns: 220px minmax(0, 1fr);
+    }
+    .toc {
+      display: none;
+    }
   }
 
   @media (max-width: 860px) {
     .docs {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 16px var(--gutter) 64px;
     }
-    .docs__sidebar {
+    .side {
       position: static;
+      padding: 0;
     }
-  }
-
-  .docs__sidebar {
-    align-self: start;
-    position: sticky;
-    top: calc(var(--sm-topbar-height) + var(--sm-space-4));
-    display: flex;
-    flex-direction: column;
-    gap: var(--sm-space-4);
-  }
-
-  .docs__group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sm-space-1);
-  }
-
-  .docs__heading {
-    font-size: var(--sm-text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--sm-color-text-muted);
-    margin: 0 0 var(--sm-space-1);
-  }
-
-  .docs__link {
-    font-size: var(--sm-text-sm);
-    text-decoration: none;
-    color: var(--sm-color-text-muted);
-    padding: var(--sm-space-1) var(--sm-space-2);
-    border-radius: var(--sm-radius-sm);
-  }
-
-  .docs__link:hover {
-    color: var(--sm-color-text);
-    background: var(--sm-color-card);
-  }
-
-  .docs__link--active {
-    color: var(--sm-color-text);
-    background: var(--sm-color-card);
-    box-shadow: inset 2px 0 0 var(--sm-color-accent);
-  }
-
-  .docs__main {
-    min-width: 0;
+    .side__toggle {
+      all: unset;
+      box-sizing: border-box;
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .side__toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .side__toggle::after {
+      content: "+";
+      font-size: 16px;
+    }
+    .side.is-open .side__toggle {
+      border-bottom: 1px solid var(--line-subtle);
+    }
+    .side.is-open .side__toggle::after {
+      content: "−";
+    }
+    .side__current {
+      margin-left: auto;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .side__nav {
+      display: none;
+    }
+    .side.is-open .side__nav {
+      display: block;
+    }
+    .side nav {
+      padding-bottom: 12px;
+    }
+    .pager {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    .pager__link--next {
+      grid-column: auto;
+    }
   }
 </style>

@@ -728,3 +728,241 @@
     font-size: 12px;
   }
 }
+
+/* ---------- Prose (Portable Text bodies: docs, blog, changelog) ---------- */
+.sm-prose {
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: var(--ink-secondary);
+}
+.sm-prose > :first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.sm-prose p {
+  margin: 0 0 20px;
+}
+.sm-prose h2,
+.sm-prose h3,
+.sm-prose h4 {
+  color: var(--ink);
+  font-weight: 400;
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+.sm-prose h2 {
+  margin: 56px 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-subtle);
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.sm-prose h3 {
+  margin: 36px 0 12px;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.sm-prose h4 {
+  margin: 28px 0 8px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.sm-prose strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.sm-prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.sm-prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.sm-prose ul,
+.sm-prose ol {
+  margin: 0 0 24px;
+  padding-left: 24px;
+}
+.sm-prose li {
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+.sm-prose ul li::marker {
+  content: "+  ";
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+}
+.sm-prose ol li::marker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.sm-prose blockquote {
+  margin: 32px 0;
+  padding: 4px 0 4px 24px;
+  border-left: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.sm-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--ink);
+  background: var(--surface-200);
+  border-radius: var(--radius-xs);
+  padding: 2px 6px;
+}
+.sm-codeblock {
+  margin: 28px 0;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-100);
+  overflow: hidden;
+}
+.sm-codeblock__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line-subtle);
+  color: var(--ink);
+}
+.sm-codeblock__file {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+.sm-codeblock pre.astro-code,
+.sm-prose pre.astro-code {
+  margin: 0;
+  padding: 18px 20px;
+  background-color: var(--surface-100) !important;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+/* ---------- Shared page header (eyebrow + display title + lede) ---------- */
+.sm-page-head {
+  padding: 64px 0 40px;
+}
+.sm-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.sm-crumbs a:hover {
+  color: var(--ink);
+}
+.sm-display {
+  margin: 0;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.sm-lede {
+  margin: 20px 0 0;
+  max-width: 720px;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink-secondary);
+}
+
+/* ---------- Tag pills (mono, links or buttons) ---------- */
+.sm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.sm-root a.sm-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.sm-root .sm-pill[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-accent);
+}
+.sm-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-200);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Pixel avatar: initials on a 2×2 cell block, no photos needed. */
+.sm-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: var(--ink);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .sm-prose {
+    font-size: 17px;
+  }
+  .sm-prose h2 {
+    font-size: 26px;
+    margin-top: 44px;
+  }
+  .sm-prose blockquote {
+    font-size: 19px;
+  }
+  .sm-page-head {
+    padding: 40px 0 28px;
+  }
+  .sm-display {
+    font-size: 36px;
+  }
+  .sm-lede {
+    font-size: 18px;
+  }
+}
