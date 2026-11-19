@@ -5,6 +5,52 @@
 
 ---
 
+## 2026-11-19 (afternoon) — Design system + home page + gallery restyle
+
+**Status:** Built, committed locally (not pushed), awaiting Bedant's visual
+review at localhost:4321. Checked via headless-Chrome screenshots at 1440px
+and 390px (Claude in Chrome extension wasn't connected). lint/typecheck/test
+(20)/build green.
+
+**Design source:** Bedant's Claude Design exports in
+`design-refs/claude-design/{home,components,style-guide}` (desktop only).
+This resolves the home-page [DESIGN REF] and plan §13's styling question:
+**plain CSS tokens, no Tailwind.**
+
+**Shipped:**
+- `styles/tokens.css` = style-guide tokens. Old `--sm-*` names are kept as
+  aliases → docs/blog/changelog/detail pages restyle automatically, but each
+  still deserves its own design pass later.
+- `styles/system.css` = the design bundle's `sm-*` classes + mobile rules
+  (style guide: display type → ~60% on mobile, mono ≥ 11px).
+- Header (pixel mark, mono nav, mobile menu), Footer (full on home, slim
+  elsewhere), Home (all 8 sections), `/components` restyled — filtering logic
+  unchanged.
+- `lib/brand-presets.ts`: effects shown on the site use the fx spectrum
+  (blue/violet/cyan) instead of the library defaults.
+
+**Gotchas hit:** a `*/` inside a CSS comment path silently killed the first
+rule of system.css; Prettier reformats JSX inside `<pre>` (adds whitespace) —
+code windows now render via `set:html` on the `<pre>`, and styles for
+injected markup must be `:global()`.
+
+**Open / for Bedant:**
+- Hero mockup rotates Glyph Matrix / Aurora / Dither Field — only Aurora
+  exists. Rotation uses Aurora / Mesh / Grain for now. Build glyph-matrix +
+  dither as real effects? (They fit the brand: "glyph field" is the signature.)
+- Library default colours (`#5227FF/#7CFF67/…`) still show on the component
+  detail pages and docs embeds. Change core defaults to the fx spectrum?
+- Placeholders still in: testimonials, sponsors, footer subscribe (not wired
+  to any provider), pricing copy as designed.
+- Nav uses Components/Docs/Changelog/Blog site-wide (home mockup had
+  Docs/Why/Pricing/FAQ anchors).
+- Desktop gallery previews play on hover only (plan §8.6 perf rule); mockup
+  shows them always animating.
+
+**Next:** Bedant reviews → fixes → push → Cloudflare deploy.
+
+---
+
 ## 2026-11-19 — Sanity connected for real; site reads live content
 
 **Status:** Done. Dataset seeded, site builds all 16 routes from Sanity,
