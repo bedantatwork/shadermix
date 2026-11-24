@@ -330,6 +330,20 @@ const pad = (n: number) => String(n).padStart(2, "0");
   description="Animated shader backgrounds and effects, written once in WebGL and shipped to Astro, Webflow and vanilla JS. Zero runtime dependencies. MIT licensed."
   footer="full"
 >
+  <Fragment slot="head">
+    <!-- Hide the hero until the intro timeline takes over. No JS or reduced
+         motion → never hidden; the timeout is a failsafe if the module stalls. -->
+    <script is:inline>
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var root = document.documentElement;
+        root.classList.add("sm-intro");
+        setTimeout(function () {
+          root.classList.remove("sm-intro");
+        }, 4000);
+      })();
+    </script>
+  </Fragment>
   <main>
     <!-- ANNOUNCEMENT -->
     <div class="announce-row">
@@ -767,6 +781,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
   import { createGrainGradient } from "@shadermix/core/grain-gradient";
   import { createMeshGradient } from "@shadermix/core/mesh-gradient";
   import { brandPresets } from "../lib/brand-presets";
+  import { initHomeMotion } from "../scripts/home-motion";
+
+  void initHomeMotion();
 
   type Factory = typeof createAurora;
   type Instance = ReturnType<Factory>;
@@ -868,6 +885,24 @@ const pad = (n: number) => String(n).padStart(2, "0");
 </script>
 
 <style>
+  /* ---- intro (home-motion.ts) ---- */
+  /* Hidden only while <html> has .sm-intro; the timeline removes it on start. */
+  :global(html.sm-intro .nav),
+  :global(html.sm-intro .announce-row),
+  :global(html.sm-intro [data-hero]) > :not(.hero__vignette) {
+    visibility: hidden;
+  }
+
+  /* Reveals slide items in from the side; keep that from widening the page. */
+  main {
+    overflow-x: clip;
+  }
+
+  /* Why cards: their contents slide in from the right, so each card clips its own. */
+  .sm-feature {
+    overflow: clip;
+  }
+
   /* ---- announcement ---- */
   .announce-row {
     display: flex;
