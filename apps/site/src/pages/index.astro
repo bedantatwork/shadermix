@@ -7,8 +7,13 @@ import Layout from "../layouts/Layout.astro";
 const GITHUB = "https://github.com/bedantatwork/shadermix";
 
 // Hero "Now playing" rotation. Glyph Matrix / Dither Field from the mockup
-// aren't built yet — the rotation uses the three effects that exist.
+// aren't built yet; the rotation leads with Fluid, then the gradients.
 const heroEffects = [
+  {
+    slug: "fluid",
+    name: "Fluid",
+    desc: "A glowing liquid that swirls under your cursor.",
+  },
   {
     slug: "aurora",
     name: "Aurora",
@@ -778,6 +783,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 <script>
   import { createAurora } from "@shadermix/core/aurora";
+  import { createFluid } from "@shadermix/core/fluid";
   import { createGrainGradient } from "@shadermix/core/grain-gradient";
   import { createMeshGradient } from "@shadermix/core/mesh-gradient";
   import { brandPresets } from "../lib/brand-presets";
@@ -794,6 +800,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   const factories: Record<string, Factory> = {
+    fluid: createFluid,
     aurora: createAurora,
     "mesh-gradient": createMeshGradient,
     "grain-gradient": createGrainGradient,
