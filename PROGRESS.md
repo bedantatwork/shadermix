@@ -5,6 +5,48 @@
 
 ---
 
+## 2026-11-24 (morning) — Plan change, npm names secured
+
+**Status:** No code changes. Dev server checked (all main routes 200). The 7
+local commits from 19 Nov are still unpushed.
+
+**Plan change (Bedant):** Bedant will design and build the remaining effects
+and components (plan M2 effects and the §8.5 playground) — "they are the
+sauce". Claude stays out of them until handed over. Today's order instead:
+1. GSAP reveal animation on the home page (reference coming from Bedant).
+2. Bedant reviews on localhost → push to GitHub.
+3. Deploy to Cloudflare Workers so Bedant's manager can see it. Proposed:
+   temporary `workers.dev` URL with noindex, not shadermix.com yet.
+SEO/AEO (M4) comes later.
+
+**Decisions:**
+- GSAP is approved, for `apps/site` only. `@shadermix/core` stays zero-dep.
+- Reveal must keep content visible without JS and respect reduced motion.
+
+**npm:**
+- `@shadermix` org created, owner `bedantsaikia`. Account 2FA is
+  `auth-and-writes` with a passkey.
+- Unscoped `shadermix` name reserved with a placeholder `0.0.1` (README
+  only, links to the public repo) for the future `npx shadermix add` CLI.
+  The source lived in the session scratchpad, not the repo. Right after
+  publishing, the registry showed only `0.0.0-stage` — confirm `0.0.1` is
+  live (check npmjs.com → Staged Packages if it isn't).
+- Publishing needs Bedant's passkey, so `npm publish` must be run in the
+  macOS Terminal app. The `!` prompt fails with EOTP; `npm login` works there.
+- npm is ending direct publishing with 2FA-bypass tokens around Jan 2027 →
+  plan §8.8's `release.yml` must use **trusted publishing (OIDC)** instead of
+  an `NPM_TOKEN` secret. Still to check: whether a new package must be
+  published once by hand before trusted publishing can be enabled.
+
+**Open:** Cloudflare account exists? (then `npx wrangler login`). Hide the
+placeholder testimonials/sponsors and sample posts for the manager demo?
+Hero reveal only, or scroll reveals too? `packages/webflow/dist` is empty —
+rebuild before any Webflow testing.
+
+**Next:** home page reveal animation from Bedant's reference.
+
+---
+
 ## 2026-11-19 (late afternoon) — Every remaining page designed
 
 **Status:** All site pages now use the style guide. Committed locally
