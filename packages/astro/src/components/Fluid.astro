@@ -1,0 +1,62 @@
+---
+import { schema } from "@shadermix/core/fluid";
+
+export interface Props {
+  colors?: string[];
+  intensity?: number;
+  force?: number;
+  radius?: number;
+  persistence?: number;
+  resolution?: number;
+  iterations?: number;
+  autoDemo?: boolean;
+  autoSpeed?: number;
+  class?: string;
+  style?: string;
+  id?: string;
+}
+
+const {
+  colors,
+  intensity,
+  force,
+  radius,
+  persistence,
+  resolution,
+  iterations,
+  autoDemo,
+  autoSpeed,
+  class: className,
+  style,
+  id,
+} = Astro.props;
+
+const [base, mid] = colors ?? schema.colors.default;
+const fallbackBackground = `radial-gradient(ellipse at 50% 50%, ${mid} 0%, transparent 60%), ${base}`;
+---
+
+<div
+  sm-effect="fluid"
+  sm-colors={colors?.join(", ")}
+  sm-intensity={intensity}
+  sm-force={force}
+  sm-radius={radius}
+  sm-persistence={persistence}
+  sm-resolution={resolution}
+  sm-iterations={iterations}
+  sm-auto-demo={autoDemo === undefined ? undefined : String(autoDemo)}
+  sm-auto-speed={autoSpeed}
+  class={className}
+  id={id}
+  style={[`background:${fallbackBackground}`, style].filter(Boolean).join(";")}
+>
+</div>
+
+<script>
+  import "@shadermix/core/fluid";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>

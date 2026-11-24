@@ -35,9 +35,16 @@
       "types": "./dist/grain-gradient.d.ts",
       "import": "./dist/grain-gradient.js",
       "default": "./dist/grain-gradient.js"
+    },
+    "./fluid": {
+      "types": "./dist/fluid.d.ts",
+      "import": "./dist/fluid.js",
+      "default": "./dist/fluid.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
@@ -70,6 +77,10 @@
     {
       "path": "dist/grain-gradient.js",
       "limit": "4 KB"
+    },
+    {
+      "path": "dist/fluid.js",
+      "limit": "6 KB"
     }
   ]
 }

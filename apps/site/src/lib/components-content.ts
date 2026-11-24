@@ -7,6 +7,7 @@
 // single source of truth for options (plan §5.1).
 import * as aurora from "@shadermix/core/aurora";
 import { effectRegistry } from "@shadermix/core/effects";
+import * as fluid from "@shadermix/core/fluid";
 import * as grainGradient from "@shadermix/core/grain-gradient";
 import * as meshGradient from "@shadermix/core/mesh-gradient";
 import { sanityFetch } from "./sanity";
@@ -47,6 +48,7 @@ const schemas = new Map<string, Record<string, SchemaFieldLike>>([
   [aurora.slug, aurora.schema],
   [meshGradient.slug, meshGradient.schema],
   [grainGradient.slug, grainGradient.schema],
+  [fluid.slug, fluid.schema],
 ]);
 
 const rows = await sanityFetch<ComponentRow[]>(`

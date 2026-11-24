@@ -1,6 +1,6 @@
 ---
 import { Code } from "astro:components";
-import { Aurora, GrainGradient, MeshGradient } from "@shadermix/astro";
+import { Aurora, Fluid, GrainGradient, MeshGradient } from "@shadermix/astro";
 import Layout from "../../layouts/Layout.astro";
 import {
   getComponentBySlug,
@@ -24,6 +24,7 @@ const previewComponents = {
   aurora: Aurora,
   "mesh-gradient": MeshGradient,
   "grain-gradient": GrainGradient,
+  fluid: Fluid,
 } as const;
 const Preview = previewComponents[component.slug as keyof typeof previewComponents];
 

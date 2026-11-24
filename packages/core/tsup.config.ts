@@ -8,6 +8,7 @@ export default defineConfig({
     aurora: "src/effects/aurora/index.ts",
     "mesh-gradient": "src/effects/mesh-gradient/index.ts",
     "grain-gradient": "src/effects/grain-gradient/index.ts",
+    fluid: "src/effects/fluid/index.ts",
   },
   format: ["esm"],
   dts: true,

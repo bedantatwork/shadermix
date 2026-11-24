@@ -180,6 +180,7 @@ const categories = getCategories();
 
 <script>
   import { createAurora } from "@shadermix/core/aurora";
+  import { createFluid } from "@shadermix/core/fluid";
   import { createGrainGradient } from "@shadermix/core/grain-gradient";
   import { createMeshGradient } from "@shadermix/core/mesh-gradient";
   import { brandPresets } from "../../lib/brand-presets";
@@ -191,6 +192,7 @@ const categories = getCategories();
     aurora: createAurora,
     "mesh-gradient": createMeshGradient,
     "grain-gradient": createGrainGradient,
+    fluid: createFluid,
   };
 
   const instances = new WeakMap<Element, ReturnType<typeof createAurora>>();

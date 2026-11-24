@@ -16,4 +16,5 @@ export const brandPresets: Record<string, Record<string, unknown>> = {
   aurora: { colors: [FX.blue, FX.violet, FX.cyan], speed: 0.5 },
   "mesh-gradient": { colors: [FX.deep, FX.blue, FX.violet, FX.cyan], speed: 0.35 },
   "grain-gradient": { colors: [FX.bg, FX.blue, FX.violet], speed: 0.3 },
+  fluid: { colors: [FX.blue, FX.violet, FX.cyan] },
 };
