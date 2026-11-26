@@ -786,6 +786,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   import { createFluid } from "@shadermix/core/fluid";
   import { createGrainGradient } from "@shadermix/core/grain-gradient";
   import { createMeshGradient } from "@shadermix/core/mesh-gradient";
+  import { createSilkLines } from "@shadermix/core/silk-lines";
   import { brandPresets } from "../lib/brand-presets";
   import { initHomeMotion } from "../scripts/home-motion";
 
@@ -845,9 +846,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
   document.querySelector("[data-ind-next]")?.addEventListener("click", () => step(1));
   mountHero(0);
 
-  // ---- Final CTA: a quieter aurora ----
+  // ---- Final CTA: silk lines ----
   const finalFx = document.querySelector<HTMLElement>("[data-final-fx]");
-  if (finalFx) createAurora(finalFx, { ...brandPresets.aurora, speed: 0.35, amplitude: 0.6 });
+  if (finalFx) createSilkLines(finalFx, brandPresets["silk-lines"]);
 
   // ---- Copy buttons ----
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
