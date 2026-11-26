@@ -1,0 +1,37 @@
+---
+import { schema } from "@shadermix/core/neuro-noise";
+
+export interface Props {
+  color?: string;
+  speed?: number;
+  mouseInfluence?: number;
+  class?: string;
+  style?: string;
+  id?: string;
+}
+
+const { color, speed, mouseInfluence, class: className, style, id } = Astro.props;
+
+const c = color ?? schema.color.default;
+const fallbackBackground = `radial-gradient(45% 40% at 30% 20%, color-mix(in srgb, ${c} 35%, transparent), transparent 70%), radial-gradient(40% 40% at 80% 75%, color-mix(in srgb, ${c} 30%, transparent), transparent 70%)`;
+---
+
+<div
+  sm-effect="neuro-noise"
+  sm-color={color}
+  sm-speed={speed}
+  sm-mouse-influence={mouseInfluence}
+  class={className}
+  id={id}
+  style={[`background:${fallbackBackground}`, style].filter(Boolean).join(";")}
+>
+</div>
+
+<script>
+  import "@shadermix/core/neuro-noise";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>

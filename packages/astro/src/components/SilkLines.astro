@@ -1,0 +1,63 @@
+---
+import { schema } from "@shadermix/core/silk-lines";
+
+export interface Props {
+  colors?: string[];
+  speed?: number;
+  colorSpeed?: number;
+  lineCount?: number;
+  lineWidth?: number;
+  glow?: number;
+  warp?: number;
+  rotation?: number;
+  mouseInfluence?: number;
+  class?: string;
+  style?: string;
+  id?: string;
+}
+
+const {
+  colors,
+  speed,
+  colorSpeed,
+  lineCount,
+  lineWidth,
+  glow,
+  warp,
+  rotation,
+  mouseInfluence,
+  class: className,
+  style,
+  id,
+} = Astro.props;
+
+const lineColor = (colors ?? schema.colors.default)[0];
+const angle = -(rotation ?? schema.rotation.default);
+const fallbackBackground = `repeating-linear-gradient(${angle}deg, ${lineColor} 0 1px, transparent 1px 8px), #0b0b0b`;
+---
+
+<div
+  sm-effect="silk-lines"
+  sm-colors={colors?.join(", ")}
+  sm-speed={speed}
+  sm-color-speed={colorSpeed}
+  sm-line-count={lineCount}
+  sm-line-width={lineWidth}
+  sm-glow={glow}
+  sm-warp={warp}
+  sm-rotation={rotation}
+  sm-mouse-influence={mouseInfluence}
+  class={className}
+  id={id}
+  style={[`background:${fallbackBackground}`, style].filter(Boolean).join(";")}
+>
+</div>
+
+<script>
+  import "@shadermix/core/silk-lines";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>

@@ -1,0 +1,63 @@
+---
+import { schema } from "@shadermix/core/ribbons";
+
+export interface Props {
+  colors?: string[];
+  speed?: number;
+  count?: number;
+  thickness?: number;
+  bend?: number;
+  softness?: number;
+  rotation?: number;
+  grain?: number;
+  mouseInfluence?: number;
+  class?: string;
+  style?: string;
+  id?: string;
+}
+
+const {
+  colors,
+  speed,
+  count,
+  thickness,
+  bend,
+  softness,
+  rotation,
+  grain,
+  mouseInfluence,
+  class: className,
+  style,
+  id,
+} = Astro.props;
+
+const effectiveColors = colors ?? schema.colors.default;
+const angle = 90 + (rotation ?? schema.rotation.default);
+const fallbackBackground = `linear-gradient(${angle}deg, transparent 10%, ${effectiveColors.join(", ")}, transparent 90%)`;
+---
+
+<div
+  sm-effect="ribbons"
+  sm-colors={colors?.join(", ")}
+  sm-speed={speed}
+  sm-count={count}
+  sm-thickness={thickness}
+  sm-bend={bend}
+  sm-softness={softness}
+  sm-rotation={rotation}
+  sm-grain={grain}
+  sm-mouse-influence={mouseInfluence}
+  class={className}
+  id={id}
+  style={[`background:${fallbackBackground}`, style].filter(Boolean).join(";")}
+>
+</div>
+
+<script>
+  import "@shadermix/core/ribbons";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>

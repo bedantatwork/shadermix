@@ -10,6 +10,10 @@ import { effectRegistry } from "@shadermix/core/effects";
 import * as fluid from "@shadermix/core/fluid";
 import * as grainGradient from "@shadermix/core/grain-gradient";
 import * as meshGradient from "@shadermix/core/mesh-gradient";
+import * as neuroNoise from "@shadermix/core/neuro-noise";
+import * as polarVeil from "@shadermix/core/polar-veil";
+import * as ribbons from "@shadermix/core/ribbons";
+import * as silkLines from "@shadermix/core/silk-lines";
 import { sanityFetch } from "./sanity";
 import { assertSlugLinks } from "./validate-content";
 
@@ -49,6 +53,10 @@ const schemas = new Map<string, Record<string, SchemaFieldLike>>([
   [meshGradient.slug, meshGradient.schema],
   [grainGradient.slug, grainGradient.schema],
   [fluid.slug, fluid.schema],
+  [ribbons.slug, ribbons.schema],
+  [silkLines.slug, silkLines.schema],
+  [neuroNoise.slug, neuroNoise.schema],
+  [polarVeil.slug, polarVeil.schema],
 ]);
 
 const rows = await sanityFetch<ComponentRow[]>(`

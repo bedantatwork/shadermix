@@ -5,7 +5,10 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": true,
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",

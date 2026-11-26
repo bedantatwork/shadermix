@@ -40,10 +40,31 @@
       "types": "./dist/fluid.d.ts",
       "import": "./dist/fluid.js",
       "default": "./dist/fluid.js"
+    },
+    "./ribbons": {
+      "types": "./dist/ribbons.d.ts",
+      "import": "./dist/ribbons.js",
+      "default": "./dist/ribbons.js"
+    },
+    "./silk-lines": {
+      "types": "./dist/silk-lines.d.ts",
+      "import": "./dist/silk-lines.js",
+      "default": "./dist/silk-lines.js"
+    },
+    "./neuro-noise": {
+      "types": "./dist/neuro-noise.d.ts",
+      "import": "./dist/neuro-noise.js",
+      "default": "./dist/neuro-noise.js"
+    },
+    "./polar-veil": {
+      "types": "./dist/polar-veil.d.ts",
+      "import": "./dist/polar-veil.js",
+      "default": "./dist/polar-veil.js"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "tsup",
@@ -81,6 +102,22 @@
     {
       "path": "dist/fluid.js",
       "limit": "6 KB"
+    },
+    {
+      "path": "dist/ribbons.js",
+      "limit": "4.5 KB"
+    },
+    {
+      "path": "dist/silk-lines.js",
+      "limit": "4.5 KB"
+    },
+    {
+      "path": "dist/neuro-noise.js",
+      "limit": "4.5 KB"
+    },
+    {
+      "path": "dist/polar-veil.js",
+      "limit": "5.5 KB"
     }
   ]
 }

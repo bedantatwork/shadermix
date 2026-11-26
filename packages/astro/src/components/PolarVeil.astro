@@ -1,0 +1,36 @@
+---
+import { schema } from "@shadermix/core/polar-veil";
+
+export interface Props {
+  colors?: string[];
+  direction?: "bottom" | "top" | "left" | "right";
+  class?: string;
+  style?: string;
+  id?: string;
+}
+
+const { colors, direction, class: className, style, id } = Astro.props;
+
+const [a, b, c] = colors ?? schema.colors.default;
+const angle = { bottom: 0, top: 180, left: 90, right: 270 }[direction ?? "bottom"];
+const fallbackBackground = `linear-gradient(${angle}deg, color-mix(in srgb, ${a} 45%, transparent) 0%, color-mix(in srgb, ${b} 30%, transparent) 35%, color-mix(in srgb, ${c} 15%, transparent) 60%, transparent 85%)`;
+---
+
+<div
+  sm-effect="polar-veil"
+  sm-colors={colors?.join(", ")}
+  sm-direction={direction}
+  class={className}
+  id={id}
+  style={[`background:${fallbackBackground}`, style].filter(Boolean).join(";")}
+>
+</div>
+
+<script>
+  import "@shadermix/core/polar-veil";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>

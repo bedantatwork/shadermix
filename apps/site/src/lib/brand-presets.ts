@@ -17,4 +17,8 @@ export const brandPresets: Record<string, Record<string, unknown>> = {
   "mesh-gradient": { colors: [FX.deep, FX.blue, FX.violet, FX.cyan], speed: 0.35 },
   "grain-gradient": { colors: [FX.bg, FX.blue, FX.violet], speed: 0.3 },
   fluid: { colors: [FX.blue, FX.violet, FX.cyan] },
+  ribbons: { colors: [FX.blue, FX.violet, FX.cyan], speed: 0.4 },
+  "silk-lines": { colors: [FX.cyan, FX.violet, FX.blue], speed: 0.3 },
+  "neuro-noise": { color: "#532bed" },
+  "polar-veil": { colors: [FX.cyan, FX.blue, FX.violet, FX.magenta, FX.core] },
 };

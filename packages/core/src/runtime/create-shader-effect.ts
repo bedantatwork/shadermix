@@ -46,11 +46,15 @@ export interface ShaderEffectConfig<S extends Schema> {
   fragmentSource: string;
   /** Effect-specific uniform names, beyond the standard uTime/uResolution/uMouse. */
   uniformNames?: readonly string[];
-  /** Sets effect-specific uniforms each frame from the current options. */
+  /**
+   * Sets effect-specific uniforms each frame from the current options. Runs after the
+   * standard uniforms, so an effect may override uMouse (e.g. to smooth the pointer).
+   */
   applyUniforms(
     gl: GLContext,
     uniforms: Record<string, WebGLUniformLocation | null>,
     options: OptionsFromSchema<S>,
+    frame: FrameInfo,
   ): void;
   /** CSS gradient used when WebGL is unavailable or the context is permanently lost. */
   cssFallback(options: OptionsFromSchema<S>): string;
@@ -332,7 +336,7 @@ export function createShaderEffect<S extends Schema>(
           gl.uniform1f(shaderProgram.uniforms.uTime ?? null, frame.time);
           gl.uniform2f(shaderProgram.uniforms.uResolution ?? null, frame.width, frame.height);
           gl.uniform2f(shaderProgram.uniforms.uMouse ?? null, frame.pointer.x, frame.pointer.y);
-          config.applyUniforms(gl, shaderProgram.uniforms, options);
+          config.applyUniforms(gl, shaderProgram.uniforms, options, frame);
           drawFullscreenQuad(gl);
         },
         dispose() {

@@ -183,6 +183,10 @@ const categories = getCategories();
   import { createFluid } from "@shadermix/core/fluid";
   import { createGrainGradient } from "@shadermix/core/grain-gradient";
   import { createMeshGradient } from "@shadermix/core/mesh-gradient";
+  import { createRibbons } from "@shadermix/core/ribbons";
+  import { createSilkLines } from "@shadermix/core/silk-lines";
+  import { createNeuroNoise } from "@shadermix/core/neuro-noise";
+  import { createPolarVeil } from "@shadermix/core/polar-veil";
   import { brandPresets } from "../../lib/brand-presets";
 
   // Gallery cards are deliberately NOT wired through the sm-effect attribute
@@ -193,6 +197,10 @@ const categories = getCategories();
     "mesh-gradient": createMeshGradient,
     "grain-gradient": createGrainGradient,
     fluid: createFluid,
+    ribbons: createRibbons,
+    "silk-lines": createSilkLines,
+    "neuro-noise": createNeuroNoise,
+    "polar-veil": createPolarVeil,
   };
 
   const instances = new WeakMap<Element, ReturnType<typeof createAurora>>();

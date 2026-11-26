@@ -5,4 +5,8 @@ export { createAurora } from "./aurora/index.js";
 export { createFluid } from "./fluid/index.js";
 export { createGrainGradient } from "./grain-gradient/index.js";
 export { createMeshGradient } from "./mesh-gradient/index.js";
+export { createNeuroNoise } from "./neuro-noise/index.js";
+export { createPolarVeil } from "./polar-veil/index.js";
+export { createRibbons } from "./ribbons/index.js";
+export { createSilkLines } from "./silk-lines/index.js";
 export { effectRegistry } from "./registry.js";
