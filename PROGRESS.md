@@ -5,6 +5,70 @@
 
 ---
 
+## 2026-11-26 — Four new effects + effect handoff workflow
+
+**Status:** Committed locally, not pushed (main is now well ahead of origin).
+lint/typecheck/test(20)/build/size-limit green. Effects checked only via
+headless-Chrome screenshots — Bedant to review motion in a real browser.
+
+**Shipped:**
+- `ribbons` (original): soft glowing bands that bend and sweep, twisting rim
+  highlight, grain, cursor pull. Look inspired by React Bits "Color Bends" —
+  code written from scratch.
+- `silk-lines` (original): dense CSS-pixel-crisp lines folding like silk under
+  a drifting light band; matches React Bits "LineWaves" controls (lineCount,
+  lineWidth, glow, colour cycling). Now the **home page final-CTA background**
+  (replaced the quiet aurora).
+- `neuro-noise` (adapted, MIT — Ksenia Kondrashova's CodePen): colour converted
+  back to sRGB inside the effect so the normalised hue matches the design;
+  pointer eased per instance (framerate-independent).
+- `polar-veil` (adapted, MIT — Alexander Nemankov's "Aurora Borealis" pen +
+  Ashima/Gustavson simplex noise + Dave Hoskins hash): aurora curtains from any
+  edge (`direction`), stars, ice glints.
+- Runtime: `applyUniforms` now also receives `FrameInfo` (backward compatible).
+- `CREDITS.md` now has real entries; `THIRD_PARTY_NOTICES.md` added to core and
+  webflow packages (in `files`) so MIT notices ship to npm/CDN.
+- `docs/EFFECT_HANDOFF.md` + `docs/effect-preview.html`: spec + preview harness
+  for designing effects in claude.ai and handing over a zip.
+- `packages/webflow/dist` rebuilt (was empty).
+
+**Decisions:**
+- Bedant designs new effects in claude.ai web, hands Claude Code a zip per
+  `docs/EFFECT_HANDOFF.md` (folder per slug: `.frag.glsl`, `meta.json`, README,
+  preview.html, notes.md). Claude reads everything, checks licensing, wires it in.
+- Never run `npx shadcn add @react-bits/...` — copying React Bits source is
+  off-limits; matching a *look* with original code is fine.
+- MIT-adapted code is allowed with full notices in CREDITS + THIRD_PARTY_NOTICES.
+- Size-limit per entry (includes ~3 KB runtime): ribbons/silk-lines/neuro-noise
+  4.5 KB, polar-veil 5.5 KB (simplex noise; kept attribution comments).
+
+**Open questions:**
+- Copyright years in the neuro-noise and polar-veil licences say 2026 (likely
+  guessed in the web chat) — Bedant to confirm on the pens, then fix
+  CREDITS/notices/headers.
+- `/components/{ribbons,silk-lines,neuro-noise,polar-veil,fluid}` 404 until
+  each has a Sanity `component` doc — offer to draft them.
+- polar-veil "Nordic" palette (`#00ff88, #00f0ff, #7c3aed, #d946ef, #ffffff`)
+  → Sanity preset once the doc exists.
+- Still from before: Cloudflare deploy, hide placeholders/sample posts for the
+  manager demo, confirm npm `shadermix@0.0.1` is live.
+
+**Next:** Bedant reviews the new effects in Chrome (playground:
+`python3 -m http.server 8080` from repo root →
+`localhost:8080/apps/playground-webflow/`), more effect zips, Sanity docs for
+new effects, push, Cloudflare deploy.
+
+---
+
+## 2026-11-24 (afternoon) — GSAP intro + fluid effect (backfilled 26 Nov)
+
+Logged after the fact from commits `e85c4d3`, `6e93512`, `d0f2855`: GSAP home
+intro, scroll reveals and Lenis smooth scroll (site only); `fluid` effect
+(stable-fluids solver, half-float targets) + generic multi-pass effect host;
+fluid leads the home hero rotation.
+
+---
+
 ## 2026-11-24 (morning) — Plan change, npm names secured
 
 **Status:** No code changes. Dev server checked (all main routes 200). The 7
