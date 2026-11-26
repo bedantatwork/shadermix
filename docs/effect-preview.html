@@ -1,0 +1,257 @@
+<!doctype html>
+<!--
+  Shadermix effect preview harness.
+  This copies the real @shadermix/core runtime contract, so a shader that looks right here
+  looks the same in the library:
+    - uniforms: uTime (s), uResolution (device px), uMouse (0..1, GL origin bottom-left),
+      uPixelRatio, plus u<OptionName> per schema option
+    - colours are converted sRGB -> linear before upload (like the runtime's parseColor)
+    - transparent canvas, premultiplied alpha, DPR capped at 2, on a #0b0b0b page
+  To use: replace the two blocks marked EDIT ME (the SCHEMA and the fragment shader).
+  The controls panel is generated from SCHEMA. "Copy meta.json" exports the current
+  values as defaults.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shadermix effect preview</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #0b0b0b; color: #e8e8e8; font: 13px/1.4 ui-sans-serif, system-ui, sans-serif; }
+      .stage { position: relative; height: 100vh; overflow: hidden; }
+      canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .content { position: relative; z-index: 1; height: 100%; display: grid; place-items: center; pointer-events: none; }
+      .content h1 { margin: 0; font-size: clamp(32px, 5vw, 56px); font-weight: 400; letter-spacing: -0.03em; background: #0b0b0b; padding: 6px 20px; }
+      .panel { position: fixed; top: 12px; right: 12px; z-index: 2; width: 280px; max-height: calc(100vh - 24px); overflow: auto;
+        background: rgba(15, 15, 18, 0.88); border: 1px solid #2a2a2e; border-radius: 10px; padding: 12px; backdrop-filter: blur(8px); }
+      .panel h2 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #9a9aa2; }
+      .row { display: grid; gap: 4px; margin-bottom: 10px; }
+      .row label { display: flex; justify-content: space-between; color: #c8c8d0; }
+      .row output { color: #8b6cff; font-variant-numeric: tabular-nums; }
+      .row input[type="range"], .row select { width: 100%; }
+      .swatches { display: flex; gap: 6px; }
+      .swatches input { width: 36px; height: 24px; padding: 0; border: 1px solid #333; background: none; }
+      .buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+      button { background: #1c1c22; color: #e8e8e8; border: 1px solid #333; border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; }
+      button:hover { border-color: #8b6cff; }
+      .error { white-space: pre-wrap; color: #ff8a8a; font: 12px/1.4 ui-monospace, monospace; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <div class="content"><h1>Start with one attribute.</h1></div>
+    </div>
+    <div class="panel">
+      <h2 id="title"></h2>
+      <div id="controls"></div>
+      <div class="buttons">
+        <button id="reset">Reset</button>
+        <button id="pause">Pause</button>
+        <button id="copy">Copy meta.json</button>
+      </div>
+      <div class="error" id="error"></div>
+    </div>
+
+    <!-- ============ EDIT ME 1/2: the fragment shader (GLSL ES 1.00) ============ -->
+    <script type="x-shader/x-fragment" id="frag">
+// example-glow — a soft glowing blob that drifts and follows the cursor
+// Author: Shadermix. License: MIT. Original work — not derived from ShaderToy or React Bits.
+precision mediump float;
+
+uniform float uTime;
+uniform vec2 uResolution;
+uniform vec2 uMouse;
+uniform vec3 uColorA;
+uniform vec3 uColorB;
+uniform vec3 uColorC;
+uniform float uSpeed;
+uniform float uSize;
+uniform float uMouseInfluence;
+
+void main() {
+  vec2 p = (gl_FragCoord.xy - 0.5 * uResolution.xy) / uResolution.y;
+  vec2 m = (uMouse - 0.5) * vec2(uResolution.x / uResolution.y, 1.0);
+  float t = uTime * uSpeed;
+  vec2 c = vec2(0.35 * sin(t * 0.7), 0.2 * cos(t * 0.9));
+  c = mix(c, m, uMouseInfluence);
+  float d = length(p - c);
+  float glow = exp(-d * d / (uSize * uSize));
+  vec3 col = mix(mix(uColorA, uColorB, smoothstep(0.0, 0.6, p.x + 0.5)), uColorC, glow * glow);
+  vec3 color = col * glow;
+  float alpha = clamp(max(color.r, max(color.g, color.b)), 0.0, 1.0);
+  gl_FragColor = vec4(color, alpha); // premultiplied: color is already scaled by intensity
+}
+    </script>
+
+    <script>
+      // ============ EDIT ME 2/2: the schema (becomes meta.json) ============
+      const META = {
+        slug: "example-glow",
+        name: "Example Glow",
+        category: "backgrounds",
+        description: "A soft glowing blob that drifts and follows the cursor.",
+        schema: {
+          colors: { type: "colors", count: 3, default: ["#3d3dff", "#8b6cff", "#5ef0ff"], description: "Glow colours" },
+          speed: { type: "number", min: 0, max: 3, step: 0.05, default: 0.5, description: "Animation speed" },
+          size: { type: "number", min: 0.05, max: 1, step: 0.01, default: 0.3, description: "Glow size" },
+          mouseInfluence: { type: "number", min: 0, max: 1, step: 0.05, default: 0.3, description: "How much the glow follows the cursor (0 = off)" },
+        },
+        fallback: "radial-gradient(circle at 50% 50%, #8b6cff, transparent 60%)",
+      };
+
+      // ============ Harness (no need to edit below) ============
+      const canvas = document.getElementById("fx");
+      const errorEl = document.getElementById("error");
+      document.getElementById("title").textContent = `${META.name} · sm-effect="${META.slug}"`;
+
+      const attrs = { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" };
+      const gl = canvas.getContext("webgl2", attrs) || canvas.getContext("webgl", attrs);
+      if (!gl) {
+        errorEl.textContent = "WebGL unavailable — the library would show the fallback:\n" + META.fallback;
+        canvas.style.background = META.fallback;
+        throw new Error("no webgl");
+      }
+
+      const vertSrc = "attribute vec2 aPosition;\nvoid main(){ gl_Position = vec4(aPosition, 0.0, 1.0); }";
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      }
+      let program;
+      try {
+        program = gl.createProgram();
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, vertSrc));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, document.getElementById("frag").textContent));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+      } catch (e) {
+        errorEl.textContent = "Shader error:\n" + e.message;
+        throw e;
+      }
+      gl.useProgram(program);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(program, "aPosition");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = (name) => gl.getUniformLocation(program, name);
+
+      // sRGB hex -> linear 0..1, same as @shadermix/core parseColor
+      function toLinear(hex) {
+        const h = hex.replace("#", "");
+        const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+        return [0, 2, 4].map((i) => {
+          const c = parseInt(full.slice(i, i + 2), 16) / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+      }
+      const pascal = (k) => k[0].toUpperCase() + k.slice(1);
+      const LETTERS = "ABCDEFGH";
+
+      const defaults = () => JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(META.schema).map(([k, f]) => [k, f.default]))));
+      let values = defaults();
+
+      function applyUniforms() {
+        for (const [key, field] of Object.entries(META.schema)) {
+          const v = values[key];
+          if (field.type === "colors") v.forEach((hex, i) => gl.uniform3fv(U(`uColor${LETTERS[i]}`), toLinear(hex)));
+          else if (field.type === "color") gl.uniform3fv(U(`u${pascal(key)}`), toLinear(v));
+          else if (field.type === "boolean") gl.uniform1f(U(`u${pascal(key)}`), v ? 1 : 0);
+          else if (field.type === "enum") gl.uniform1f(U(`u${pascal(key)}`), field.options.indexOf(v));
+          else gl.uniform1f(U(`u${pascal(key)}`), field.step >= 1 ? Math.round(v) : v);
+        }
+      }
+
+      // Controls generated from the schema
+      const controls = document.getElementById("controls");
+      function buildControls() {
+        controls.replaceChildren();
+        for (const [key, field] of Object.entries(META.schema)) {
+          const row = document.createElement("div");
+          row.className = "row";
+          const label = document.createElement("label");
+          label.title = field.description;
+          label.textContent = key;
+          row.append(label);
+          if (field.type === "number") {
+            const out = document.createElement("output");
+            out.textContent = values[key];
+            label.append(out);
+            const input = Object.assign(document.createElement("input"), { type: "range", min: field.min, max: field.max, step: field.step, value: values[key] });
+            input.oninput = () => { values[key] = Number(input.value); out.textContent = input.value; };
+            row.append(input);
+          } else if (field.type === "boolean") {
+            const input = Object.assign(document.createElement("input"), { type: "checkbox", checked: values[key] });
+            input.onchange = () => (values[key] = input.checked);
+            label.append(input);
+          } else if (field.type === "enum") {
+            const select = document.createElement("select");
+            field.options.forEach((o) => select.append(new Option(o, o, false, o === values[key])));
+            select.onchange = () => (values[key] = select.value);
+            row.append(select);
+          } else {
+            const list = field.type === "colors" ? values[key] : [values[key]];
+            const wrap = document.createElement("div");
+            wrap.className = "swatches";
+            list.forEach((hex, i) => {
+              const input = Object.assign(document.createElement("input"), { type: "color", value: hex });
+              input.oninput = () => { if (field.type === "colors") values[key][i] = input.value; else values[key] = input.value; };
+              wrap.append(input);
+            });
+            row.append(wrap);
+          }
+          controls.append(row);
+        }
+      }
+      buildControls();
+
+      document.getElementById("reset").onclick = () => { values = defaults(); buildControls(); };
+      let paused = false;
+      document.getElementById("pause").onclick = (e) => { paused = !paused; e.target.textContent = paused ? "Play" : "Pause"; };
+      document.getElementById("copy").onclick = async (e) => {
+        const schema = Object.fromEntries(Object.entries(META.schema).map(([k, f]) => [k, { ...f, default: values[k] }]));
+        const text = JSON.stringify({ ...META, schema }, null, 2);
+        try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied ✓"; }
+        catch { console.log(text); e.target.textContent = "See console"; }
+        setTimeout(() => (e.target.textContent = "Copy meta.json"), 1200);
+      };
+
+      // Pointer: read from window (background canvases sit under content), 0..1, GL origin
+      const mouse = [0.5, 0.5];
+      window.addEventListener("pointermove", (ev) => {
+        const r = canvas.getBoundingClientRect();
+        mouse[0] = (ev.clientX - r.left) / r.width;
+        mouse[1] = 1 - (ev.clientY - r.top) / r.height;
+      }, { passive: true });
+
+      // Render loop: DPR capped at 2, frame delta clamped like the runtime
+      let time = 0, last = performance.now();
+      function frame(now) {
+        const dt = Math.min((now - last) / 1000, 1 / 20);
+        last = now;
+        if (!paused) time += dt;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(canvas.clientWidth * ratio), h = Math.round(canvas.clientHeight * ratio);
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform1f(U("uTime"), time);
+        gl.uniform2f(U("uResolution"), w, h);
+        gl.uniform2f(U("uMouse"), mouse[0], mouse[1]);
+        gl.uniform1f(U("uPixelRatio"), ratio);
+        applyUniforms();
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
