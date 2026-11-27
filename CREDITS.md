@@ -129,3 +129,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## halftone-horizon
+
+- Original work. Look inspired by a "From Complexity To Clarity" poster (visual reference only).
+- Includes: "Hash without Sine" by David Hoskins (MIT) — notice above under polar-veil.

@@ -187,6 +187,7 @@ const categories = getCategories();
   import { createSilkLines } from "@shadermix/core/silk-lines";
   import { createNeuroNoise } from "@shadermix/core/neuro-noise";
   import { createPolarVeil } from "@shadermix/core/polar-veil";
+  import { createHalftoneHorizon } from "@shadermix/core/halftone-horizon";
   import { brandPresets } from "../../lib/brand-presets";
 
   // Gallery cards are deliberately NOT wired through the sm-effect attribute
@@ -201,6 +202,7 @@ const categories = getCategories();
     "silk-lines": createSilkLines,
     "neuro-noise": createNeuroNoise,
     "polar-veil": createPolarVeil,
+    "halftone-horizon": createHalftoneHorizon,
   };
 
   const instances = new WeakMap<Element, ReturnType<typeof createAurora>>();

@@ -2,6 +2,7 @@ export { default as Aurora } from "./components/Aurora.astro";
 export { default as Fluid } from "./components/Fluid.astro";
 export { default as GrainGradient } from "./components/GrainGradient.astro";
 export { default as MeshGradient } from "./components/MeshGradient.astro";
+export { default as HalftoneHorizon } from "./components/HalftoneHorizon.astro";
 export { default as NeuroNoise } from "./components/NeuroNoise.astro";
 export { default as PolarVeil } from "./components/PolarVeil.astro";
 export { default as Ribbons } from "./components/Ribbons.astro";

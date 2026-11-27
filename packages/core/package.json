@@ -60,6 +60,11 @@
       "types": "./dist/polar-veil.d.ts",
       "import": "./dist/polar-veil.js",
       "default": "./dist/polar-veil.js"
+    },
+    "./halftone-horizon": {
+      "types": "./dist/halftone-horizon.d.ts",
+      "import": "./dist/halftone-horizon.js",
+      "default": "./dist/halftone-horizon.js"
     }
   },
   "files": [
@@ -118,6 +123,10 @@
     {
       "path": "dist/polar-veil.js",
       "limit": "5.5 KB"
+    },
+    {
+      "path": "dist/halftone-horizon.js",
+      "limit": "5 KB"
     }
   ]
 }

@@ -1,0 +1,44 @@
+---
+import { schema } from "@shadermix/core/halftone-horizon";
+
+export interface Props {
+  colors?: string[];
+  background?: string;
+  dotSize?: number;
+  horizon?: number;
+  speed?: number;
+  mouseInfluence?: number;
+  class?: string;
+  style?: string;
+  id?: string;
+}
+
+const { colors, background, dotSize, horizon, speed, mouseInfluence, class: className, style, id } = Astro.props;
+
+const [rim, band, cyan, blue, deep] = colors ?? schema.colors.default;
+const bg = background ?? schema.background.default;
+const fallbackBackground = `radial-gradient(140% 90% at 42% 140%, ${deep} 40%, ${blue} 52%, ${cyan} 58%, ${band} 63%, ${rim} 66%, ${bg} 72%)`;
+---
+
+<div
+  sm-effect="halftone-horizon"
+  sm-colors={colors?.join(", ")}
+  sm-background={background}
+  sm-dot-size={dotSize}
+  sm-horizon={horizon}
+  sm-speed={speed}
+  sm-mouse-influence={mouseInfluence}
+  class={className}
+  id={id}
+  style={[`background:${fallbackBackground}`, style].filter(Boolean).join(";")}
+>
+</div>
+
+<script>
+  import "@shadermix/core/halftone-horizon";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>

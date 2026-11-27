@@ -13,6 +13,7 @@ export default defineConfig({
     "silk-lines": "src/effects/silk-lines/index.ts",
     "neuro-noise": "src/effects/neuro-noise/index.ts",
     "polar-veil": "src/effects/polar-veil/index.ts",
+    "halftone-horizon": "src/effects/halftone-horizon/index.ts",
   },
   format: ["esm"],
   dts: true,
