@@ -188,7 +188,8 @@ const categories = getCategories();
   import { createNeuroNoise } from "@shadermix/core/neuro-noise";
   import { createPolarVeil } from "@shadermix/core/polar-veil";
   import { createHalftoneHorizon } from "@shadermix/core/halftone-horizon";
-  import { brandPresets } from "../../lib/brand-presets";
+  import { createGlyphDecode } from "@shadermix/core/glyph-decode";
+  import { brandPresets, GLYPH_DECODE_IMAGE } from "../../lib/brand-presets";
 
   // Gallery cards are deliberately NOT wired through the sm-effect attribute
   // auto-init system — they need hover/in-view-gated lifecycle (plan §8.6),
@@ -203,6 +204,7 @@ const categories = getCategories();
     "neuro-noise": createNeuroNoise,
     "polar-veil": createPolarVeil,
     "halftone-horizon": createHalftoneHorizon,
+    "glyph-decode": createGlyphDecode,
   };
 
   const instances = new WeakMap<Element, ReturnType<typeof createAurora>>();
@@ -217,6 +219,14 @@ const categories = getCategories();
     const slug = card.dataset.previewSlug;
     const factory = slug ? factories[slug] : undefined;
     if (!factory) return;
+    if (slug === "glyph-decode" && !card.querySelector("img")) {
+      // Image-based effect: give the card a picture to decode (kept across start/stop).
+      const img = document.createElement("img");
+      img.src = GLYPH_DECODE_IMAGE;
+      img.alt = "";
+      img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
+      card.prepend(img);
+    }
     instances.set(card, factory(card, brandPresets[slug ?? ""]));
   }
 

@@ -134,3 +134,10 @@ SOFTWARE.
 
 - Original work. Look inspired by a "From Complexity To Clarity" poster (visual reference only).
 - Includes: "Hash without Sine" by David Hoskins (MIT) — notice above under polar-veil.
+
+## glyph-decode
+
+- Original work. Look inspired by a collectible-card design (visual reference only).
+- Demo image (site and playground only, not shipped in any package):
+  `apps/site/public/images/glyph-decode-blossom.jpg`, Pexels photo 11920077
+  (https://www.pexels.com/photo/11920077/), free Pexels licence, resized.

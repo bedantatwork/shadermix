@@ -1,6 +1,6 @@
 ---
 import { Code } from "astro:components";
-import { Aurora, Fluid, GrainGradient, HalftoneHorizon, MeshGradient, NeuroNoise, PolarVeil, Ribbons, SilkLines } from "@shadermix/astro";
+import { Aurora, Fluid, GlyphDecode, GrainGradient, HalftoneHorizon, MeshGradient, NeuroNoise, PolarVeil, Ribbons, SilkLines } from "@shadermix/astro";
 import Layout from "../../layouts/Layout.astro";
 import {
   getComponentBySlug,
@@ -9,6 +9,7 @@ import {
 } from "../../lib/components-content";
 import { brandPresets } from "../../lib/brand-presets";
 import { readEffectSource } from "../../lib/effect-source";
+import { GLYPH_DECODE_IMAGE } from "../../lib/brand-presets";
 
 export function getStaticPaths() {
   return getComponents().map((component) => ({ params: { slug: component.slug } }));
@@ -30,8 +31,16 @@ const previewComponents = {
   "neuro-noise": NeuroNoise,
   "polar-veil": PolarVeil,
   "halftone-horizon": HalftoneHorizon,
+  "glyph-decode": GlyphDecode,
 } as const;
-const Preview = previewComponents[component.slug as keyof typeof previewComponents];
+// Preview-only props (not options, so they stay out of the snippets): image effects need a picture.
+const previewExtras: Record<string, Record<string, unknown>> = {
+  "glyph-decode": { src: GLYPH_DECODE_IMAGE, alt: "White blossom against a blue sky" },
+};
+// Loosely typed: each preview gets its own props (glyph-decode also needs src/alt from previewExtras).
+const Preview = previewComponents[component.slug as keyof typeof previewComponents] as unknown as (
+  props: Record<string, unknown>,
+) => unknown;
 
 function toPascalCase(value: string): string {
   return value
@@ -125,7 +134,7 @@ const propCount = Object.keys(component.schema).length;
         <span class="sm-mono stage__attr">sm-effect="{component.slug}"</span>
       </div>
       <div class="stage__canvas">
-        <Preview {...shownProps} style="position:absolute;inset:0;" />
+        <Preview {...shownProps} {...previewExtras[component.slug]} style="position:absolute;inset:0;" />
         <span class="sm-index stage__index">01</span>
       </div>
     </section>
@@ -179,15 +188,17 @@ const propCount = Object.keys(component.schema).length;
               </div>
               <div class="tabs__panel" data-panel="source">
                 <p class="tabs__note">
-                  The original shader and factory. Copy it and make it yours — MIT licensed.
+                  {shader ? "The original shader and factory." : "The original source."} Copy it and make it yours — MIT licensed.
                 </p>
-                <div class="sm-codeblock">
-                  <div class="sm-codeblock__bar">
-                    <span class="sm-label">GLSL</span>
-                    <span class="sm-codeblock__file">{component.slug}.frag.glsl</span>
+                {shader && (
+                  <div class="sm-codeblock">
+                    <div class="sm-codeblock__bar">
+                      <span class="sm-label">GLSL</span>
+                      <span class="sm-codeblock__file">{component.slug}.frag.glsl</span>
+                    </div>
+                    <Code code={shader} lang="glsl" theme="github-dark" />
                   </div>
-                  <Code code={shader} lang="glsl" theme="github-dark" />
-                </div>
+                )}
                 <div class="sm-codeblock">
                   <div class="sm-codeblock__bar">
                     <span class="sm-label">TS</span>

@@ -10,6 +10,7 @@ import { effectRegistry } from "@shadermix/core/effects";
 import * as fluid from "@shadermix/core/fluid";
 import * as grainGradient from "@shadermix/core/grain-gradient";
 import * as meshGradient from "@shadermix/core/mesh-gradient";
+import * as glyphDecode from "@shadermix/core/glyph-decode";
 import * as halftoneHorizon from "@shadermix/core/halftone-horizon";
 import * as neuroNoise from "@shadermix/core/neuro-noise";
 import * as polarVeil from "@shadermix/core/polar-veil";
@@ -59,6 +60,7 @@ const schemas = new Map<string, Record<string, SchemaFieldLike>>([
   [neuroNoise.slug, neuroNoise.schema],
   [polarVeil.slug, polarVeil.schema],
   [halftoneHorizon.slug, halftoneHorizon.schema],
+  [glyphDecode.slug, glyphDecode.schema],
 ]);
 
 const rows = await sanityFetch<ComponentRow[]>(`

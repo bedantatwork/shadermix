@@ -65,6 +65,11 @@
       "types": "./dist/halftone-horizon.d.ts",
       "import": "./dist/halftone-horizon.js",
       "default": "./dist/halftone-horizon.js"
+    },
+    "./glyph-decode": {
+      "types": "./dist/glyph-decode.d.ts",
+      "import": "./dist/glyph-decode.js",
+      "default": "./dist/glyph-decode.js"
     }
   },
   "files": [
@@ -127,6 +132,10 @@
     {
       "path": "dist/halftone-horizon.js",
       "limit": "5 KB"
+    },
+    {
+      "path": "dist/glyph-decode.js",
+      "limit": "4 KB"
     }
   ]
 }

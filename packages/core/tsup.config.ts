@@ -14,6 +14,7 @@ export default defineConfig({
     "neuro-noise": "src/effects/neuro-noise/index.ts",
     "polar-veil": "src/effects/polar-veil/index.ts",
     "halftone-horizon": "src/effects/halftone-horizon/index.ts",
+    "glyph-decode": "src/effects/glyph-decode/index.ts",
   },
   format: ["esm"],
   dts: true,

@@ -12,6 +12,9 @@ export const FX = {
   bg: "#0b0b0b",
 } as const;
 
+/** Demo image for image-based effects (Pexels photo 11920077, free Pexels licence). */
+export const GLYPH_DECODE_IMAGE = "/images/glyph-decode-blossom.jpg";
+
 export const brandPresets: Record<string, Record<string, unknown>> = {
   aurora: { colors: [FX.blue, FX.violet, FX.cyan], speed: 0.5 },
   "mesh-gradient": { colors: [FX.deep, FX.blue, FX.violet, FX.cyan], speed: 0.35 },

@@ -5,6 +5,7 @@ export { createAurora } from "./aurora/index.js";
 export { createFluid } from "./fluid/index.js";
 export { createGrainGradient } from "./grain-gradient/index.js";
 export { createMeshGradient } from "./mesh-gradient/index.js";
+export { createGlyphDecode } from "./glyph-decode/index.js";
 export { createHalftoneHorizon } from "./halftone-horizon/index.js";
 export { createNeuroNoise } from "./neuro-noise/index.js";
 export { createPolarVeil } from "./polar-veil/index.js";
