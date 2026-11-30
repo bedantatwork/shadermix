@@ -16,9 +16,6 @@ export const FX = {
 export const GLYPH_DECODE_IMAGE = "/images/glyph-decode-blossom.jpg";
 
 export const brandPresets: Record<string, Record<string, unknown>> = {
-  aurora: { colors: [FX.blue, FX.violet, FX.cyan], speed: 0.5 },
-  "mesh-gradient": { colors: [FX.deep, FX.blue, FX.violet, FX.cyan], speed: 0.35 },
-  "grain-gradient": { colors: [FX.bg, FX.blue, FX.violet], speed: 0.3 },
   fluid: { colors: [FX.blue, FX.violet, FX.cyan] },
   ribbons: { colors: [FX.blue, FX.violet, FX.cyan], speed: 0.4 },
   "silk-lines": { colors: [FX.cyan, FX.violet, FX.blue], speed: 0.3 },

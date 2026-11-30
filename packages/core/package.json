@@ -21,21 +21,6 @@
       "import": "./dist/effects.js",
       "default": "./dist/effects.js"
     },
-    "./aurora": {
-      "types": "./dist/aurora.d.ts",
-      "import": "./dist/aurora.js",
-      "default": "./dist/aurora.js"
-    },
-    "./mesh-gradient": {
-      "types": "./dist/mesh-gradient.d.ts",
-      "import": "./dist/mesh-gradient.js",
-      "default": "./dist/mesh-gradient.js"
-    },
-    "./grain-gradient": {
-      "types": "./dist/grain-gradient.d.ts",
-      "import": "./dist/grain-gradient.js",
-      "default": "./dist/grain-gradient.js"
-    },
     "./fluid": {
       "types": "./dist/fluid.d.ts",
       "import": "./dist/fluid.js",
@@ -80,11 +65,6 @@
       "types": "./dist/blob-hover.d.ts",
       "import": "./dist/blob-hover.js",
       "default": "./dist/blob-hover.js"
-    },
-    "./arrow-field": {
-      "types": "./dist/arrow-field.d.ts",
-      "import": "./dist/arrow-field.js",
-      "default": "./dist/arrow-field.js"
     }
   },
   "files": [
@@ -110,18 +90,6 @@
   "size-limit": [
     {
       "path": "dist/index.js",
-      "limit": "4 KB"
-    },
-    {
-      "path": "dist/aurora.js",
-      "limit": "4 KB"
-    },
-    {
-      "path": "dist/mesh-gradient.js",
-      "limit": "4 KB"
-    },
-    {
-      "path": "dist/grain-gradient.js",
       "limit": "4 KB"
     },
     {
@@ -159,10 +127,6 @@
     {
       "path": "dist/blob-hover.js",
       "limit": "3.5 KB"
-    },
-    {
-      "path": "dist/arrow-field.js",
-      "limit": "3 KB"
     }
   ]
 }

@@ -31,34 +31,9 @@
   <body>
     <!--
       Mimics a Webflow "Footer code" install (plan §7.1) and sections using the
-      sm-effect attribute contract (plan §7.2). Smoke-tests the CDN bundle as
-      effects land — M1 ships aurora, mesh-gradient, grain-gradient.
+      sm-effect attribute contract (plan §7.2). Smoke-tests the CDN bundle with
+      one section per effect in the library.
     -->
-    <section sm-effect="aurora">
-      <div class="sm-content">
-        <h1>aurora</h1>
-        <p>sm-effect="aurora" (defaults)</p>
-      </div>
-    </section>
-
-    <section
-      sm-effect="mesh-gradient"
-      sm-colors="#5227FF, #00D1FF, #7CFF67, #FF2D95"
-      sm-distortion="0.6"
-    >
-      <div class="sm-content">
-        <h1>mesh-gradient</h1>
-        <p>sm-effect="mesh-gradient" sm-distortion="0.6"</p>
-      </div>
-    </section>
-
-    <section sm-effect="grain-gradient" sm-angle="120" sm-grain-amount="0.12">
-      <div class="sm-content">
-        <h1>grain-gradient</h1>
-        <p>sm-effect="grain-gradient" sm-angle="120" sm-grain-amount="0.12"</p>
-      </div>
-    </section>
-
     <section sm-effect="fluid" style="background: #0b0b0b">
       <div class="sm-content">
         <h1>fluid</h1>
@@ -152,15 +127,6 @@
       >
         <h2 style="margin: 0">blob-hover (card, multiply)</h2>
         <p>Defaults — the original light-surface look.</p>
-      </div>
-    </section>
-
-    <section sm-effect="arrow-field">
-      <div class="sm-content">
-        <h1>arrow-field</h1>
-        <p>
-          sm-effect="arrow-field" (defaults) — arrows turn toward the cursor; try sm-mode="orbit"
-        </p>
       </div>
     </section>
 

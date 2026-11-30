@@ -1,15 +1,11 @@
 ---
 import { Code } from "astro:components";
 import {
-  ArrowField,
-  Aurora,
   BlobHover,
   Fluid,
   GlyphDecode,
   GrainFlow,
-  GrainGradient,
   HalftoneHorizon,
-  MeshGradient,
   NeuroNoise,
   PolarVeil,
   Ribbons,
@@ -38,9 +34,6 @@ if (!component) {
 }
 
 const previewComponents = {
-  aurora: Aurora,
-  "mesh-gradient": MeshGradient,
-  "grain-gradient": GrainGradient,
   fluid: Fluid,
   ribbons: Ribbons,
   "silk-lines": SilkLines,
@@ -50,7 +43,6 @@ const previewComponents = {
   "glyph-decode": GlyphDecode,
   "grain-flow": GrainFlow,
   "blob-hover": BlobHover,
-  "arrow-field": ArrowField,
 } as const;
 // Effects that draw nothing until hovered get a "move your cursor here" hint.
 const HOVER_ONLY = new Set(["blob-hover"]);

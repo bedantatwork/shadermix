@@ -1,6 +1,7 @@
 // Content layer for `post` / `author` / `tag` (plan §8.3), fetched from Sanity
 // at build time. Synchronous getters over data loaded once at module level, so
 // pages didn't change in the swap from mock data.
+import { isArchived } from "./archived";
 import type { PortableTextNode } from "./portable-text";
 import { normalizeBody, sanityFetch } from "./sanity";
 
@@ -65,7 +66,7 @@ const posts: Post[] = data.posts.map((post) => ({
   publishedAt: post.publishedAt.slice(0, 10),
   // A dereference to a deleted doc yields null — drop those rather than render empty links.
   tagSlugs: post.tagSlugs.filter(Boolean),
-  relatedComponentSlugs: post.relatedComponentSlugs.filter(Boolean),
+  relatedComponentSlugs: post.relatedComponentSlugs.filter((slug) => slug && !isArchived(slug)),
   body: normalizeBody(post.body),
 }));
 

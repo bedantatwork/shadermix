@@ -202,10 +202,7 @@ const categories = getCategories();
 </Layout>
 
 <script>
-  import { createAurora } from "@shadermix/core/aurora";
   import { createFluid } from "@shadermix/core/fluid";
-  import { createGrainGradient } from "@shadermix/core/grain-gradient";
-  import { createMeshGradient } from "@shadermix/core/mesh-gradient";
   import { createRibbons } from "@shadermix/core/ribbons";
   import { createSilkLines } from "@shadermix/core/silk-lines";
   import { createNeuroNoise } from "@shadermix/core/neuro-noise";
@@ -214,16 +211,12 @@ const categories = getCategories();
   import { createGlyphDecode } from "@shadermix/core/glyph-decode";
   import { createGrainFlow } from "@shadermix/core/grain-flow";
   import { createBlobHover } from "@shadermix/core/blob-hover";
-  import { createArrowField } from "@shadermix/core/arrow-field";
   import { brandPresets, GLYPH_DECODE_IMAGE } from "../../lib/brand-presets";
 
   // Gallery cards are deliberately NOT wired through the sm-effect attribute
   // auto-init system — they need hover/in-view-gated lifecycle (plan §8.6),
   // not "always on", so each preview is created and destroyed manually here.
-  const factories: Record<string, typeof createAurora> = {
-    aurora: createAurora,
-    "mesh-gradient": createMeshGradient,
-    "grain-gradient": createGrainGradient,
+  const factories: Record<string, typeof createFluid> = {
     fluid: createFluid,
     ribbons: createRibbons,
     "silk-lines": createSilkLines,
@@ -233,10 +226,9 @@ const categories = getCategories();
     "glyph-decode": createGlyphDecode,
     "grain-flow": createGrainFlow,
     "blob-hover": createBlobHover,
-    "arrow-field": createArrowField,
   };
 
-  const instances = new WeakMap<Element, ReturnType<typeof createAurora>>();
+  const instances = new WeakMap<Element, ReturnType<typeof createFluid>>();
   const cards = document.querySelectorAll<HTMLElement>("[data-preview-slug]");
   const inView = new Set<HTMLElement>();
   const hovered = new Set<HTMLElement>();

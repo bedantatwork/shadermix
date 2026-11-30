@@ -11,7 +11,7 @@ export const hero = defineType({
       name: "effect",
       title: "Background effect slug",
       type: "string",
-      description: "e.g. aurora — must match a slug in @shadermix/core",
+      description: "e.g. fluid — must match a slug in @shadermix/core",
     }),
     defineField({ name: "ctaLabel", title: "CTA label", type: "string" }),
     defineField({ name: "ctaHref", title: "CTA link", type: "string" }),

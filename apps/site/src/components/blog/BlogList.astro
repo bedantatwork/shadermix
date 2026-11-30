@@ -24,8 +24,8 @@ const leadAuthor = lead ? getAuthorBySlug(lead.authorSlug) : undefined;
 const leadTags = lead
   ? lead.tagSlugs.map((slug) => getTagBySlug(slug)).filter((t) => t !== undefined)
   : [];
-// The featured post's visual is a live effect — its first related component, else aurora.
-const leadEffect = lead?.relatedComponentSlugs[0] ?? "aurora";
+// The featured post's visual is a live effect — its first related component, else fluid.
+const leadEffect = lead?.relatedComponentSlugs[0] ?? "fluid";
 const effectAttrs = Object.fromEntries(
   Object.entries(brandPresets[leadEffect] ?? {}).map(([key, value]) => [
     `sm-${key}`,

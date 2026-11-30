@@ -152,8 +152,3 @@ SOFTWARE.
 
 - Original work by Bedant Saikia, first written for an earlier site of his and released here
   under MIT. No third-party code.
-
-## arrow-field
-
-- Original work, designed with Bedant Saikia (a fresh implementation of an idea from an earlier
-  site of his). No third-party code.

@@ -10,6 +10,7 @@ export default tseslint.config(
       "**/.sanity/**",
       "**/node_modules/**",
       "design-refs/**",
+      "archive/**",
     ],
   },
   js.configs.recommended,

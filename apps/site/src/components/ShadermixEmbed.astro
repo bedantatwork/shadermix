@@ -3,6 +3,7 @@
 // `shadermixEmbed` custom Portable Text block). Uses the same `sm-*` attribute
 // contract as Webflow, so the auto-init path is exercised by our own site.
 // Site brand colours fill in anything the CMS block doesn't set.
+import { liveEffect } from "../lib/archived";
 import { brandPresets } from "../lib/brand-presets";
 
 export interface Props {
@@ -12,7 +13,11 @@ export interface Props {
   caption?: string;
 }
 
-const { effect, options = {}, height = 320, caption } = Astro.props;
+const { effect: requested, options: requestedOptions = {}, height = 320, caption } = Astro.props;
+// An archived effect renders its stand-in, with the stand-in's own preset
+// (the archived effect's options wouldn't fit it).
+const effect = liveEffect(requested);
+const options = effect === requested ? requestedOptions : {};
 const merged = { ...brandPresets[effect], ...options };
 
 function toAttrName(key: string): string {

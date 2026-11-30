@@ -26,7 +26,7 @@ const HEIGHT = 600;
 const SETTLE_MS = 2500;
 
 /** Effects that need a cursor to look like themselves get a scripted mouse path first. */
-const POINTER_PATH = new Set(["blob-hover", "arrow-field", "fluid"]);
+const POINTER_PATH = new Set(["blob-hover", "fluid"]);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

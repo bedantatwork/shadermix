@@ -5,13 +5,9 @@
 // The CMS owns editorial metadata (title, description, category, ordering);
 // the option schema comes from @shadermix/core's registry, which stays the
 // single source of truth for options (plan §5.1).
-import * as arrowField from "@shadermix/core/arrow-field";
-import * as aurora from "@shadermix/core/aurora";
 import * as blobHover from "@shadermix/core/blob-hover";
 import { effectRegistry } from "@shadermix/core/effects";
 import * as fluid from "@shadermix/core/fluid";
-import * as grainGradient from "@shadermix/core/grain-gradient";
-import * as meshGradient from "@shadermix/core/mesh-gradient";
 import * as glyphDecode from "@shadermix/core/glyph-decode";
 import * as grainFlow from "@shadermix/core/grain-flow";
 import * as halftoneHorizon from "@shadermix/core/halftone-horizon";
@@ -19,6 +15,7 @@ import * as neuroNoise from "@shadermix/core/neuro-noise";
 import * as polarVeil from "@shadermix/core/polar-veil";
 import * as ribbons from "@shadermix/core/ribbons";
 import * as silkLines from "@shadermix/core/silk-lines";
+import { isArchived } from "./archived";
 import { readEffectSummary } from "./effect-source";
 import { sanityFetch } from "./sanity";
 import { assertSlugLinks } from "./validate-content";
@@ -62,9 +59,6 @@ interface EffectMeta {
 // Explicit namespace imports (not bare side-effect imports): core's package.json
 // only marks auto.js as side-effectful, so a bare import could be tree-shaken.
 const effectMetas: EffectMeta[] = [
-  aurora,
-  meshGradient,
-  grainGradient,
   fluid,
   ribbons,
   silkLines,
@@ -74,11 +68,10 @@ const effectMetas: EffectMeta[] = [
   glyphDecode,
   grainFlow,
   blobHover,
-  arrowField,
 ];
 const schemas = new Map(effectMetas.map((meta) => [meta.slug, meta.schema]));
 
-const rows = await sanityFetch<ComponentRow[]>(`
+const allRows = await sanityFetch<ComponentRow[]>(`
   *[_type == "component" && defined(slug.current)] | order(order asc) {
     "slug": slug.current,
     title,
@@ -92,6 +85,9 @@ const rows = await sanityFetch<ComponentRow[]>(`
     "order": coalesce(order, 0)
   }
 `);
+
+// Docs for archived effects stay in the CMS but aren't shown.
+const rows = allRows.filter((row) => !isArchived(row.slug));
 
 // Runs at module load — i.e. at build time, as soon as any page imports this.
 // Fails the build if a CMS doc points at an effect that doesn't exist.
