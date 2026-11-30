@@ -24,9 +24,14 @@ export function destroy(root: ParentNode = document): void {
   });
 }
 
+/** The running effect on an element started by `init()` — use it to call `update()`, `pause()` etc. from your own code. */
+export function getInstance(el: Element): EffectInstance | undefined {
+  return instances.get(el);
+}
+
 declare global {
   interface Window {
-    Shadermix?: { init: typeof init; destroy: typeof destroy };
+    Shadermix?: { init: typeof init; destroy: typeof destroy; getInstance: typeof getInstance };
   }
 }
 
@@ -35,5 +40,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof window !== "undefined") {
-  window.Shadermix = { init, destroy };
+  window.Shadermix = { init, destroy, getInstance };
 }
