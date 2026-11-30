@@ -257,6 +257,16 @@ the logo may change.
 - Testimonials and the open sponsor slots are placeholders, and the blog
   posts are samples.
 
+**Fixed before Cloudflare (Bedant's call):** issues 1 and 2 above. With
+`PACKAGES_PUBLISHED = false` (`lib/release.ts`):
+- the announcement says "Preview build"
+- install surfaces show a pre-release note pointing to the Source tab, plus
+  "Soon" tags
+- `llms.txt` says the packages are unpublished
+
+**After the first npm publish, set it to `true`.** Then the jsDelivr URL
+needs checking: the webflow bundle path is `dist/shadermix.min.js`.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
