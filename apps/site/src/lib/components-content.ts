@@ -16,6 +16,7 @@ import * as neuroNoise from "@shadermix/core/neuro-noise";
 import * as polarVeil from "@shadermix/core/polar-veil";
 import * as ribbons from "@shadermix/core/ribbons";
 import * as silkLines from "@shadermix/core/silk-lines";
+import { readEffectSummary } from "./effect-source";
 import { sanityFetch } from "./sanity";
 import { assertSlugLinks } from "./validate-content";
 
@@ -48,20 +49,28 @@ export interface ComponentDoc {
 
 type ComponentRow = Omit<ComponentDoc, "schema">;
 
+interface EffectMeta {
+  slug: string;
+  name: string;
+  category: string;
+  schema: Record<string, SchemaFieldLike>;
+}
+
 // Explicit namespace imports (not bare side-effect imports): core's package.json
 // only marks auto.js as side-effectful, so a bare import could be tree-shaken.
-const schemas = new Map<string, Record<string, SchemaFieldLike>>([
-  [aurora.slug, aurora.schema],
-  [meshGradient.slug, meshGradient.schema],
-  [grainGradient.slug, grainGradient.schema],
-  [fluid.slug, fluid.schema],
-  [ribbons.slug, ribbons.schema],
-  [silkLines.slug, silkLines.schema],
-  [neuroNoise.slug, neuroNoise.schema],
-  [polarVeil.slug, polarVeil.schema],
-  [halftoneHorizon.slug, halftoneHorizon.schema],
-  [glyphDecode.slug, glyphDecode.schema],
-]);
+const effectMetas: EffectMeta[] = [
+  aurora,
+  meshGradient,
+  grainGradient,
+  fluid,
+  ribbons,
+  silkLines,
+  neuroNoise,
+  polarVeil,
+  halftoneHorizon,
+  glyphDecode,
+];
+const schemas = new Map(effectMetas.map((meta) => [meta.slug, meta.schema]));
 
 const rows = await sanityFetch<ComponentRow[]>(`
   *[_type == "component" && defined(slug.current)] | order(order asc) {
@@ -85,10 +94,39 @@ assertSlugLinks(
   [...effectRegistry.keys()],
 );
 
-const docs: ComponentDoc[] = rows.map((row) => ({
+const cmsDocs: ComponentDoc[] = rows.map((row) => ({
   ...row,
   schema: schemas.get(row.slug) ?? {},
 }));
+
+// Effects with no CMS doc yet still get a page, built from the effect's own
+// meta + README, listed after the CMS-ordered ones. A CMS doc always wins.
+function titleCase(value: string): string {
+  return value.replace(
+    /(^|-)(\w)/g,
+    (_, sep: string, ch: string) => (sep ? " " : "") + ch.toUpperCase(),
+  );
+}
+const cmsSlugs = new Set(cmsDocs.map((doc) => doc.slug));
+const categoryTitles = new Map(cmsDocs.map((doc) => [doc.categorySlug, doc.categoryTitle]));
+const maxOrder = Math.max(0, ...cmsDocs.map((doc) => doc.order));
+const fallbackDocs: ComponentDoc[] = effectMetas
+  .filter((meta) => !cmsSlugs.has(meta.slug))
+  .map((meta, index) => ({
+    slug: meta.slug,
+    title: meta.name,
+    categorySlug: meta.category,
+    categoryTitle: categoryTitles.get(meta.category) ?? titleCase(meta.category),
+    type: "background",
+    shortDescription: readEffectSummary(meta.slug),
+    tags: [],
+    status: "new",
+    featured: false,
+    order: maxOrder + 1 + index,
+    schema: meta.schema,
+  }));
+
+const docs: ComponentDoc[] = [...cmsDocs, ...fallbackDocs];
 
 export function getComponents(): ComponentDoc[] {
   return [...docs].sort((a, b) => a.order - b.order);

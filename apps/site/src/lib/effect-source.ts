@@ -11,3 +11,14 @@ export function readEffectSource(slug: string): { shader: string | null; factory
   const factory = readFileSync(resolve(dir, "index.ts"), "utf-8");
   return { shader, factory };
 }
+
+/** First paragraph of an effect's README, as plain text — the fallback description when there's no CMS doc. */
+export function readEffectSummary(slug: string): string {
+  const readme = resolve(process.cwd(), "../../packages/core/src/effects", slug, "README.md");
+  if (!existsSync(readme)) return "";
+  const paragraph = readFileSync(readme, "utf-8")
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .find((block) => block && !block.startsWith("#") && !block.startsWith("```"));
+  return (paragraph ?? "").replace(/\s+/g, " ").replace(/[*_`]/g, "");
+}
