@@ -226,6 +226,37 @@ blob-hover. Four are archived in `archive/`.
 7. Presets dropdown (incl. the grain-flow presets from its zip); colour +/−.
 8. Grow the library: text effects and DOM animations via handoff §7.
 
+### SEO foundation + pre-push check-up (30 Nov, evening)
+
+**Shipped** (`3315d9a`):
+- `lib/seo.ts` plus the layout render meta descriptions, canonical URLs,
+  Open Graph/Twitter tags and JSON-LD (Organization, WebSite,
+  SoftwareApplication, FAQPage, ItemList, SoftwareSourceCode, BlogPosting,
+  BreadcrumbList).
+- Keyword titles per page type, `/robots.txt` and `/llms.txt`.
+
+**Decision:** indexing is **opt-in**. Without `SHADERMIX_INDEX=true` every
+page is noindex and robots.txt disallows all, so previews are safe. Turn it
+on only for the shadermix.com production build (see `apps/site/.env.example`).
+
+**Deferred to Bedant:** the sitemap and the share image (og:image), since
+the logo may change.
+
+**Check-up results:**
+- lint, typecheck, tests (20), build (30 pages) and size-limit all green.
+- 69 JSON-LD blocks valid; 0 broken internal links; the index switch works
+  both ways.
+- No secrets in tracked files, and `.env` is ignored.
+
+**Known content issues, for the team to review:**
+- The announcement bar says "v0.1 is out", but nothing is published yet.
+- Install snippets (`npm i @shadermix/astro`, the jsDelivr CDN URL) 404
+  until the packages are published.
+- The home page and Introduction doc mention "text animations", but none
+  exist yet.
+- Testimonials and the open sponsor slots are placeholders, and the blog
+  posts are samples.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
