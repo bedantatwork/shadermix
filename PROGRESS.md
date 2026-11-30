@@ -167,6 +167,23 @@ and arrow-field aren't good enough to ship, so they're **archived**.
 **Next:** grow the library beyond shaders (text effects and DOM
 animations, handoff guide §7), and clean up the CMS references.
 
+### Later still — /sponsor page
+
+**Shipped:**
+- `/sponsor` page with sections: why we built it, who you'll reach, about
+  Windmark, pricing "tiers open soon". Every call to action is
+  `mailto:bedant@windmark.co`.
+- The Windmark card is now `components/PartnerCard.astro` (stack and wide
+  layouts), used in the components rail, the home Diamond slot and
+  `/sponsor`.
+- All sponsor links point to `/sponsor`.
+
+**Copy notes for Bedant to review:** the Windmark facts are only from their
+homepage (B2B website and brand agency, end to end, live in under a month,
+120+ teams). There are no promises on reply times or early-sponsor perks.
+Tier placements describe today's slots (Diamond: home + components rail;
+Silver: home).
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
