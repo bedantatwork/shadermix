@@ -1,0 +1,55 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Page not found — Shadermix" description="This page doesn't exist." noindex>
+  <main class="nf">
+    <div class="sm-glyph-fill nf__fill" aria-hidden="true"></div>
+    <div class="nf__body">
+      <span class="sm-label">404</span>
+      <h1 class="sm-display">Page not found.</h1>
+      <p class="sm-lede">The link may be old, or the effect may have moved.</p>
+      <div class="nf__actions">
+        <a class="sm-btn sm-btn--light" href="/components">Browse effects</a>
+        <a class="sm-btn sm-btn--outline" href="/">Go home</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .nf {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 70vh;
+    padding: 64px 24px;
+    overflow: hidden;
+  }
+
+  .nf__fill {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+  }
+
+  .nf__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .nf__body .sm-display,
+  .nf__body .sm-lede {
+    margin: 0;
+  }
+
+  .nf__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+</style>
