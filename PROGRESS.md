@@ -101,6 +101,23 @@ restart the dev server: it caches `@shadermix/core`'s exports.
 **Open:** the `animations` category has no Sanity category doc, so the
 fallback title is "Animations".
 
+### Later still — arrow-field effect
+
+**Shipped:** `arrow-field`. It's a grid of arrows that turn toward, away from
+or around the cursor in a ripple, with an idle drift when there's no cursor.
+Canvas 2D and transparent, size 2.29 / 3 KB. That makes 13 effects.
+- **Provenance:** Bedant owns it. The zip's notes say it's a fresh
+  implementation written in the design chat, not his earlier
+  `arrow-field.js` (that source wasn't available there). He may want to
+  compare it with the old one.
+- **Changes from the zip:** it's ported to TS; the loop stops entirely
+  off-screen or when paused (the original spun idle frames); play/pause
+  added; CSS injected from JS.
+- The "Move your cursor here" hint on component pages now shows only for
+  hover-only effects (blob-hover), since arrow-field is never blank.
+- **Ideas from the zip's notes, not built:** a `shape` enum (arrow / line /
+  chevron / dot) and a click pulse.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
