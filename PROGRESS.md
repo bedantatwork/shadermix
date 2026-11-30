@@ -184,6 +184,14 @@ homepage (B2B website and brand agency, end to end, live in under a month,
 Tier placements describe today's slots (Diamond: home + components rail;
 Silver: home).
 
+### Later still — home "Why not write your own?"
+
+New home section 04 (after "Why Shadermix"). It answers "anyone can write a
+shader now" with an honest side-by-side: writing it yourself vs Shadermix,
+on iterations/AI tokens, performance, Astro/Webflow wiring, edge cases and
+later changes. The claims were checked against `create-shader-effect.ts`.
+Later eyebrows were renumbered 05–08.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
