@@ -267,6 +267,18 @@ the logo may change.
 **After the first npm publish, set it to `true`.** Then the jsDelivr URL
 needs checking: the webflow bundle path is `dist/shadermix.min.js`.
 
+**CI fixed:** GitHub CI had failed on every push since 19 Nov.
+- Node 20 was too old for Astro 6, which needs >=22.12. Node is now pinned
+  via `.nvmrc` (22), which Cloudflare's build reads too.
+- Typecheck ran before the packages were built, so `dist/` types were
+  missing on a fresh checkout. CI now builds the packages first.
+
+The first green run is `7c27877`. Everything is pushed, and `main` matches
+origin.
+
+**Next:** Cloudflare deploy (needs Bedant's `wrangler login`, or API
+token + account ID as GitHub secrets).
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
