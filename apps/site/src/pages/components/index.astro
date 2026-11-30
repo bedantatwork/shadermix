@@ -191,6 +191,7 @@ const categories = getCategories();
   import { createGlyphDecode } from "@shadermix/core/glyph-decode";
   import { createGrainFlow } from "@shadermix/core/grain-flow";
   import { createBlobHover } from "@shadermix/core/blob-hover";
+  import { createArrowField } from "@shadermix/core/arrow-field";
   import { brandPresets, GLYPH_DECODE_IMAGE } from "../../lib/brand-presets";
 
   // Gallery cards are deliberately NOT wired through the sm-effect attribute
@@ -209,6 +210,7 @@ const categories = getCategories();
     "glyph-decode": createGlyphDecode,
     "grain-flow": createGrainFlow,
     "blob-hover": createBlobHover,
+    "arrow-field": createArrowField,
   };
 
   const instances = new WeakMap<Element, ReturnType<typeof createAurora>>();

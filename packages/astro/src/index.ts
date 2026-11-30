@@ -1,3 +1,4 @@
+export { default as ArrowField } from "./components/ArrowField.astro";
 export { default as Aurora } from "./components/Aurora.astro";
 export { default as BlobHover } from "./components/BlobHover.astro";
 export { default as Fluid } from "./components/Fluid.astro";

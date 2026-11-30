@@ -1,0 +1,56 @@
+---
+// Wraps your content: the arrow grid is drawn behind it on a transparent canvas.
+export interface Props {
+  colors?: string[];
+  mode?: "toward" | "away" | "orbit";
+  spacing?: number;
+  size?: number;
+  thickness?: number;
+  radius?: number;
+  speed?: number;
+  idle?: boolean;
+  class?: string;
+  style?: string;
+  id?: string;
+}
+
+const {
+  colors,
+  mode,
+  spacing,
+  size,
+  thickness,
+  radius,
+  speed,
+  idle,
+  class: className,
+  style,
+  id,
+} = Astro.props;
+---
+
+<div
+  sm-effect="arrow-field"
+  sm-colors={colors?.join(", ")}
+  sm-mode={mode}
+  sm-spacing={spacing}
+  sm-size={size}
+  sm-thickness={thickness}
+  sm-radius={radius}
+  sm-speed={speed}
+  sm-idle={idle === undefined ? undefined : String(idle)}
+  class={className}
+  id={id}
+  style={style}
+>
+  <slot />
+</div>
+
+<script>
+  import "@shadermix/core/arrow-field";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>

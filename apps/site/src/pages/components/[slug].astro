@@ -1,6 +1,7 @@
 ---
 import { Code } from "astro:components";
 import {
+  ArrowField,
   Aurora,
   BlobHover,
   Fluid,
@@ -49,7 +50,10 @@ const previewComponents = {
   "glyph-decode": GlyphDecode,
   "grain-flow": GrainFlow,
   "blob-hover": BlobHover,
+  "arrow-field": ArrowField,
 } as const;
+// Effects that draw nothing until hovered get a "move your cursor here" hint.
+const HOVER_ONLY = new Set(["blob-hover"]);
 // Preview-only props (not options, so they stay out of the snippets): image effects need a picture.
 const previewExtras: Record<string, Record<string, unknown>> = {
   "glyph-decode": { src: GLYPH_DECODE_IMAGE, alt: "White blossom against a blue sky" },
@@ -122,7 +126,7 @@ const propCount = Object.keys(component.schema).length;
           style="position:absolute;inset:0;"
         >
           {
-            component.type === "animation" && (
+            HOVER_ONLY.has(component.slug) && (
               <span class="sm-mono stage__hint">Move your cursor here</span>
             )
           }

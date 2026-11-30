@@ -80,6 +80,11 @@
       "types": "./dist/blob-hover.d.ts",
       "import": "./dist/blob-hover.js",
       "default": "./dist/blob-hover.js"
+    },
+    "./arrow-field": {
+      "types": "./dist/arrow-field.d.ts",
+      "import": "./dist/arrow-field.js",
+      "default": "./dist/arrow-field.js"
     }
   },
   "files": [
@@ -154,6 +159,10 @@
     {
       "path": "dist/blob-hover.js",
       "limit": "3.5 KB"
+    },
+    {
+      "path": "dist/arrow-field.js",
+      "limit": "3 KB"
     }
   ]
 }

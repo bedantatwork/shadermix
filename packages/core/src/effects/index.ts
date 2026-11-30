@@ -1,6 +1,7 @@
 // Importing this module registers every effect against the shared registry —
 // used by @shadermix/webflow, which needs all effects available by slug, and
 // by the Sanity schemas, which validate component docs against real slugs.
+export { createArrowField } from "./arrow-field/index.js";
 export { createAurora } from "./aurora/index.js";
 export { createBlobHover } from "./blob-hover/index.js";
 export { createFluid } from "./fluid/index.js";

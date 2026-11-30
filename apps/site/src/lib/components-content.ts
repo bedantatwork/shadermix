@@ -5,6 +5,7 @@
 // The CMS owns editorial metadata (title, description, category, ordering);
 // the option schema comes from @shadermix/core's registry, which stays the
 // single source of truth for options (plan §5.1).
+import * as arrowField from "@shadermix/core/arrow-field";
 import * as aurora from "@shadermix/core/aurora";
 import * as blobHover from "@shadermix/core/blob-hover";
 import { effectRegistry } from "@shadermix/core/effects";
@@ -73,6 +74,7 @@ const effectMetas: EffectMeta[] = [
   glyphDecode,
   grainFlow,
   blobHover,
+  arrowField,
 ];
 const schemas = new Map(effectMetas.map((meta) => [meta.slug, meta.schema]));
 

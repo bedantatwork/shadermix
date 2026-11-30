@@ -17,6 +17,7 @@ export default defineConfig({
     "glyph-decode": "src/effects/glyph-decode/index.ts",
     "grain-flow": "src/effects/grain-flow/index.ts",
     "blob-hover": "src/effects/blob-hover/index.ts",
+    "arrow-field": "src/effects/arrow-field/index.ts",
   },
   format: ["esm"],
   dts: true,
