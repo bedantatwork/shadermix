@@ -159,8 +159,8 @@ and arrow-field aren't good enough to ship, so they're **archived**.
   The site copes via `lib/archived.ts`: docs are hidden, links dropped, and
   embeds render a stand-in (aurora → polar-veil, gradients → grain-flow).
   Proper CMS cleanup is waiting on Bedant's OK.
-- **Home hero rotation:** Fluid, Grain Flow, Polar Veil, Ribbons, Neuro
-  Noise, Halftone Horizon. The install snippets and FAQ now use grain-flow.
+- **Home hero rotation:** Fluid, Neuro Noise, Polar Veil (Bedant cut it to
+  3). The install snippets and FAQ now use grain-flow.
 - `apps/studio/seed/*.ndjson` still mention aurora. They're historical
   seeds, left as is.
 
