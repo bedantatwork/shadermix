@@ -4,6 +4,7 @@ import {
   Aurora,
   Fluid,
   GlyphDecode,
+  GrainFlow,
   GrainGradient,
   HalftoneHorizon,
   MeshGradient,
@@ -45,6 +46,7 @@ const previewComponents = {
   "polar-veil": PolarVeil,
   "halftone-horizon": HalftoneHorizon,
   "glyph-decode": GlyphDecode,
+  "grain-flow": GrainFlow,
 } as const;
 // Preview-only props (not options, so they stay out of the snippets): image effects need a picture.
 const previewExtras: Record<string, Record<string, unknown>> = {

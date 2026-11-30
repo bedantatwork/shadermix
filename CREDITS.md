@@ -141,3 +141,9 @@ SOFTWARE.
 - Demo image (site and playground only, not shipped in any package):
   `apps/site/public/images/glyph-decode-blossom.jpg`, Pexels photo 11920077
   (https://www.pexels.com/photo/11920077/), free Pexels licence, resized.
+
+## grain-flow
+
+- Original work. Look inspired by React Bits' "Grainient" demo (visual reference only — none of
+  its code was viewed or used).
+- Includes: "Hash without Sine" by David Hoskins (MIT) — notice above under polar-veil.

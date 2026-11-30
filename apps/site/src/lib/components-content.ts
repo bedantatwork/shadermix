@@ -11,6 +11,7 @@ import * as fluid from "@shadermix/core/fluid";
 import * as grainGradient from "@shadermix/core/grain-gradient";
 import * as meshGradient from "@shadermix/core/mesh-gradient";
 import * as glyphDecode from "@shadermix/core/glyph-decode";
+import * as grainFlow from "@shadermix/core/grain-flow";
 import * as halftoneHorizon from "@shadermix/core/halftone-horizon";
 import * as neuroNoise from "@shadermix/core/neuro-noise";
 import * as polarVeil from "@shadermix/core/polar-veil";
@@ -69,6 +70,7 @@ const effectMetas: EffectMeta[] = [
   polarVeil,
   halftoneHorizon,
   glyphDecode,
+  grainFlow,
 ];
 const schemas = new Map(effectMetas.map((meta) => [meta.slug, meta.schema]));
 

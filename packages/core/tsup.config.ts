@@ -15,6 +15,7 @@ export default defineConfig({
     "polar-veil": "src/effects/polar-veil/index.ts",
     "halftone-horizon": "src/effects/halftone-horizon/index.ts",
     "glyph-decode": "src/effects/glyph-decode/index.ts",
+    "grain-flow": "src/effects/grain-flow/index.ts",
   },
   format: ["esm"],
   dts: true,

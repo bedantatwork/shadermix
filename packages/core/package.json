@@ -70,6 +70,11 @@
       "types": "./dist/glyph-decode.d.ts",
       "import": "./dist/glyph-decode.js",
       "default": "./dist/glyph-decode.js"
+    },
+    "./grain-flow": {
+      "types": "./dist/grain-flow.d.ts",
+      "import": "./dist/grain-flow.js",
+      "default": "./dist/grain-flow.js"
     }
   },
   "files": [
@@ -136,6 +141,10 @@
     {
       "path": "dist/glyph-decode.js",
       "limit": "4 KB"
+    },
+    {
+      "path": "dist/grain-flow.js",
+      "limit": "4.5 KB"
     }
   ]
 }

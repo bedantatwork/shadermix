@@ -88,7 +88,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### "Hash without Sine" (used by polar-veil and halftone-horizon)
+### "Hash without Sine" (used by polar-veil, halftone-horizon and grain-flow)
 
 By David Hoskins — https://www.shadertoy.com/view/4djSRW (released under MIT by its author)
 

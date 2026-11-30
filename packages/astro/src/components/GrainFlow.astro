@@ -1,0 +1,53 @@
+---
+import { schema } from "@shadermix/core/grain-flow";
+
+export interface Props {
+  colors?: string[];
+  speed?: number;
+  scale?: number;
+  warp?: number;
+  grain?: number;
+  mouseInfluence?: number;
+  class?: string;
+  style?: string;
+  id?: string;
+}
+
+const {
+  colors,
+  speed,
+  scale,
+  warp,
+  grain,
+  mouseInfluence,
+  class: className,
+  style,
+  id,
+} = Astro.props;
+
+const [deep, mid, mid2, light] = colors ?? schema.colors.default;
+const fallbackBackground = `radial-gradient(80% 70% at 30% 30%, ${mid2}, transparent 60%), radial-gradient(70% 60% at 75% 70%, ${mid}, transparent 60%), radial-gradient(40% 40% at 70% 25%, ${light}, transparent 70%), ${deep}`;
+---
+
+<div
+  sm-effect="grain-flow"
+  sm-colors={colors?.join(", ")}
+  sm-speed={speed}
+  sm-scale={scale}
+  sm-warp={warp}
+  sm-grain={grain}
+  sm-mouse-influence={mouseInfluence}
+  class={className}
+  id={id}
+  style={[`background:${fallbackBackground}`, style].filter(Boolean).join(";")}
+>
+</div>
+
+<script>
+  import "@shadermix/core/grain-flow";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>
