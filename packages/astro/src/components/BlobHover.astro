@@ -1,0 +1,38 @@
+---
+// Wraps your content: puffs bloom along the cursor's path behind it.
+export interface Props {
+  preset?: "card" | "section";
+  colors?: string[];
+  blend?: "multiply" | "screen";
+  intensity?: number;
+  speed?: number;
+  class?: string;
+  style?: string;
+  id?: string;
+}
+
+const { preset, colors, blend, intensity, speed, class: className, style, id } = Astro.props;
+---
+
+<div
+  sm-effect="blob-hover"
+  sm-preset={preset}
+  sm-colors={colors?.join(", ")}
+  sm-blend={blend}
+  sm-intensity={intensity}
+  sm-speed={speed}
+  class={className}
+  id={id}
+  style={style}
+>
+  <slot />
+</div>
+
+<script>
+  import "@shadermix/core/blob-hover";
+  import { destroy, init } from "@shadermix/core/auto";
+
+  init();
+  document.addEventListener("astro:page-load", () => init());
+  document.addEventListener("astro:before-swap", () => destroy());
+</script>

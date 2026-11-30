@@ -147,3 +147,8 @@ SOFTWARE.
 - Original work. Look inspired by React Bits' "Grainient" demo (visual reference only — none of
   its code was viewed or used).
 - Includes: "Hash without Sine" by David Hoskins (MIT) — notice above under polar-veil.
+
+## blob-hover
+
+- Original work by Bedant Saikia, first written for an earlier site of his and released here
+  under MIT. No third-party code.

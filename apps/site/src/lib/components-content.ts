@@ -6,6 +6,7 @@
 // the option schema comes from @shadermix/core's registry, which stays the
 // single source of truth for options (plan §5.1).
 import * as aurora from "@shadermix/core/aurora";
+import * as blobHover from "@shadermix/core/blob-hover";
 import { effectRegistry } from "@shadermix/core/effects";
 import * as fluid from "@shadermix/core/fluid";
 import * as grainGradient from "@shadermix/core/grain-gradient";
@@ -71,6 +72,7 @@ const effectMetas: EffectMeta[] = [
   halftoneHorizon,
   glyphDecode,
   grainFlow,
+  blobHover,
 ];
 const schemas = new Map(effectMetas.map((meta) => [meta.slug, meta.schema]));
 
@@ -119,7 +121,12 @@ const fallbackDocs: ComponentDoc[] = effectMetas
     title: meta.name,
     categorySlug: meta.category,
     categoryTitle: categoryTitles.get(meta.category) ?? titleCase(meta.category),
-    type: "background",
+    type:
+      meta.category === "text"
+        ? "text"
+        : meta.category === "animations"
+          ? "animation"
+          : "background",
     shortDescription: readEffectSummary(meta.slug),
     tags: [],
     status: "new",

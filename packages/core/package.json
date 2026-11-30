@@ -75,6 +75,11 @@
       "types": "./dist/grain-flow.d.ts",
       "import": "./dist/grain-flow.js",
       "default": "./dist/grain-flow.js"
+    },
+    "./blob-hover": {
+      "types": "./dist/blob-hover.d.ts",
+      "import": "./dist/blob-hover.js",
+      "default": "./dist/blob-hover.js"
     }
   },
   "files": [
@@ -145,6 +150,10 @@
     {
       "path": "dist/grain-flow.js",
       "limit": "4.5 KB"
+    },
+    {
+      "path": "dist/blob-hover.js",
+      "limit": "3.5 KB"
     }
   ]
 }

@@ -16,6 +16,7 @@ export default defineConfig({
     "halftone-horizon": "src/effects/halftone-horizon/index.ts",
     "glyph-decode": "src/effects/glyph-decode/index.ts",
     "grain-flow": "src/effects/grain-flow/index.ts",
+    "blob-hover": "src/effects/blob-hover/index.ts",
   },
   format: ["esm"],
   dts: true,

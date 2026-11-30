@@ -2,6 +2,7 @@
 import { Code } from "astro:components";
 import {
   Aurora,
+  BlobHover,
   Fluid,
   GlyphDecode,
   GrainFlow,
@@ -47,6 +48,7 @@ const previewComponents = {
   "halftone-horizon": HalftoneHorizon,
   "glyph-decode": GlyphDecode,
   "grain-flow": GrainFlow,
+  "blob-hover": BlobHover,
 } as const;
 // Preview-only props (not options, so they stay out of the snippets): image effects need a picture.
 const previewExtras: Record<string, Record<string, unknown>> = {
@@ -118,7 +120,13 @@ const propCount = Object.keys(component.schema).length;
           {...previewExtras[component.slug]}
           id="cz-preview"
           style="position:absolute;inset:0;"
-        />
+        >
+          {
+            component.type === "animation" && (
+              <span class="sm-mono stage__hint">Move your cursor here</span>
+            )
+          }
+        </Preview>
         <span class="sm-index stage__index">01</span>
       </div>
     </section>
@@ -357,6 +365,17 @@ const propCount = Object.keys(component.schema).length;
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  /* Fills the host by size, not position: blob-hover makes its children position: relative. */
+  .stage__hint {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: var(--ink-muted);
+    pointer-events: none;
   }
 
   .stage__index {

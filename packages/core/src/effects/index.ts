@@ -2,6 +2,7 @@
 // used by @shadermix/webflow, which needs all effects available by slug, and
 // by the Sanity schemas, which validate component docs against real slugs.
 export { createAurora } from "./aurora/index.js";
+export { createBlobHover } from "./blob-hover/index.js";
 export { createFluid } from "./fluid/index.js";
 export { createGrainGradient } from "./grain-gradient/index.js";
 export { createMeshGradient } from "./mesh-gradient/index.js";

@@ -1,4 +1,5 @@
 export { default as Aurora } from "./components/Aurora.astro";
+export { default as BlobHover } from "./components/BlobHover.astro";
 export { default as Fluid } from "./components/Fluid.astro";
 export { default as GrainFlow } from "./components/GrainFlow.astro";
 export { default as GrainGradient } from "./components/GrainGradient.astro";

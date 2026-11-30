@@ -23,5 +23,7 @@ export const brandPresets: Record<string, Record<string, unknown>> = {
   ribbons: { colors: [FX.blue, FX.violet, FX.cyan], speed: 0.4 },
   "silk-lines": { colors: [FX.cyan, FX.violet, FX.blue], speed: 0.3 },
   "neuro-noise": { color: "#532bed" },
+  // Dark site: screen blend so the puffs glow instead of multiplying into black.
+  "blob-hover": { preset: "section", blend: "screen", colors: [FX.blue, FX.cyan], intensity: 2 },
   "polar-veil": { colors: [FX.cyan, FX.blue, FX.violet, FX.magenta, FX.core] },
 };
