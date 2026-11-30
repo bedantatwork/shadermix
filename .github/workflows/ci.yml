@@ -24,6 +24,11 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # The apps type-check against the packages' built .d.ts files (dist/ is
+      # gitignored), so build the packages before Typecheck on a clean checkout.
+      - name: Build packages
+        run: pnpm --filter "./packages/**" build
+
       - name: Typecheck
         run: pnpm typecheck
 
