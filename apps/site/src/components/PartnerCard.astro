@@ -1,0 +1,253 @@
+---
+// Agency partner card (Windmark). Styled after Windmark's own site rather than
+// Shadermix's monochrome chrome, so it reads as their card. A light sweeps once
+// around it every 7s (off under reduced motion).
+//   stack: logo, tagline, button in a column (components rail).
+//   wide:  tagline beside the logo, label + button along the bottom (home Diamond slot).
+export interface Props {
+  layout?: "stack" | "wide";
+  /** Small label shown in the wide layout's bottom row. */
+  label?: string;
+}
+
+const { layout = "stack", label = "Agency partner" } = Astro.props;
+---
+
+<div class:list={["partner", `partner--${layout}`]}>
+  <img
+    class="partner__logo"
+    src="/images/partners/windmark.svg"
+    alt="Windmark"
+    width="124"
+    height="31"
+  />
+  <p class="partner__text">The website and brand agency for B2B companies.</p>
+  <div class="partner__foot">
+    {layout === "wide" && <span class="partner__label">{label}</span>}
+    <a class="partner__cta" href="https://thewindmark.com" target="_blank" rel="noreferrer">
+      Learn more <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  /* Agency partner card: styled after Windmark's own site (sky gradient, navy type,
+     blue button) rather than our monochrome chrome, so it reads as their card. */
+  .partner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(120% 70% at 85% 125%, rgba(126, 170, 92, 0.45), transparent 60%),
+      linear-gradient(180deg, #c9def4 0%, #e3eef9 55%, #f1f5ec 100%);
+    color: #14224a;
+  }
+
+  /* Every few seconds a light runs once around the border, then fades. */
+  @property --partner-sweep {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  .partner::before {
+    content: "";
+    position: absolute;
+    /* Sits just outside the card, so the light reads against the dark page. */
+    inset: -4px;
+    padding: 2px;
+    border-radius: calc(var(--radius-md) + 4px);
+    background: conic-gradient(
+      from var(--partner-sweep),
+      transparent 0deg 200deg,
+      rgba(14, 107, 247, 0.5) 290deg,
+      #6fb2ff 335deg,
+      #ffffff 356deg,
+      transparent 360deg
+    );
+    /* Show only the 2px ring: the padding box minus the content box. */
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    pointer-events: none;
+    animation: partner-sweep 7s cubic-bezier(0.45, 0, 0.25, 1) 1.5s infinite;
+  }
+
+  @keyframes partner-sweep {
+    0% {
+      --partner-sweep: 0deg;
+      opacity: 0;
+    }
+    4% {
+      opacity: 1;
+    }
+    26% {
+      opacity: 1;
+    }
+    32% {
+      --partner-sweep: 360deg;
+      opacity: 0;
+    }
+    100% {
+      --partner-sweep: 360deg;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partner::before {
+      animation: none;
+    }
+    .partner__cta,
+    .partner__cta span,
+    .partner__cta::before {
+      transition: none;
+    }
+  }
+
+  .partner__logo {
+    display: block;
+    width: 124px;
+    height: auto;
+  }
+
+  .partner__text {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  /* Gradient backgrounds can't be transitioned (that was the hover "glitch"), so the
+     gradient stays put and a highlight layer fades over it instead. */
+  .partner__cta {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #2a7dff 0%, #0e6bf7 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 4px 12px rgba(14, 107, 247, 0.3);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .partner__cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .partner__cta span {
+    display: inline-block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .partner__cta:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 8px 20px rgba(14, 107, 247, 0.4);
+  }
+
+  .partner__cta:hover::before {
+    opacity: 1;
+  }
+
+  .partner__cta:hover span {
+    transform: translateX(3px);
+  }
+
+  .partner__cta:active {
+    transform: translateY(0);
+    transition-duration: 0.1s;
+  }
+
+  .partner__cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .partner__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* ---- wide (home Diamond slot) ---- */
+  .partner--wide {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 24px 40px;
+    align-items: start;
+    height: 100%;
+    padding: 32px;
+  }
+
+  .partner--wide .partner__logo {
+    width: 168px;
+  }
+
+  .partner--wide .partner__text {
+    max-width: 20ch;
+    justify-self: end;
+    text-align: right;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .partner--wide .partner__foot {
+    grid-column: 1 / -1;
+    align-self: end;
+    width: 100%;
+  }
+
+  .partner__label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(20, 34, 74, 0.7);
+  }
+
+  @media (max-width: 760px) {
+    .partner--wide {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 24px;
+    }
+    .partner--wide .partner__text {
+      justify-self: start;
+      text-align: left;
+    }
+  }
+</style>

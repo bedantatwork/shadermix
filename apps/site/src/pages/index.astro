@@ -2,6 +2,7 @@
 // Home — design-refs/claude-design/home/Main.dc.html. The mockup drew its
 // effects with canvas-2D stand-ins; here every canvas is a real Shadermix
 // effect, recoloured to the style guide's effects spectrum (lib/brand-presets).
+import PartnerCard from "../components/PartnerCard.astro";
 import Layout from "../layouts/Layout.astro";
 
 const GITHUB = "https://github.com/bedantatwork/shadermix";
@@ -657,7 +658,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       </div>
     </section>
 
-    <!-- SPONSORS (placeholders until real sponsors exist) -->
+    <!-- SPONSORS: Windmark (agency partner) first; the rest are open slots -->
     <section id="sponsors" class="sm-section">
       <div class="container">
         <div class="sm-eyebrow">06 · Sponsors</div>
@@ -667,41 +668,38 @@ const pad = (n: number) => String(n).padStart(2, "0");
             Sponsors fund new effects, docs and maintenance. Your logo here reaches the Astro and
             Webflow developers who use them.
           </p>
-          <a class="sm-btn sm-btn--outline" href={GITHUB} target="_blank" rel="noreferrer"
-            >Become a sponsor →</a
-          >
+          <a class="sm-btn sm-btn--outline" href="/sponsor">Become a sponsor →</a>
         </div>
         <div class="sponsors sponsors--two">
-          {
-            [0, 1].map(() => (
-              <a class="sponsor" href={GITHUB} target="_blank" rel="noreferrer">
-                <div class="sponsor__logo sponsor__logo--lg">
-                  <div class="sm-glyph-fill sponsor__fill" />
-                  <span class="sponsor__name">[Sponsor logo]</span>
-                </div>
-                <div class="sponsor__foot">
-                  <span class="sm-label">Diamond</span>
-                  <span aria-hidden="true">↗</span>
-                </div>
-              </a>
-            ))
-          }
+          <div class="sponsor--partner">
+            <PartnerCard layout="wide" label="Diamond · Agency partner" />
+          </div>
+          <a class="sponsor" href="/sponsor">
+            <div class="sponsor__logo sponsor__logo--lg">
+              <div class="sm-glyph-fill sponsor__fill"></div>
+              <span class="sponsor__name">[Sponsor logo]</span>
+            </div>
+            <div class="sponsor__foot">
+              <span class="sm-label">Diamond</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
         </div>
         <div class="sponsors sponsors--three">
           {
             [0, 1].map(() => (
-              <a class="sponsor" href={GITHUB} target="_blank" rel="noreferrer">
+              <a class="sponsor" href="/sponsor">
                 <div class="sponsor__logo">
                   <span class="sponsor__name sponsor__name--sm">[Sponsor logo]</span>
                 </div>
                 <div class="sponsor__foot">
                   <span class="sm-label sponsor__tier">Silver</span>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true">→</span>
                 </div>
               </a>
             ))
           }
-          <a class="sponsor sponsor--open" href={GITHUB} target="_blank" rel="noreferrer">
+          <a class="sponsor sponsor--open" href="/sponsor">
             <div class="sponsor__logo sponsor__logo--open">
               <span class="sponsor__plus" aria-hidden="true">+</span>
               <span class="sm-label">Your logo here</span>
@@ -1313,6 +1311,16 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   /* ---- sponsors ---- */
+  /* The partner card fills a Diamond slot at the same height as its neighbour. */
+  .sponsor--partner {
+    display: flex;
+    min-height: 100%;
+  }
+
+  .sponsor--partner > :global(.partner) {
+    flex: 1;
+  }
+
   .sponsors {
     display: grid;
     gap: 24px;

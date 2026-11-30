@@ -1,0 +1,421 @@
+---
+// Become a sponsor. Pricing isn't set yet, so every call to action is an email.
+import PartnerCard from "../components/PartnerCard.astro";
+import Layout from "../layouts/Layout.astro";
+
+const EMAIL = "bedant@windmark.co";
+const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Shadermix sponsorship")}`;
+
+const principles = [
+  {
+    title: "Original code, MIT",
+    text: "Every effect is written from scratch. Use it in client work without asking.",
+  },
+  {
+    title: "Zero dependencies",
+    text: "No three.js, no React. A few kilobytes per effect, gzipped.",
+  },
+  {
+    title: "Built for production",
+    text: "Pauses off-screen, respects reduced motion, and falls back to CSS without WebGL.",
+  },
+];
+
+const audiences = [
+  {
+    tag: "Webflow",
+    title: "Webflow developers and designers",
+    text: "Visual builders who want real motion without writing code: one script tag, then custom attributes in the Designer.",
+  },
+  {
+    tag: "Astro",
+    title: "Astro developers",
+    text: "Native .astro components with no framework runtime, safe with View Transitions.",
+  },
+  {
+    tag: "Vanilla JS",
+    title: "Front-end and creative developers",
+    text: "Anyone shipping plain JavaScript. A function and a canvas, on any stack.",
+  },
+  {
+    tag: "Studios",
+    title: "Agencies and studios",
+    text: "Teams like ours who build sites for clients and need motion that's fast, licensed and easy to maintain.",
+  },
+];
+
+const tiers = [
+  {
+    name: "Diamond",
+    text: "A large logo card on the home page and in the components sidebar, beside every effect.",
+  },
+  {
+    name: "Silver",
+    text: "Your logo in the sponsors section of the home page.",
+  },
+];
+---
+
+<Layout
+  title="Sponsor Shadermix"
+  description="Shadermix is a free, MIT-licensed effect library for Webflow, Astro and vanilla JS, built by Windmark. Sponsor it and reach the developers who build the web's marketing sites."
+>
+  <main class="sponsor-page">
+    <header class="sm-page-head head">
+      <div class="head__row">
+        <div>
+          <div class="cap head__kicker">Sponsor</div>
+          <h1 class="sm-display">Keep Shadermix free.</h1>
+          <p class="sm-lede">
+            Shadermix is open source and MIT licensed. Sponsors fund new effects, docs and
+            maintenance, and put their name in front of the developers who build the web's marketing
+            sites.
+          </p>
+        </div>
+        <div class="head__actions">
+          <a class="sm-btn sm-btn--light" href={MAILTO}>Become a sponsor →</a>
+          <a class="sm-btn sm-btn--outline" href="/components">Browse effects</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 01 · WHY -->
+    <section class="block" aria-labelledby="why">
+      <div class="sm-eyebrow">01 · Why we built it</div>
+      <div class="split">
+        <h2 id="why" class="sm-heading split__title">
+          Built from client work, shared with everyone.
+        </h2>
+        <div class="prose">
+          <p>
+            At Windmark we design and build websites for B2B companies. Again and again, a brief
+            called for something that moves: a hero that follows the cursor, a gradient that
+            breathes, a section that feels alive. Each time, that meant writing a custom shader from
+            scratch, tuning it, and wiring it into whatever the client's site ran on. Webflow one
+            week, Astro the next.
+          </p>
+          <p>
+            So we started keeping the good ones. Shadermix is that collection, cleaned up and
+            packaged. Each effect is written once in WebGL with zero dependencies, then shipped as
+            an Astro component, a Webflow attribute and a plain JavaScript function. We use it on
+            our own projects. Making it open source means you can too.
+          </p>
+        </div>
+      </div>
+      <ul class="cells cells--three">
+        {
+          principles.map((item, i) => (
+            <li class="cell">
+              <span class="sm-index">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="cell__title">{item.title}</h3>
+              <p class="cell__text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- 02 · AUDIENCE -->
+    <section class="block" aria-labelledby="who">
+      <div class="sm-eyebrow">02 · Who you'll reach</div>
+      <div class="split">
+        <h2 id="who" class="sm-heading split__title">
+          The people who build the web's marketing sites.
+        </h2>
+        <div class="prose">
+          <p>
+            Shadermix is made for the developers and designers who pick the look of a site, not just
+            its code. Your logo sits on the home page and next to the component library, where they
+            come to choose an effect.
+          </p>
+        </div>
+      </div>
+      <ul class="cells cells--four">
+        {
+          audiences.map((item) => (
+            <li class="cell">
+              <span class="sm-tag cell__tag">{item.tag}</span>
+              <h3 class="cell__title">{item.title}</h3>
+              <p class="cell__text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- 03 · ABOUT -->
+    <section class="block" aria-labelledby="about">
+      <div class="sm-eyebrow">03 · About us</div>
+      <div class="split">
+        <h2 id="about" class="sm-heading split__title">Made by Windmark.</h2>
+        <div class="prose">
+          <p>
+            Windmark is the website and brand agency for B2B companies. We lead positioning, brand,
+            design and development end to end, and ship the website your sales team is happy to
+            send, live in under a month.
+          </p>
+          <p>
+            More than 120 teams around the world trust us with their websites. Shadermix is the
+            motion toolkit we built along the way, and we look after it the same way we look after
+            client work.
+          </p>
+        </div>
+      </div>
+      <div class="about__card">
+        <PartnerCard layout="wide" label="Built and maintained by Windmark" />
+      </div>
+    </section>
+
+    <!-- 04 · PRICING -->
+    <section class="block" aria-labelledby="pricing">
+      <div class="sm-eyebrow">04 · Pricing</div>
+      <div class="split">
+        <h2 id="pricing" class="sm-heading split__title">Sponsorship tiers open soon.</h2>
+        <div class="prose">
+          <p>
+            We're still shaping what each tier includes and what it costs. Want to be one of the
+            first sponsors? Email us and we'll be in touch as soon as the tiers open.
+          </p>
+        </div>
+      </div>
+      <ul class="cells cells--two">
+        {
+          tiers.map((tier) => (
+            <li class="cell tier">
+              <div class="tier__head">
+                <h3 class="cell__title">{tier.name}</h3>
+                <span class="sm-tag tier__soon">Pricing soon</span>
+              </div>
+              <p class="cell__text">{tier.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" aria-labelledby="cta">
+      <div class="sm-glyph-fill cta__fill" aria-hidden="true"></div>
+      <div class="cta__body">
+        <h2 id="cta" class="sm-heading">Let's talk.</h2>
+        <p class="cta__text">
+          Tell us a little about your company and what you'd like to sponsor. Write to
+          <a href={MAILTO}>{EMAIL}</a>.
+        </p>
+        <a class="sm-btn sm-btn--light sm-btn--lg" href={MAILTO}>Email us →</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .sponsor-page {
+    width: 100%;
+    max-width: 1344px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  .head__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .head__kicker {
+    margin-bottom: 20px;
+  }
+
+  .head__actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .block {
+    margin-top: 96px;
+  }
+
+  .block .sm-eyebrow {
+    margin-bottom: -1px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 48px;
+    padding: 32px 0 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  .split__title {
+    margin: 0;
+  }
+
+  .prose p {
+    margin: 0 0 16px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Square cells with hairlines, like the rest of the site. */
+  .cells {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .cells--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cells--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cells--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px;
+    background: var(--bg);
+  }
+
+  .cell__tag {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink-secondary);
+  }
+
+  .cell__title {
+    margin: 8px 0 0;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .cell__text {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .tier__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .tier__head .cell__title {
+    margin: 0;
+  }
+
+  .tier__soon {
+    background: transparent;
+    border: 1px dashed var(--line);
+    color: var(--ink-muted);
+  }
+
+  .about__card {
+    display: flex;
+    min-height: 260px;
+  }
+
+  .about__card > :global(.partner) {
+    flex: 1;
+  }
+
+  .cta {
+    position: relative;
+    margin-top: 96px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .cta__fill {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+  }
+
+  .cta__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 80px 24px;
+    text-align: center;
+  }
+
+  .cta__body .sm-heading {
+    margin: 0;
+  }
+
+  .cta__text {
+    max-width: 46ch;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .cta__text a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 1100px) {
+    .cells--four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .sponsor-page {
+      padding: 0 var(--gutter) 64px;
+    }
+    .block,
+    .cta {
+      margin-top: 64px;
+    }
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .cells--two,
+    .cells--three,
+    .cells--four {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .head__actions .sm-btn {
+      flex: 1;
+    }
+    .cta__body {
+      padding: 56px 20px;
+    }
+  }
+</style>
