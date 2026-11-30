@@ -144,6 +144,29 @@ layer fades in; gradients can't transition). A light sweeps once around the
 partner card every 7 s (`@property` angle, off under reduced motion). The
 Silver tier is gone, and the right rail is sticky like the left panel.
 
+### Later still — archive + new home hero
+
+**Decision (Bedant):** aurora, mesh-gradient, grain-gradient (the M1 trio)
+and arrow-field aren't good enough to ship, so they're **archived**.
+- The code is in `archive/` (see its README for how to restore one). None
+  was published, and 9 effects remain.
+- **CMS still references them:**
+  - component docs for the first three
+  - embeds in the Introduction doc and 4 posts
+  - related-component links in 5 posts
+  - prose in docs and the changelog
+
+  The site copes via `lib/archived.ts`: docs are hidden, links dropped, and
+  embeds render a stand-in (aurora → polar-veil, gradients → grain-flow).
+  Proper CMS cleanup is waiting on Bedant's OK.
+- **Home hero rotation:** Fluid, Grain Flow, Polar Veil, Ribbons, Neuro
+  Noise, Halftone Horizon. The install snippets and FAQ now use grain-flow.
+- `apps/studio/seed/*.ndjson` still mention aurora. They're historical
+  seeds, left as is.
+
+**Next:** grow the library beyond shaders (text effects and DOM
+animations, handoff guide §7), and clean up the CMS references.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
