@@ -1,0 +1,594 @@
+---
+// Customize panel for a component page (plan §8.5). Controls are generated
+// from the effect's option schema: number → slider, boolean → switch,
+// enum → select, color/colors → swatches. Changes go straight to the live
+// preview via `getInstance(el).update()` and re-render the usage snippets.
+// The panel's script is the page's only interactive island; no framework.
+import type { SchemaFieldLike } from "../lib/components-content";
+
+export interface Props {
+  slug: string;
+  schema: Record<string, SchemaFieldLike>;
+  /** Starting values (library defaults + site preset): also what Reset goes back to. */
+  initial: Record<string, unknown>;
+  /** CSS selector for the live preview's `[sm-effect]` element. */
+  target: string;
+}
+
+const { slug, schema, initial, target } = Astro.props;
+
+function labelFor(key: string): string {
+  const spaced = key.replace(/([A-Z])/g, " $1");
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+function decimals(step: number | undefined): number {
+  if (!step || Number.isInteger(step)) return 0;
+  return String(step).split(".")[1]?.length ?? 0;
+}
+
+function formatNumber(value: number, step: number | undefined): string {
+  return value.toFixed(decimals(step));
+}
+
+function fillPercent(value: number, min = 0, max = 1): number {
+  return max === min ? 0 : ((value - min) / (max - min)) * 100;
+}
+
+// Colour fields first (they read as the "palette" row), then everything else in schema order.
+const fields = Object.entries(schema).sort(([, a], [, b]) => {
+  const rank = (f: SchemaFieldLike) => (f.type === "colors" || f.type === "color" ? 0 : 1);
+  return rank(a) - rank(b);
+});
+
+const config = JSON.stringify({ slug, schema, initial, target });
+---
+
+<section class="cz" aria-labelledby="cz-title" data-customize={config}>
+  <div class="cz__bar">
+    <h2 id="cz-title" class="cap cz__title">Customize</h2>
+    <div class="cz__actions">
+      <span class="cz__status" role="status" aria-live="polite"></span>
+      <button type="button" class="sm-btn sm-btn--ghost cz__btn" data-cz-reset>Reset</button>
+      <button type="button" class="sm-btn sm-btn--outline cz__btn" data-cz-copy>Copy code</button>
+    </div>
+  </div>
+
+  <div class="cz__grid">
+    {
+      fields.map(([key, field]) => {
+        const value = initial[key] ?? field.default;
+        const id = `cz-${key}`;
+        if (field.type === "number") {
+          const n = Number(value);
+          return (
+            <label class="cz__cell cz__cell--range" for={id} title={field.description}>
+              <input
+                id={id}
+                class="cz__range"
+                type="range"
+                data-key={key}
+                min={field.min}
+                max={field.max}
+                step={field.step}
+                value={n}
+                style={`--fill:${fillPercent(n, field.min, field.max)}%`}
+              />
+              <span class="cz__label">{labelFor(key)}</span>
+              <output class="cz__value" for={id} data-out={key}>
+                {formatNumber(n, field.step)}
+              </output>
+            </label>
+          );
+        }
+        if (field.type === "boolean") {
+          return (
+            <label class="cz__cell" for={id} title={field.description}>
+              <span class="cz__label">{labelFor(key)}</span>
+              <input
+                id={id}
+                class="cz__switch"
+                type="checkbox"
+                role="switch"
+                data-key={key}
+                checked={Boolean(value)}
+              />
+            </label>
+          );
+        }
+        if (field.type === "enum") {
+          return (
+            <label class="cz__cell" for={id} title={field.description}>
+              <span class="cz__label">{labelFor(key)}</span>
+              <span class="cz__select-wrap">
+                <select id={id} class="cz__select" data-key={key}>
+                  {(field.options ?? []).map((option) => (
+                    <option value={option} selected={option === value}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            </label>
+          );
+        }
+        if (field.type === "color" || field.type === "colors") {
+          const colors = Array.isArray(value) ? (value as string[]) : [String(value)];
+          return (
+            <div
+              class="cz__cell cz__cell--colors"
+              role="group"
+              aria-labelledby={`${id}-label`}
+              title={field.description}
+            >
+              <span id={`${id}-label`} class="cz__label">
+                {labelFor(key)}
+              </span>
+              <div class="cz__swatches">
+                {colors.map((color, index) => (
+                  <input
+                    class="cz__swatch"
+                    type="color"
+                    data-key={key}
+                    data-index={field.type === "colors" ? index : undefined}
+                    value={color}
+                    aria-label={
+                      field.type === "colors" ? `${labelFor(key)} ${index + 1}` : labelFor(key)
+                    }
+                    style={`--swatch:${color}`}
+                  />
+                ))}
+              </div>
+            </div>
+          );
+        }
+        return null;
+      })
+    }
+  </div>
+</section>
+
+<script>
+  import { getInstance, init } from "@shadermix/core/auto";
+  import { buildSnippets, highlight, type SnippetLang } from "../lib/snippets";
+
+  interface FieldLike {
+    type: string;
+    default: unknown;
+    step?: number;
+    min?: number;
+    max?: number;
+  }
+  interface Config {
+    slug: string;
+    schema: Record<string, FieldLike>;
+    initial: Record<string, unknown>;
+    target: string;
+  }
+
+  const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+
+  function decimals(step: number | undefined): number {
+    if (!step || Number.isInteger(step)) return 0;
+    return String(step).split(".")[1]?.length ?? 0;
+  }
+
+  function setup(root: HTMLElement): void {
+    const config = JSON.parse(root.dataset.customize ?? "{}") as Config;
+    const host = document.querySelector<HTMLElement>(config.target);
+    let values = clone(config.initial);
+    const status = root.querySelector<HTMLElement>(".cz__status");
+
+    // The preview's own script starts the effect; init() is idempotent, so calling
+    // it here just makes sure the instance exists whichever script runs first.
+    const instance = () => {
+      if (!host) return undefined;
+      init(host.parentElement ?? document);
+      return getInstance(host);
+    };
+
+    function renderSnippets(): void {
+      const snippets = buildSnippets(config.slug, values);
+      document.querySelectorAll<HTMLElement>("[data-snippet]").forEach((el) => {
+        const lang = el.dataset.snippet as SnippetLang;
+        el.innerHTML = highlight(snippets[lang]);
+      });
+    }
+
+    let frame = 0;
+    let pending: Record<string, unknown> = {};
+    function push(patch: Record<string, unknown>): void {
+      values = { ...values, ...patch };
+      pending = { ...pending, ...patch };
+      if (frame) return;
+      // Batch slider drags to one update + one snippet render per frame.
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        instance()?.update(pending);
+        pending = {};
+        renderSnippets();
+      });
+    }
+
+    function syncControls(): void {
+      root.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-key]").forEach((el) => {
+        const key = el.dataset.key ?? "";
+        const field = config.schema[key];
+        const value = values[key];
+        if (!field) return;
+        if (el instanceof HTMLInputElement && el.type === "range") {
+          el.value = String(value);
+          paintRange(el, field);
+        } else if (el instanceof HTMLInputElement && el.type === "checkbox") {
+          el.checked = Boolean(value);
+        } else if (el instanceof HTMLInputElement && el.type === "color") {
+          const index = el.dataset.index;
+          const color =
+            index === undefined ? String(value) : String((value as string[])[Number(index)]);
+          el.value = color;
+          el.style.setProperty("--swatch", color);
+        } else {
+          el.value = String(value);
+        }
+      });
+    }
+
+    function paintRange(el: HTMLInputElement, field: FieldLike): void {
+      const min = field.min ?? 0;
+      const max = field.max ?? 1;
+      const n = Number(el.value);
+      el.style.setProperty("--fill", `${max === min ? 0 : ((n - min) / (max - min)) * 100}%`);
+      const out = root.querySelector<HTMLOutputElement>(`[data-out="${el.dataset.key}"]`);
+      if (out) out.textContent = n.toFixed(decimals(field.step));
+    }
+
+    root.addEventListener("input", (event) => {
+      const el = event.target;
+      if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return;
+      const key = el.dataset.key;
+      const field = key ? config.schema[key] : undefined;
+      if (!key || !field) return;
+
+      if (el instanceof HTMLInputElement && el.type === "range") {
+        paintRange(el, field);
+        push({ [key]: Number(el.value) });
+      } else if (el instanceof HTMLInputElement && el.type === "checkbox") {
+        push({ [key]: el.checked });
+      } else if (el instanceof HTMLInputElement && el.type === "color") {
+        el.style.setProperty("--swatch", el.value);
+        if (el.dataset.index === undefined) {
+          push({ [key]: el.value });
+        } else {
+          const next = [...((values[key] as string[] | undefined) ?? [])];
+          next[Number(el.dataset.index)] = el.value;
+          push({ [key]: next });
+        }
+      } else {
+        push({ [key]: el.value });
+      }
+    });
+    // Selects and checkboxes fire `change` (not always `input`) in some browsers.
+    root.addEventListener("change", (event) => {
+      const el = event.target;
+      if (
+        el instanceof HTMLSelectElement ||
+        (el instanceof HTMLInputElement && el.type === "checkbox")
+      ) {
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+
+    let statusTimer = 0;
+    function say(message: string): void {
+      if (!status) return;
+      status.textContent = message;
+      window.clearTimeout(statusTimer);
+      statusTimer = window.setTimeout(() => (status.textContent = ""), 1600);
+    }
+
+    root.querySelector("[data-cz-reset]")?.addEventListener("click", () => {
+      values = clone(config.initial);
+      syncControls();
+      push(values);
+      say("Reset");
+    });
+
+    root.querySelector("[data-cz-copy]")?.addEventListener("click", async () => {
+      const active = document.querySelector<HTMLInputElement>('input[name="snippet-tab"]:checked');
+      const lang = (active?.id.replace("tab-", "") ?? "webflow") as string;
+      const snippets = buildSnippets(config.slug, values);
+      const text = lang in snippets ? snippets[lang as SnippetLang] : snippets.webflow;
+      try {
+        await navigator.clipboard.writeText(text);
+        say(`Copied ${lang in snippets ? lang : "webflow"} code`);
+      } catch {
+        say("Copy failed");
+      }
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-customize]").forEach(setup);
+</script>
+
+<style>
+  .cz {
+    border: 1px solid var(--line);
+    border-top: 0;
+    background: var(--bg);
+  }
+
+  .cz__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cz__title {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .cz__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cz__btn {
+    height: 32px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  .cz__status {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* 1px hairlines between cells; an empty slot in the last row stays page-coloured. */
+  .cz__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+  }
+
+  .cz__grid > .cz__cell {
+    box-shadow: 0 0 0 1px var(--line-subtle);
+  }
+
+  .cz__cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: var(--control-md);
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  .cz__label {
+    position: relative;
+    z-index: 1;
+    padding: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cz__value {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- number: the whole cell is the slider; fill = value ---- */
+  .cz__cell--range:hover .cz__label,
+  .cz__cell--range:focus-within .cz__label {
+    color: var(--ink);
+  }
+
+  .cz__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: linear-gradient(
+      to right,
+      var(--surface-200) 0,
+      var(--surface-200) var(--fill, 0%),
+      transparent var(--fill, 0%)
+    );
+    cursor: ew-resize;
+  }
+
+  .cz__range:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .cz__range::-webkit-slider-runnable-track {
+    height: 100%;
+    background: transparent;
+  }
+
+  .cz__range::-moz-range-track {
+    height: 100%;
+    background: transparent;
+  }
+
+  .cz__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 2px;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink);
+  }
+
+  .cz__range::-moz-range-thumb {
+    width: 2px;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink);
+  }
+
+  /* ---- boolean ---- */
+  .cz__switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 20px;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface-100);
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+
+  .cz__switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ink-muted);
+    transition:
+      transform 0.15s,
+      background-color 0.15s;
+  }
+
+  .cz__switch:checked {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+
+  .cz__switch:checked::after {
+    transform: translateX(16px);
+    background: var(--on-accent);
+  }
+
+  .cz__switch:focus-visible,
+  .cz__select:focus-visible,
+  .cz__swatch:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---- enum ---- */
+  .cz__select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cz__select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid var(--ink-secondary);
+    border-bottom: 1px solid var(--ink-secondary);
+    transform: translateY(-2px) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .cz__select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 6px 18px 6px 6px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--ink);
+    text-align: right;
+    text-transform: capitalize;
+    cursor: pointer;
+  }
+
+  .cz__select option {
+    background: var(--surface-100);
+    color: var(--ink);
+  }
+
+  /* ---- colors ---- */
+  .cz__cell--colors .cz__label {
+    flex: 0 0 auto;
+  }
+
+  .cz__swatches {
+    flex: 1 1 auto;
+    max-width: 240px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .cz__swatch {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xs);
+    background: var(--swatch);
+    cursor: pointer;
+  }
+
+  .cz__swatch::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  .cz__swatch::-webkit-color-swatch {
+    border: 0;
+  }
+
+  .cz__swatch::-moz-color-swatch {
+    border: 0;
+  }
+
+  .cz__swatch:hover {
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 1100px) {
+    .cz__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cz__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cz__bar {
+      flex-wrap: wrap;
+    }
+  }
+</style>

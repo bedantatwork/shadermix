@@ -1,6 +1,18 @@
 ---
 import { Code } from "astro:components";
-import { Aurora, Fluid, GlyphDecode, GrainGradient, HalftoneHorizon, MeshGradient, NeuroNoise, PolarVeil, Ribbons, SilkLines } from "@shadermix/astro";
+import {
+  Aurora,
+  Fluid,
+  GlyphDecode,
+  GrainGradient,
+  HalftoneHorizon,
+  MeshGradient,
+  NeuroNoise,
+  PolarVeil,
+  Ribbons,
+  SilkLines,
+} from "@shadermix/astro";
+import CustomizePanel from "../../components/CustomizePanel.astro";
 import Layout from "../../layouts/Layout.astro";
 import {
   getComponentBySlug,
@@ -10,6 +22,7 @@ import {
 import { brandPresets } from "../../lib/brand-presets";
 import { readEffectSource } from "../../lib/effect-source";
 import { GLYPH_DECODE_IMAGE } from "../../lib/brand-presets";
+import { buildSnippets, highlight } from "../../lib/snippets";
 
 export function getStaticPaths() {
   return getComponents().map((component) => ({ params: { slug: component.slug } }));
@@ -42,14 +55,6 @@ const Preview = previewComponents[component.slug as keyof typeof previewComponen
   props: Record<string, unknown>,
 ) => unknown;
 
-function toPascalCase(value: string): string {
-  return value
-    .split("-")
-    .map((part) => part[0]?.toUpperCase() + part.slice(1))
-    .join("");
-}
-
-const componentName = toPascalCase(component.slug);
 const defaultProps = Object.fromEntries(
   Object.entries(component.schema).map(([key, field]) => [key, field.default]),
 );
@@ -57,35 +62,7 @@ const defaultProps = Object.fromEntries(
 // site's fx-spectrum colours on top, so what you see is what you paste.
 const shownProps = { ...defaultProps, ...brandPresets[component.slug] };
 
-function formatPropsForJsx(props: Record<string, unknown>): string {
-  return Object.entries(props)
-    .map(([key, value]) => `${key}={${JSON.stringify(value)}}`)
-    .join(" ");
-}
-
-function toKebabAttr(key: string): string {
-  return `sm-${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
-}
-
-function formatAttrsForHtml(props: Record<string, unknown>): string {
-  return Object.entries(props)
-    .map(([key, value]) => {
-      const attrValue = Array.isArray(value) ? value.join(", ") : String(value);
-      return `${toKebabAttr(key)}="${attrValue}"`;
-    })
-    .join(" ");
-}
-
-const astroSnippet = `---
-import { ${componentName} } from '@shadermix/astro';
----
-<${componentName} ${formatPropsForJsx(shownProps)} />`;
-
-const webflowSnippet = `<div sm-effect="${component.slug}" ${formatAttrsForHtml(shownProps)}></div>`;
-
-const vanillaSnippet = `import { create${componentName} } from '@shadermix/core/${component.slug}';
-
-const effect = create${componentName}(document.querySelector('#canvas'), ${JSON.stringify(shownProps, null, 2)});`;
+const snippets = buildSnippets(component.slug, shownProps);
 
 const { shader, factory } = readEffectSource(component.slug);
 
@@ -134,10 +111,21 @@ const propCount = Object.keys(component.schema).length;
         <span class="sm-mono stage__attr">sm-effect="{component.slug}"</span>
       </div>
       <div class="stage__canvas">
-        <Preview {...shownProps} {...previewExtras[component.slug]} style="position:absolute;inset:0;" />
+        <Preview
+          {...shownProps}
+          {...previewExtras[component.slug]}
+          id="cz-preview"
+          style="position:absolute;inset:0;"
+        />
         <span class="sm-index stage__index">01</span>
       </div>
     </section>
+    <CustomizePanel
+      slug={component.slug}
+      schema={component.schema}
+      initial={shownProps}
+      target="#cz-preview"
+    />
 
     <div class="cols">
       <div class="cols__main">
@@ -160,7 +148,8 @@ const propCount = Object.keys(component.schema).length;
                     <span class="sm-label">Astro</span>
                     <span class="sm-codeblock__file">src/pages/index.astro</span>
                   </div>
-                  <Code code={astroSnippet} lang="astro" theme="github-dark" />
+                  <pre
+                    class="astro-code snippet"><code data-snippet="astro" set:html={highlight(snippets.astro)} /></pre>
                 </div>
               </div>
               <div class="tabs__panel" data-panel="webflow">
@@ -174,7 +163,8 @@ const propCount = Object.keys(component.schema).length;
                     <span class="sm-label">Webflow</span>
                     <span class="sm-codeblock__file">Custom attributes</span>
                   </div>
-                  <Code code={webflowSnippet} lang="html" theme="github-dark" />
+                  <pre
+                    class="astro-code snippet"><code data-snippet="webflow" set:html={highlight(snippets.webflow)} /></pre>
                 </div>
               </div>
               <div class="tabs__panel" data-panel="vanilla">
@@ -183,22 +173,26 @@ const propCount = Object.keys(component.schema).length;
                     <span class="sm-label">Vanilla JS</span>
                     <span class="sm-codeblock__file">main.ts</span>
                   </div>
-                  <Code code={vanillaSnippet} lang="js" theme="github-dark" />
+                  <pre
+                    class="astro-code snippet"><code data-snippet="vanilla" set:html={highlight(snippets.vanilla)} /></pre>
                 </div>
               </div>
               <div class="tabs__panel" data-panel="source">
                 <p class="tabs__note">
-                  {shader ? "The original shader and factory." : "The original source."} Copy it and make it yours — MIT licensed.
+                  {shader ? "The original shader and factory." : "The original source."} Copy it and make
+                  it yours — MIT licensed.
                 </p>
-                {shader && (
-                  <div class="sm-codeblock">
-                    <div class="sm-codeblock__bar">
-                      <span class="sm-label">GLSL</span>
-                      <span class="sm-codeblock__file">{component.slug}.frag.glsl</span>
+                {
+                  shader && (
+                    <div class="sm-codeblock">
+                      <div class="sm-codeblock__bar">
+                        <span class="sm-label">GLSL</span>
+                        <span class="sm-codeblock__file">{component.slug}.frag.glsl</span>
+                      </div>
+                      <Code code={shader} lang="glsl" theme="github-dark" />
                     </div>
-                    <Code code={shader} lang="glsl" theme="github-dark" />
-                  </div>
-                )}
+                  )
+                }
                 <div class="sm-codeblock">
                   <div class="sm-codeblock__bar">
                     <span class="sm-label">TS</span>
@@ -464,6 +458,26 @@ const propCount = Object.keys(component.schema).length;
     line-height: 1.7;
     overflow-x: auto;
     max-height: 520px;
+  }
+
+  /* Live snippets (lib/snippets.ts): github-dark token colours, like the Shiki "Source" tab. */
+  .snippet {
+    color: #e1e4e8;
+  }
+  .snippet :global(.tk-str) {
+    color: #9ecbff;
+  }
+  .snippet :global(.tk-num) {
+    color: #79b8ff;
+  }
+  .snippet :global(.tk-kw) {
+    color: #f97583;
+  }
+  .snippet :global(.tk-tag) {
+    color: #85e89d;
+  }
+  .snippet :global(.tk-attr) {
+    color: #b392f0;
   }
 
   .tabs__note {
