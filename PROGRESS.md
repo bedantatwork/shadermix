@@ -78,6 +78,29 @@ warp 1; "Sunset" with `#1a0b2e, #ff5fc8, #ff8a3d, #ffe27a` and grain 0.5) are
 waiting on the presets dropdown or a Sanity doc. After adding an effect,
 restart the dev server: it caches `@shadermix/core`'s exports.
 
+### Later still — blob-hover effect
+
+**Shipped** (`b962887`): `blob-hover`, Bedant's own tuned hover script.
+**Decision:** Bedant confirmed he owns it and can release it under MIT.
+- Canvas 2D, mouse only, zero idle cost. Ported to TS with the tuned values
+  unchanged.
+- New `blend` option: `multiply` (the original, for light surfaces) or
+  `screen` (for dark ones; Bedant chose this over keeping multiply only).
+- The scoped CSS is injected from JS, so the Webflow bundle doesn't need a
+  stylesheet.
+- It starts on the first mouse move if it was created under the cursor
+  (gallery cards).
+- The site preset is section + screen + fx blue/cyan, intensity 2.
+  Animation-type pages show a "Move your cursor here" hint.
+- Size is 2.75 / 3.5 KB. That makes 12 effects; it's the first in
+  `animations`.
+- Checked with real mouse events over CDP: trail on the dark site stage,
+  multiply on a light card in the Webflow playground, and every panel
+  control.
+
+**Open:** the `animations` category has no Sanity category doc, so the
+fallback title is "Animations".
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
