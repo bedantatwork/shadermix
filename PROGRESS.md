@@ -139,6 +139,11 @@ Canvas 2D and transparent, size 2.29 / 3 KB. That makes 13 effects.
 **Gotcha:** never pass Chrome `--force-prefers-reduced-motion=0`. Any value
 forces reduced motion, so effects render a still first frame.
 
+Follow-up the same day: the "Learn more" hover is now smooth (a highlight
+layer fades in; gradients can't transition). A light sweeps once around the
+partner card every 7 s (`@property` angle, off under reduced motion). The
+Silver tier is gone, and the right rail is sticky like the left panel.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
