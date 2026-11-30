@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs, componentList } from "../../lib/seo";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import PartnerCard from "../../components/PartnerCard.astro";
@@ -15,8 +16,15 @@ const categories = getCategories();
 ---
 
 <Layout
-  title="Components — Shadermix"
-  description="Browse Shadermix's shader backgrounds, visual effects and text animations."
+  title="WebGL backgrounds & effects for Astro and Webflow — Shadermix"
+  description="Browse free, MIT-licensed WebGL shader backgrounds and cursor effects. Preview and customise each one, then copy it into Astro, Webflow or vanilla JS."
+  jsonLd={[
+    componentList(components),
+    breadcrumbs([
+      ["Home", "/"],
+      ["Components", "/components"],
+    ]),
+  ]}
 >
   <div class="layout">
     <aside class="side" aria-label="Library navigation">

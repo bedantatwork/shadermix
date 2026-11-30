@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs, componentSourceCode } from "../../lib/seo";
 import { Code } from "astro:components";
 import {
   BlobHover,
@@ -78,9 +79,31 @@ const otherComponents = getComponents().filter((c) => c.slug !== component.slug)
 const GITHUB = "https://github.com/bedantatwork/shadermix";
 const sourceUrl = `${GITHUB}/tree/main/packages/core/src/effects/${component.slug}`;
 const propCount = Object.keys(component.schema).length;
+// Search-friendly kind for the <title>.
+const kindLabel =
+  component.type === "animation"
+    ? "Hover animation"
+    : component.type === "text"
+      ? "Text effect"
+      : "Shader background";
 ---
 
-<Layout title={`${component.title} — Shadermix`} description={component.shortDescription}>
+<Layout
+  title={`${component.title} — ${kindLabel} for Astro & Webflow | Shadermix`}
+  description={component.shortDescription}
+  jsonLd={[
+    componentSourceCode({
+      slug: component.slug,
+      title: component.title,
+      description: component.shortDescription,
+    }),
+    breadcrumbs([
+      ["Home", "/"],
+      ["Components", "/components"],
+      [component.title, `/components/${component.slug}`],
+    ]),
+  ]}
+>
   <main class="detail">
     <header class="sm-page-head head">
       <nav class="sm-crumbs" aria-label="Breadcrumb">

@@ -3,19 +3,42 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import "../styles/tokens.css";
 import "../styles/system.css";
+import {
+  absoluteUrl,
+  INDEXABLE,
+  metaDescription,
+  serializeJsonLd,
+  SITE_NAME,
+  siteGraph,
+  type JsonLd,
+} from "../lib/seo";
 
 export interface Props {
   title: string;
   description?: string;
   /** "full" = community footer with subscribe + link columns (home); "slim" elsewhere. */
   footer?: "full" | "slim";
+  /** Page-specific structured data, added after the site-wide graph. */
+  jsonLd?: JsonLd | JsonLd[];
+  /** Open Graph type: "article" for blog posts. */
+  ogType?: "website" | "article";
+  /** Keep this page out of search results even when the site is indexable. */
+  noindex?: boolean;
 }
 
 const {
   title,
-  description = "Shaders and motion for Astro & Webflow.",
+  description = "Animated shader backgrounds and effects for Astro, Webflow and vanilla JS. Zero dependencies, MIT licensed.",
   footer = "slim",
+  jsonLd,
+  ogType = "website",
+  noindex = false,
 } = Astro.props;
+
+const desc = metaDescription(description);
+const canonical = absoluteUrl(Astro.url.pathname);
+const robots = INDEXABLE && !noindex ? "index, follow" : "noindex, nofollow";
+const structured = [siteGraph(), ...(jsonLd ? [jsonLd].flat() : [])];
 ---
 
 <html lang="en">
@@ -23,7 +46,25 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <!-- og:image / twitter:image: waiting on the share-image design (Bedant). -->
+    <link rel="alternate" type="application/rss+xml" title="Shadermix blog" href="/rss.xml" />
+    {
+      structured.map((data) => (
+        <script type="application/ld+json" is:inline set:html={serializeJsonLd(data)} />
+      ))
+    }
     <meta name="theme-color" content="#0b0b0b" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

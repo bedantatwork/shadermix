@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs } from "../lib/seo";
 // Docs shell in the style-guide language: sidebar (same pattern as the
 // /components gallery), article, and an "On this page" rail. On ≤1100px the
 // rail drops; on ≤860px the sidebar collapses into a disclosure menu.
@@ -44,7 +45,15 @@ const section = groups.find((group) => group.docs.some((d) => d.slug === doc.slu
 const GITHUB = "https://github.com/bedantatwork/shadermix";
 ---
 
-<Layout title={`${doc.title} — Shadermix docs`} description={doc.description}>
+<Layout
+  title={`${doc.title} — Shadermix docs`}
+  description={doc.description}
+  jsonLd={breadcrumbs([
+    ["Home", "/"],
+    ["Docs", "/docs"],
+    ...(doc.slug === "introduction" ? [] : [[doc.title, `/docs/${doc.slug}`] as [string, string]]),
+  ])}
+>
   <div class="docs">
     <aside class="side" aria-label="Documentation">
       <button

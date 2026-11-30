@@ -1,4 +1,5 @@
 ---
+import { blogPosting, breadcrumbs } from "../../lib/seo";
 // Article page. Structure: breadcrumb → title + lede + share → author/date
 // rail → body with a sticky "Jump to section" list → components used →
 // author → more posts.
@@ -37,7 +38,25 @@ const shareX = `https://x.com/intent/post?text=${encodeURIComponent(post.title)}
 const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 ---
 
-<Layout title={`${post.title} — Shadermix`} description={post.excerpt}>
+<Layout
+  title={`${post.title} — Shadermix`}
+  description={post.excerpt}
+  ogType="article"
+  jsonLd={[
+    blogPosting({
+      slug: post.slug,
+      title: post.title,
+      description: post.excerpt,
+      publishedAt: post.publishedAt,
+      ...(author ? { authorName: author.name } : {}),
+    }),
+    breadcrumbs([
+      ["Home", "/"],
+      ["Blog", "/blog"],
+      [post.title, `/blog/${post.slug}`],
+    ]),
+  ]}
+>
   <main class="post">
     <header class="top">
       <nav class="sm-crumbs" aria-label="Breadcrumb">

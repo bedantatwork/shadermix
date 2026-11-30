@@ -4,7 +4,10 @@ import Layout from "../../layouts/Layout.astro";
 import { getPosts } from "../../lib/blog-content";
 ---
 
-<Layout title="Blog — Shadermix" description="Articles about shaders, Astro, and Webflow.">
+<Layout
+  title="Blog — Shadermix"
+  description="Guides and notes on WebGL shaders, motion and shipping animated backgrounds to Astro and Webflow sites."
+>
   <BlogList
     posts={getPosts()}
     title="Blog"
