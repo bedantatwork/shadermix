@@ -16,6 +16,20 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   prettier,
   {
+    // Node scripts (e.g. apps/site/scripts/capture-posters.mjs).
+    files: ["**/scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        process: "readonly",
+        console: "readonly",
+        Buffer: "readonly",
+        fetch: "readonly",
+        WebSocket: "readonly",
+        setTimeout: "readonly",
+      },
+    },
+  },
+  {
     rules: {
       "@typescript-eslint/no-unused-vars": [
         "warn",
