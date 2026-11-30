@@ -1,4 +1,5 @@
 ---
+import PrereleaseNote from "../components/PrereleaseNote.astro";
 import { breadcrumbs } from "../lib/seo";
 // Docs shell in the style-guide language: sidebar (same pattern as the
 // /components gallery), article, and an "On this page" rail. On ≤1100px the
@@ -43,6 +44,8 @@ const prev = index > 0 ? ordered[index - 1] : undefined;
 const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : undefined;
 const section = groups.find((group) => group.docs.some((d) => d.slug === doc.slug))?.heading;
 const GITHUB = "https://github.com/bedantatwork/shadermix";
+// Install steps live in CMS content, so the pre-release note comes from here.
+const showPrerelease = doc.slug === "introduction" || doc.slug.startsWith("installation");
 ---
 
 <Layout
@@ -96,6 +99,7 @@ const GITHUB = "https://github.com/bedantatwork/shadermix";
         {doc.description && <p class="sm-lede">{doc.description}</p>}
       </header>
 
+      {showPrerelease && <PrereleaseNote class="doc__note" />}
       <PortableText value={doc.body} />
 
       <nav class="pager" aria-label="Previous and next page">
@@ -361,5 +365,11 @@ const GITHUB = "https://github.com/bedantatwork/shadermix";
     .pager__link--next {
       grid-column: auto;
     }
+  }
+</style>
+
+<style>
+  :global(.doc__note) {
+    margin-bottom: 32px;
   }
 </style>

@@ -1,0 +1,53 @@
+---
+// Shown on install surfaces until the packages are published (lib/release.ts).
+// Renders nothing once PACKAGES_PUBLISHED is true.
+import { PACKAGES_PUBLISHED, PRERELEASE_NOTE } from "../lib/release";
+
+export interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+{
+  !PACKAGES_PUBLISHED && (
+    <p class:list={["prerelease", className]} role="note">
+      <span class="prerelease__tag">Pre-release</span>
+      <span>{PRERELEASE_NOTE}</span>
+    </p>
+  )
+}
+
+<style>
+  .prerelease {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px dashed var(--line);
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .prerelease__tag {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .prerelease {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+</style>

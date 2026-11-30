@@ -3,6 +3,7 @@
 // component list as the site, so it can't go stale.
 import type { APIRoute } from "astro";
 import { getComponents } from "../lib/components-content";
+import { PACKAGES_PUBLISHED } from "../lib/release";
 import { absoluteUrl, GITHUB_URL } from "../lib/seo";
 
 const pascal = (slug: string) =>
@@ -20,6 +21,12 @@ export const GET: APIRoute = () => {
     "",
     "## Install",
     "",
+    ...(PACKAGES_PUBLISHED
+      ? []
+      : [
+          "Status: pre-release. The npm packages and CDN script below are not published yet; until v0.1, copy an effect's source from its page (Source tab).",
+          "",
+        ]),
     "- Astro: `npm i @shadermix/astro`, then `import { EffectName } from '@shadermix/astro'` and render `<EffectName />` (props are the effect's options).",
     '- Webflow / any HTML: add `<script src="https://cdn.jsdelivr.net/npm/@shadermix/webflow@0/dist/shadermix.min.js" defer></script>`, then put `sm-effect="<slug>"` on a div; options are `sm-*` attributes in kebab-case (e.g. `sm-mouse-influence="0.5"`).',
     "- Vanilla JS: `npm i @shadermix/core`, then `import { createEffectName } from '@shadermix/core/<slug>'` and call `createEffectName(element, options)`; it returns `{ update, play, pause, destroy }`.",

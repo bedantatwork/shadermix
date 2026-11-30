@@ -1,4 +1,6 @@
 ---
+import PrereleaseNote from "../../components/PrereleaseNote.astro";
+import { PACKAGES_PUBLISHED } from "../../lib/release";
 import { breadcrumbs, componentSourceCode } from "../../lib/seo";
 import { Code } from "astro:components";
 import {
@@ -160,6 +162,7 @@ const kindLabel =
       <div class="cols__main">
         <section id="usage" class="block">
           <div class="sm-eyebrow">02 · Usage</div>
+          <PrereleaseNote class="usage__note" />
           <div class="tabs">
             <div class="tabs__list" role="presentation">
               <input type="radio" name="snippet-tab" id="tab-astro" class="tabs__radio" checked />
@@ -272,6 +275,7 @@ const kindLabel =
           <div class="cap box__title">Install</div>
           <div class="sm-chip box__chip">
             <span><span class="sm-chip__dim">npm i</span> @shadermix/astro</span>
+            {!PACKAGES_PUBLISHED && <span class="box__soon">Soon</span>}
           </div>
           <p class="box__note">
             Or one script tag for Webflow. <a href="/docs/installation/astro">Install guide →</a>
@@ -618,6 +622,19 @@ const kindLabel =
 
   .box__title {
     margin-bottom: 14px;
+  }
+
+  :global(.usage__note) {
+    margin-bottom: -1px;
+  }
+
+  .box__soon {
+    margin-left: auto;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
   }
 
   .box__chip {
