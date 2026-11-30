@@ -35,6 +35,32 @@ manager demo; new launch date.
 
 **Next:** draft the Sanity docs → push → Cloudflare deploy.
 
+### Later the same day — Customize panel (plan §8.5)
+
+**Shipped** (`dd0787b`, `b240300`, `7ef30f6`). lint, typecheck, tests (20),
+site build (30 pages) and size-limit are all green.
+- `@shadermix/core/auto` now exports `getInstance(el)`, also available as
+  `window.Shadermix.getInstance`. Added a changeset (core + webflow minor).
+- Effects with no Sanity doc get a page built from their meta and the first
+  paragraph of their README. All 10 `/components/*` pages now return 200. A
+  CMS doc still takes precedence when one exists.
+- `CustomizePanel.astro` sits under the live preview. Its controls are
+  generated from the effect schema: slider cell, switch, select, colour
+  swatches. Updates are batched to one per animation frame. It also has
+  Reset and Copy code (copies the active tab's snippet).
+- Usage snippets come from `lib/snippets.ts`, shared by the build and the
+  panel, and use a tiny github-dark-style highlighter instead of Shiki, so
+  they update live. The Source tab still uses Shiki.
+- Checked with headless Chrome over CDP on polar-veil, ribbons, glyph-decode,
+  fluid and neuro-noise: controls → effect + snippets, Reset works, no errors.
+
+**Needs review (Bedant):** the slider, switch and swatch styles are mine. The
+style guide only defines text inputs, so these need a design pass.
+
+**Not done yet:** presets dropdown (from Sanity), colour +/− (needs runtime
+support for a variable colour count), and saving settings to the URL for
+sharing.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
