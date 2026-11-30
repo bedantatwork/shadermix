@@ -192,6 +192,40 @@ on iterations/AI tokens, performance, Astro/Webflow wiring, edge cases and
 later changes. The claims were checked against `create-shader-effect.ts`.
 Later eyebrows were renumbered 05–08.
 
+### Session close (30 Nov)
+
+**State:** all work committed locally. `main` is **42 commits ahead of
+origin, unpushed**. The library has 9 effects: fluid, ribbons, silk-lines,
+neuro-noise, polar-veil, halftone-horizon, glyph-decode, grain-flow,
+blob-hover. Four are archived in `archive/`.
+
+**Shipped today:**
+- Customize panel with live snippets
+- fallback component pages
+- grain-flow, blob-hover, (arrow-field → archived)
+- gallery poster frames
+- Windmark partner card (components rail + home Diamond)
+- sticky sponsors rail
+- archive of the M1 trio
+- 3-effect home hero
+- `/sponsor` page
+- "Why not write your own?" home section
+
+**Open, for Bedant:**
+1. **Push to GitHub** (42 commits).
+2. **Sanity cleanup** for the archived effects: unpublish their 3 component
+   docs, and swap embeds and related links in the Introduction doc and 5
+   posts. `lib/archived.ts` covers it until then. Waiting on his OK; do it
+   as drafts.
+3. Confirm the neuro-noise / polar-veil licence years on CodePen. Automated
+   fetches get a 403.
+4. Review the copy on `/sponsor` and the why-not-DIY section.
+5. Design pass on the panel controls (the style guide has no
+   slider/switch/swatch).
+6. Cloudflare deploy; new launch date (29 Nov has passed).
+7. Presets dropdown (incl. the grain-flow presets from its zip); colour +/−.
+8. Grow the library: text effects and DOM animations via handoff §7.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
