@@ -118,6 +118,27 @@ Canvas 2D and transparent, size 2.29 / 3 KB. That makes 13 effects.
 - **Ideas from the zip's notes, not built:** a `shape` enum (arrow / line /
   chevron / dot) and a click pulse.
 
+### Later still — /components gallery: posters + partner card
+
+**Shipped:**
+- **Poster frames:** every gallery card shows a captured frame of its effect
+  until hovered, then fades to the live effect (plan §8.6).
+  - Re-capture with `pnpm --filter site posters [slug…]` while the dev
+    server runs. The script drives headless Chrome over CDP with no deps.
+    blob-hover, arrow-field and fluid get a scripted mouse path first.
+  - **New effects need a poster run.** Without one, the card falls back to
+    the glyph fill.
+  - Posters total ~750 KB (silk-lines and glyph-decode are the heavy ones)
+    and are lazy-loaded.
+- **Agency partner card:** Windmark (logo `public/images/partners/windmark.svg`,
+  "Learn more" → thewindmark.com), placed under "Brought to you by" at the top
+  of the Sponsors box. It's styled after Windmark's site (sky gradient, navy
+  type, blue button) on purpose, as an exception to the monochrome chrome.
+- ESLint now knows Node globals in `**/scripts/*.mjs`.
+
+**Gotcha:** never pass Chrome `--force-prefers-reduced-motion=0`. Any value
+forces reduced motion, so effects render a still first frame.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
