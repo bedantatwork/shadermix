@@ -6,8 +6,9 @@ import Layout from "../layouts/Layout.astro";
 
 const GITHUB = "https://github.com/bedantatwork/shadermix";
 
-// Hero "Now playing" rotation. Glyph Matrix / Dither Field from the mockup
-// aren't built yet; the rotation leads with Fluid, then the gradients.
+// Hero "Now playing" rotation: the library's full-bleed shader backgrounds.
+// (Glyph Decode needs an image and Blob Hover only draws under the cursor,
+// so neither suits a hero rotation; Silk Lines is the final CTA.)
 const heroEffects = [
   {
     slug: "fluid",
@@ -15,19 +16,29 @@ const heroEffects = [
     desc: "A glowing liquid that swirls under your cursor.",
   },
   {
-    slug: "aurora",
-    name: "Aurora",
-    desc: "Soft bands of light drifting across the dark.",
+    slug: "grain-flow",
+    name: "Grain Flow",
+    desc: "Four colours folding like ink in water, under film grain.",
   },
   {
-    slug: "mesh-gradient",
-    name: "Mesh Gradient",
-    desc: "Four colour points slowly folding into each other.",
+    slug: "polar-veil",
+    name: "Polar Veil",
+    desc: "Aurora curtains rising from the edge, under twinkling stars.",
   },
   {
-    slug: "grain-gradient",
-    name: "Grain Gradient",
-    desc: "An angled gradient with a film-grain finish.",
+    slug: "ribbons",
+    name: "Ribbons",
+    desc: "Soft bands of light that bend and sweep towards the cursor.",
+  },
+  {
+    slug: "neuro-noise",
+    name: "Neuro Noise",
+    desc: "Glowing neural threads that pulse and follow your cursor.",
+  },
+  {
+    slug: "halftone-horizon",
+    name: "Halftone Horizon",
+    desc: "A glowing planet horizon printed as a living colour halftone.",
   },
 ];
 const first = heroEffects[0]!;
@@ -54,7 +65,7 @@ const snippets: Snippet[] = [
       [
         ["k", "import "],
         ["p", "{ "],
-        ["", "Aurora"],
+        ["", "GrainFlow"],
         ["p", " } "],
         ["k", "from "],
         ["s", "'@shadermix/astro'"],
@@ -64,7 +75,7 @@ const snippets: Snippet[] = [
       [],
       [
         ["p", "<"],
-        ["t", "Aurora"],
+        ["t", "GrainFlow"],
       ],
       [
         ["in", ""],
@@ -75,14 +86,14 @@ const snippets: Snippet[] = [
       ],
       [
         ["in", ""],
-        ["a", "amplitude"],
+        ["a", "warp"],
         ["p", "={"],
-        ["n", "0.8"],
+        ["n", "0.9"],
         ["p", "}"],
       ],
       [["p", "/>"]],
     ],
-    copy: "---\nimport { Aurora } from '@shadermix/astro';\n---\n\n<Aurora\n  speed={0.6}\n  amplitude={0.8}\n/>",
+    copy: "---\nimport { GrainFlow } from '@shadermix/astro';\n---\n\n<GrainFlow\n  speed={0.6}\n  warp={0.9}\n/>",
   },
   {
     label: "Webflow",
@@ -110,7 +121,7 @@ const snippets: Snippet[] = [
         ["t", "div"],
         ["a", " sm-effect"],
         ["p", "="],
-        ["s", '"aurora"'],
+        ["s", '"grain-flow"'],
       ],
       [
         ["in", ""],
@@ -122,7 +133,7 @@ const snippets: Snippet[] = [
         ["p", ">"],
       ],
     ],
-    copy: '<script src="https://cdn.jsdelivr.net/npm/@shadermix/webflow@0/dist/shadermix.min.js" defer></script>\n\n<!-- then, on any div -->\n<div sm-effect="aurora" sm-speed="0.6"></div>',
+    copy: '<script src="https://cdn.jsdelivr.net/npm/@shadermix/webflow@0/dist/shadermix.min.js" defer></script>\n\n<!-- then, on any div -->\n<div sm-effect="grain-flow" sm-speed="0.6"></div>',
   },
   {
     label: "Vanilla JS",
@@ -132,10 +143,10 @@ const snippets: Snippet[] = [
       [
         ["k", "import "],
         ["p", "{ "],
-        ["", "createAurora"],
+        ["", "createGrainFlow"],
         ["p", " } "],
         ["k", "from "],
-        ["s", "'@shadermix/core/aurora'"],
+        ["s", "'@shadermix/core/grain-flow'"],
         ["p", ";"],
       ],
       [],
@@ -143,7 +154,7 @@ const snippets: Snippet[] = [
         ["k", "const "],
         ["", "fx"],
         ["p", " = "],
-        ["f", "createAurora"],
+        ["f", "createGrainFlow"],
         ["p", "("],
         ["", "canvas"],
         ["p", ", {"],
@@ -164,7 +175,7 @@ const snippets: Snippet[] = [
         ["p", "();"],
       ],
     ],
-    copy: "import { createAurora } from '@shadermix/core/aurora';\n\nconst fx = createAurora(canvas, {\n  speed: 0.6,\n});\n\nfx.destroy();",
+    copy: "import { createGrainFlow } from '@shadermix/core/grain-flow';\n\nconst fx = createGrainFlow(canvas, {\n  speed: 0.6,\n});\n\nfx.destroy();",
   },
 ];
 
@@ -303,11 +314,11 @@ const faq = [
   },
   {
     q: "Is Shadermix only for Astro?",
-    a: "No. Each effect is written once in plain TypeScript and WebGL, then shipped as an Astro component, a Webflow script with custom attributes, and a vanilla createAurora()-style function.",
+    a: "No. Each effect is written once in plain TypeScript and WebGL, then shipped as an Astro component, a Webflow script with custom attributes, and a vanilla createGrainFlow()-style function.",
   },
   {
     q: "How do I use it in Webflow?",
-    a: 'Add one script tag from the CDN in your site’s custom code, then set sm-effect="aurora" (or any effect) on a div. No other code editing.',
+    a: 'Add one script tag from the CDN in your site’s custom code, then set sm-effect="grain-flow" (or any effect) on a div. No other code editing.',
   },
   {
     q: "Does it ship a React runtime?",
@@ -782,17 +793,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
 </Layout>
 
 <script>
-  import { createAurora } from "@shadermix/core/aurora";
   import { createFluid } from "@shadermix/core/fluid";
-  import { createGrainGradient } from "@shadermix/core/grain-gradient";
-  import { createMeshGradient } from "@shadermix/core/mesh-gradient";
+  import { createGrainFlow } from "@shadermix/core/grain-flow";
+  import { createHalftoneHorizon } from "@shadermix/core/halftone-horizon";
+  import { createNeuroNoise } from "@shadermix/core/neuro-noise";
+  import { createPolarVeil } from "@shadermix/core/polar-veil";
+  import { createRibbons } from "@shadermix/core/ribbons";
   import { createSilkLines } from "@shadermix/core/silk-lines";
   import { brandPresets } from "../lib/brand-presets";
   import { initHomeMotion } from "../scripts/home-motion";
 
   void initHomeMotion();
 
-  type Factory = typeof createAurora;
+  type Factory = typeof createFluid;
   type Instance = ReturnType<Factory>;
   interface HeroEffect {
     slug: string;
@@ -802,9 +815,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   const factories: Record<string, Factory> = {
     fluid: createFluid,
-    aurora: createAurora,
-    "mesh-gradient": createMeshGradient,
-    "grain-gradient": createGrainGradient,
+    "grain-flow": createGrainFlow,
+    "polar-veil": createPolarVeil,
+    ribbons: createRibbons,
+    "neuro-noise": createNeuroNoise,
+    "halftone-horizon": createHalftoneHorizon,
   };
 
   // ---- Hero: rotate between effects in one container ----
