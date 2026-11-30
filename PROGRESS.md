@@ -61,6 +61,23 @@ style guide only defines text inputs, so these need a design pass.
 support for a variable colour count), and saving settings to the URL for
 sharing.
 
+### Later still — grain-flow effect
+
+**Shipped:** `grain-flow`, from Bedant's handoff zip (original; four-colour
+domain-warped gradient with film grain and a cursor swirl; inspired by React
+Bits' "Grainient" demo, with no code viewed). Changes from the zip:
+- Colours are converted to sRGB in `index.ts`, so the shader's
+  `pow(1/2.2)` is gone.
+- The pointer is eased per instance (0.06 per frame, as in the preview).
+
+Size is 4.38 / 4.5 KB. There's no Sanity doc, so its page uses the fallback,
+and its Customize panel works. That makes 11 effects.
+
+**Notes:** the preset ideas in the zip ("Liquid marble" with scale 1.2 and
+warp 1; "Sunset" with `#1a0b2e, #ff5fc8, #ff8a3d, #ffe27a` and grain 0.5) are
+waiting on the presets dropdown or a Sanity doc. After adding an effect,
+restart the dev server: it caches `@shadermix/core`'s exports.
+
 ---
 
 ## 2026-11-26 — Four new effects + effect handoff workflow
