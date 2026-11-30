@@ -276,8 +276,29 @@ needs checking: the webflow bundle path is `dist/shadermix.min.js`.
 The first green run is `7c27877`. Everything is pushed, and `main` matches
 origin.
 
-**Next:** Cloudflare deploy (needs Bedant's `wrangler login`, or API
-token + account ID as GitHub secrets).
+**Cloudflare prep:** `apps/site/wrangler.jsonc` (static assets from
+`./dist`, 404 page) is pushed, along with a new `src/pages/404.astro`.
+Instead of `wrangler login` or tokens, we're using **Workers Builds via the
+GitHub integration**, which auto-deploys on every push to main.
+
+**Tomorrow morning (Bedant), in the Cloudflare dashboard:**
+1. Compute → Workers & Pages → Create → Import a repository.
+2. Connect GitHub with access to the shadermix repo only.
+3. Enter the settings:
+   - name `shadermix`
+   - branch `main`
+   - build command `pnpm --filter "site..." build`
+   - deploy command `npx wrangler deploy`
+   - root directory `apps/site`
+   - **no env vars**, so the deploy stays noindex
+4. Deploy, and you get a `shadermix.<name>.workers.dev` link.
+
+Then send Claude the link (or any build-log error). Claude checks the live
+site, and Bedant shares it with the team for feedback.
+
+**If the first build fails, likely suspects:**
+- pnpm version (`packageManager` is pnpm@12.21.0)
+- root-directory install in the monorepo
 
 ---
 
