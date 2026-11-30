@@ -5,6 +5,38 @@
 
 ---
 
+## 2026-11-30 — Status check on open items
+
+**Status:** No code changes. Dev server runs (`pnpm --filter site dev` →
+localhost:4321). `main` is 17 commits ahead of origin, still unpushed. The
+29 Nov launch target has passed, so a new date is needed.
+
+**Backfilled (27 Nov, commits `bd6eb20`, `76c81af`):** `halftone-horizon`
+(original; colour halftone planet horizon, Hoskins hash MIT) and
+`glyph-decode` (original; canvas 2D image → stipple + ASCII decode; Pexels
+demo image, site/playground only). Both are credited in `CREDITS.md`.
+
+**Checked today:**
+- Bedant confirmed that all effects run correctly in a real browser.
+  ✅ The motion review is done.
+- npm: `shadermix@0.0.1` is live (`latest`). ✅ Closed.
+  `@shadermix/core` is not published yet (expected).
+- Sanity (`qphpshsf/production`): component docs exist only for aurora,
+  grain-gradient and mesh-gradient. `/components/` returns 404 for
+  ribbons, silk-lines, neuro-noise, polar-veil, fluid, halftone-horizon and
+  glyph-decode (7 docs needed).
+- neuro-noise / polar-veil copyright years: still unconfirmed. CodePen
+  returns 403 to automated fetches, so Bedant must check the pens in a browser.
+- Cloudflare: not started. wrangler isn't installed and no login exists.
+
+**Open:** copyright years; 7 Sanity component docs; push to GitHub;
+Cloudflare deploy; whether to hide placeholders and sample posts for the
+manager demo; new launch date.
+
+**Next:** draft the Sanity docs → push → Cloudflare deploy.
+
+---
+
 ## 2026-11-26 — Four new effects + effect handoff workflow
 
 **Status:** Committed locally, not pushed (main is now well ahead of origin).
