@@ -6,9 +6,7 @@ import Layout from "../layouts/Layout.astro";
 
 const GITHUB = "https://github.com/bedantatwork/shadermix";
 
-// Hero "Now playing" rotation: the library's full-bleed shader backgrounds.
-// (Glyph Decode needs an image and Blob Hover only draws under the cursor,
-// so neither suits a hero rotation; Silk Lines is the final CTA.)
+// Hero "Now playing" rotation: three hand-picked effects.
 const heroEffects = [
   {
     slug: "fluid",
@@ -16,29 +14,14 @@ const heroEffects = [
     desc: "A glowing liquid that swirls under your cursor.",
   },
   {
-    slug: "grain-flow",
-    name: "Grain Flow",
-    desc: "Four colours folding like ink in water, under film grain.",
-  },
-  {
-    slug: "polar-veil",
-    name: "Polar Veil",
-    desc: "Aurora curtains rising from the edge, under twinkling stars.",
-  },
-  {
-    slug: "ribbons",
-    name: "Ribbons",
-    desc: "Soft bands of light that bend and sweep towards the cursor.",
-  },
-  {
     slug: "neuro-noise",
     name: "Neuro Noise",
     desc: "Glowing neural threads that pulse and follow your cursor.",
   },
   {
-    slug: "halftone-horizon",
-    name: "Halftone Horizon",
-    desc: "A glowing planet horizon printed as a living colour halftone.",
+    slug: "polar-veil",
+    name: "Polar Veil",
+    desc: "Aurora curtains rising from the edge, under twinkling stars.",
   },
 ];
 const first = heroEffects[0]!;
@@ -794,11 +777,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 <script>
   import { createFluid } from "@shadermix/core/fluid";
-  import { createGrainFlow } from "@shadermix/core/grain-flow";
-  import { createHalftoneHorizon } from "@shadermix/core/halftone-horizon";
   import { createNeuroNoise } from "@shadermix/core/neuro-noise";
   import { createPolarVeil } from "@shadermix/core/polar-veil";
-  import { createRibbons } from "@shadermix/core/ribbons";
   import { createSilkLines } from "@shadermix/core/silk-lines";
   import { brandPresets } from "../lib/brand-presets";
   import { initHomeMotion } from "../scripts/home-motion";
@@ -815,11 +795,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   const factories: Record<string, Factory> = {
     fluid: createFluid,
-    "grain-flow": createGrainFlow,
-    "polar-veil": createPolarVeil,
-    ribbons: createRibbons,
     "neuro-noise": createNeuroNoise,
-    "halftone-horizon": createHalftoneHorizon,
+    "polar-veil": createPolarVeil,
   };
 
   // ---- Hero: rotate between effects in one container ----
@@ -1099,15 +1076,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
     border-right: 1px solid var(--line-subtle);
   }
 
+  /* The dashes shrink rather than push "Next effect" out of the card. */
   .hero-ind__dots {
     display: flex;
     gap: 6px;
     padding: 0 16px;
-    flex-grow: 1;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .hero-ind__dot {
-    width: 18px;
+    flex: 0 1 18px;
+    min-width: 4px;
     height: 2px;
     background: var(--line);
   }
@@ -1117,6 +1097,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   .sm-btn.hero-ind__next {
+    flex-shrink: 0;
     height: 44px;
     padding: 0 16px;
     border-left: 1px solid var(--line-subtle);
