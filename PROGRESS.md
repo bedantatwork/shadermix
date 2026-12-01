@@ -5,6 +5,31 @@
 
 ---
 
+## 2026-12-01 — Cloudflare deploy + domain
+
+**Shipped:**
+- The first Workers Builds deploy succeeded (build `60c8f558`). The settings
+  match the plan: root `/apps/site`, `pnpm --filter "site..." build`,
+  `npx wrangler deploy`, no build variables, so the site stays noindex.
+- In Cloudflare's UI the root directory field is called **"Path"**, under
+  Advanced settings.
+- `shadermix.bedantaofficial19.workers.dev` exists but its toggle is off. Not
+  for sharing: the subdomain exposes Bedant's Gmail handle.
+- shadermix.com zone added to Cloudflare (Free plan). All 8 imported
+  Namecheap records were deleted: the parking A/CNAME and the email-forwarding
+  MX/SPF records. Bedant doesn't use @shadermix.com email.
+- At Namecheap, the nameservers are now `dave.ns.cloudflare.com` and
+  `meera.ns.cloudflare.com`; the .com registry confirms the change. DNSSEC
+  was off.
+- Bot settings: Allow for all. **Bot Preference Sync is off**, so the
+  robots.txt our build generates stays the only source.
+
+**Next:** once the zone is Active, add the custom domains `shadermix.com` and
+`www.shadermix.com` on the Worker. Then set up the www → apex redirect,
+verify the live site, and share it.
+
+---
+
 ## 2026-11-30 — Status check on open items
 
 **Status:** No code changes. Dev server runs (`pnpm --filter site dev` →
