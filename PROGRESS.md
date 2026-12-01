@@ -24,9 +24,42 @@
 - Bot settings: Allow for all. **Bot Preference Sync is off**, so the
   robots.txt our build generates stays the only source.
 
-**Next:** once the zone is Active, add the custom domains `shadermix.com` and
-`www.shadermix.com` on the Worker. Then set up the www → apex redirect,
-verify the live site, and share it.
+- Custom domains `shadermix.com` and `www.shadermix.com` are attached to the
+  Worker and live. The 9 component pages, their JS and the 404 page all
+  check out, and the site is still noindex.
+
+### Later the same day — v0.1.0 published to npm
+
+**Decision (Bedant):** go straight to `0.1.0` as `latest`, skipping the
+plan's alpha step.
+
+- Ran `changeset version`, which bumped core, astro and webflow to 0.1.0 and
+  generated their CHANGELOGs. The changesets `ignore` list had included
+  `playground-webflow`, which isn't a package, and that broke the command, so
+  it was removed.
+- Added a README to each package, plus homepage, repository and bugs fields.
+- Before publishing, the packed tarballs were tested in a fresh Astro 6
+  project. Components, auto-init and the CDN bundle all started effects in
+  headless Chrome.
+- **Gotcha:** `@shadermix/core/auto` only starts effects that are already
+  registered. An npm user also needs `import "@shadermix/core/effects"`; the
+  Webflow bundle already does both.
+- Bedant published from Terminal with `npm publish <tgz> --access public` and
+  passkey auth. "Being processed" meant 1–2 minutes of delay, not a staged
+  approval. jsDelivr cached the earlier 404 for `@0`; purging
+  `purge.jsdelivr.net/npm/@shadermix/webflow@0/dist/shadermix.min.js` fixed it.
+- Ran a check after publishing: `npm i` from the registry builds, and the CDN
+  script runs the effects.
+- `PACKAGES_PUBLISHED = true`, so the prerelease notes are gone from the site
+  and from llms.txt.
+
+**Next:**
+- Redirect www → apex: it serves 200 today instead of redirecting. Use a
+  Cloudflare Redirect Rule.
+- Turn off both workers.dev URLs.
+- Set up npm trusted publishing (OIDC) and `release.yml` for future releases.
+- Sanity cleanup for the archived effects.
+- Pick a launch date and set `SHADERMIX_INDEX=true`.
 
 ---
 
