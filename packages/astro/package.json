@@ -1,14 +1,23 @@
 {
   "name": "@shadermix/astro",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Astro components for Shadermix effects.",
   "license": "MIT",
+  "homepage": "https://shadermix.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bedantatwork/shadermix.git",
+    "directory": "packages/astro"
+  },
+  "bugs": "https://github.com/bedantatwork/shadermix/issues",
   "type": "module",
   "sideEffects": true,
   "exports": {
     ".": "./src/index.ts"
   },
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "scripts": {
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit"

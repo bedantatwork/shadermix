@@ -1,8 +1,15 @@
 {
   "name": "@shadermix/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Zero-dependency WebGL runtime and effects for Shadermix.",
   "license": "MIT",
+  "homepage": "https://shadermix.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bedantatwork/shadermix.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/bedantatwork/shadermix/issues",
   "type": "module",
   "sideEffects": true,
   "exports": {
